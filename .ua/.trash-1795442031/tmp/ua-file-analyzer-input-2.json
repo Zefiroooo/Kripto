@@ -1,0 +1,13 @@
+{
+  "projectRoot": "/home/ophio/Project/Kripto",
+  "batchFiles": [
+    {"path": "metrics.py", "language": "python", "sizeLines": 276, "fileCategory": "code"},
+    {"path": "run_benchmark_export.py", "language": "python", "sizeLines": 55, "fileCategory": "code"},
+    {"path": "web_app.py", "language": "python", "sizeLines": 521, "fileCategory": "code"}
+  ],
+  "batchImportData": {
+    "metrics.py": ["crypto_core.py"],
+    "run_benchmark_export.py": ["metrics.py"],
+    "web_app.py": ["crypto_core.py", "metrics.py"]
+  }
+}

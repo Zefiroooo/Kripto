@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-23T13:50:00Z",
+  "files": {
+    "requirements.txt": {
+      "overview": "Berkas ini mendefinisikan daftar dependensi Python yang menopang seluruh lapisan aplikasi VaultXOR, mulai dari kriptografi inti hingga antarmuka pengguna ganda. Modul ini menjadi pintu masuk reproduktifitas lingkungan saat proyek dijalankan di mesin presenter maupun server demo. Dalam tur proyek, berkas ini membuka Langkah 1 sebagai fondasi ekosistem pustaka.",
+      "sections": [
+        {
+          "title": "Lapisan Server Web & Antarmuka",
+          "lineRange": [1, 4],
+          "explanation": "Empat baris pertama memasang **Streamlit** untuk antarmuka prototipe cepat (`app.py`) serta **Starlette**, **Uvicorn**, dan **python-multipart** untuk server web ASGI utama (`web_app.py`). Kehadiran `python-multipart` secara khusus diperlukan oleh Starlette agar dapat memproses unggahan berkas biner `.vault` dan `.key` melalui `multipart/form-data`. Poin bagus saat presentasi: arsitektur dependensi ini memisahkan antarmuka web vanila yang ringan dari prototipe Streamlit tanpa memicu konflik pustaka.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Pustaka Kriptografi & Komputasi Ilmiah",
+          "lineRange": [5, 9],
+          "explanation": "Bagian ini menetapkan **cryptography** sebagai penyedia implementasi `Fernet` yang teraudit, dipadukan dengan **NumPy** untuk operasi `bitwise_xor` tervektorisasi. Sementara itu, **SciPy**, **Pandas**, dan **Matplotlib** dipakai oleh `metrics.py` untuk menghitung jarak Hamming (BER), entropi Shannon, korelasi Pearson, tabel evaluasi 10 payload, dan grafik visualisasi. Saat presentasi, tekankan bahwa kriptografi inti menggunakan pustaka standar industri (`cryptography`), bukan implementasi cipher buatan sendiri yang rentan celah.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "pyproject.toml": {
+      "overview": "Berkas konfigurasi ringan ini mengatur perilaku framework pengujian `pytest` di seluruh repositori VaultXOR. Perannya memastikan seluruh berkas pengujian di direktori `tests/` dapat mengimpor modul tingkat akar seperti `crypto_core`, `metrics`, dan `web_app` tanpa perlu mengatur `PYTHONPATH` secara manual. Dalam tur proyek, berkas ini melengkapi Langkah 1 sebagai bagian dari fondasi proyek.",
+      "sections": [
+        {
+          "title": "Deklarasi Konfigurasi Pytest",
+          "lineRange": [1, 1],
+          "explanation": "Header `[tool.pytest.ini_options]` mengikuti standar PEP 518 untuk memusatkan konfigurasi alat pengembangan di dalam `pyproject.toml`. Pendekatan ini menjaga akar repositori tetap rapi tanpa perlu menambah berkas terpisah seperti `pytest.ini` atau `setup.cfg`.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Resolusi Modul & Direktori Pengujian",
+          "lineRange": [2, 3],
+          "explanation": "Opsi `pythonpath = [\".\"]` memasukkan direktori akar proyek ke jalur pencarian impor Python secara otomatis saat `pytest` dijalankan, sedangkan `testpaths = [\"tests\"]` mengarahkan penemuan tes khusus ke folder `tests/`. Desain ini membuat perintah `pytest` dapat langsung berjalan mulus di lingkungan baru maupun sesi demo teknis di hadapan juri.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    ".streamlit/config.toml": {
+      "overview": "Berkas konfigurasi khusus Streamlit ini menyelaraskan tampilan visual prototipe `app.py` dengan identitas warna antarmuka web utama VaultXOR sekaligus menaikkan batas unggahan berkas. Pengaturan ini dibaca otomatis oleh runtime Streamlit saat aplikasi dijalankan. Pada tur proyek, berkas ini berada di Langkah 1 untuk menunjukkan kesiapan lingkungan demo payload besar.",
+      "sections": [
+        {
+          "title": "Konfigurasi Tema Visual Antarmuka",
+          "lineRange": [1, 6],
+          "explanation": "Blok `[theme]` menetapkan palet warna teal (`#0F766E`) dengan latar terang slate (`#F8FAFC`) dan tipografi `sans serif`. Penyelarasan warna ini disengaja agar pengalaman visual antara prototipe Streamlit (`app.py`) dan antarmuka SPA Starlette (`static/styles.css`) tetap konsisten dan terlihat profesional di layar proyektor.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Batas Ukuran Unggahan Server",
+          "lineRange": [8, 9],
+          "explanation": "Parameter `maxUploadSize = 100` di blok `[server]` mengatur batas unggahan berkas hingga **100 MB** agar selaras dengan batas `MAX_UPLOAD_PART_BYTES` pada `web_app.py`. Pengaturan ini penting karena skenario evaluasi VaultXOR mencakup payload hingga 50 MB (yang setelah ekspansi Base64 Fernet mencapai ~66,7 MB) sehingga berkas besar tetap dapat diunggah dan diuji tanpa terpotong server.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "crypto_core.py": {
+      "overview": "Modul `crypto_core.py` adalah jantung kriptografi VaultXOR yang menggabungkan tepat dua metode inti: enkripsi simetris terautentikasi Fernet (`AES-128-CBC` + `PKCS7` + `HMAC-SHA256`) dan skema `XOR Secret Sharing` n-dari-n. Seluruh lapisan lain—baik `metrics.py`, `web_app.py`, `app.py`, maupun suite pengujian—bergantung penuh pada fungsi murni di modul ini. Dalam tur proyek, berkas ini menjadi fokus utama Langkah 2.",
+      "sections": [
+        {
+          "title": "Impor Modul & Konstanta Kunci",
+          "lineRange": [1, 16],
+          "explanation": "Bagian pembuka mengimpor pustaka standar (`base64`, `hashlib`, `os`, `time`, `dataclasses`), `numpy` untuk operasi vektorisasi byte, serta `Fernet` dan `InvalidToken` dari pustaka `cryptography`. Konstanta `MASTER_KEY_BYTES = 32` mengunci panjang kunci master mentah tepat 32 byte (256 bit), sesuai spesifikasi kunci Fernet yang terdiri dari 16 byte kunci penandatanganan HMAC dan 16 byte kunci enkripsi AES-128.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Model Data Hasil Kriptografi",
+          "lineRange": [18, 41],
+          "explanation": "Dua kelas `@dataclass(frozen=True)`, yaitu `EncryptionResult` dan `DecryptionResult`, membungkus luaran byte, hash SHA-256, persentase ekspansi, dan durasi setiap tahapan dalam milidetik. Pengaturan `frozen=True` membuat objek hasil bersifat immutable sehingga tidak bisa diubah tidak sengaja oleh lapisan antarmuka atau modul evaluasi. Ini pola desain Python yang baik untuk menonjolkan pemisahan tanggung jawab saat presentasi.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Hashing & Skema XOR Secret Sharing",
+          "lineRange": [43, 84],
+          "explanation": "Fungsi `sha256_hex` menghasilkan sidik jari integritas berkas, sedangkan `xor_split` dan `xor_combine` mengimplementasikan skema *n*-dari-*n* XOR Secret Sharing menggunakan `numpy.bitwise_xor` pada array `uint8`. Pada `xor_split`, sistem membangkitkan `n - 1` share acak penuh lewat `os.urandom` (CSPRNG sistem operasi), lalu menghitung share terakhir sebagai hasil XOR akumulatif antara rahasia dan seluruh share acak tersebut. Secara matematis, setiap bagian berdiri independen tanpa membocorkan informasi kunci jika kurang satu share pun (`perfect secrecy` ala *one-time pad*).",
+          "tourOrder": 2
+        },
+        {
+          "title": "Konversi Kunci Fernet & Parser Share",
+          "lineRange": [86, 138],
+          "explanation": "`raw_key_to_fernet_key` memvalidasi panjang 32 byte lalu mengenkode kunci mentah ke format Base64 URL-safe yang dibutuhkan konstruktor `Fernet`. Di bawahnya, `parse_share_input` menyediakan parser tangguh yang menerima tiga bentuk masukan: teks heksadesimal 64 karakter (mengabaikan spasi), berkas `.key` biner 32 byte mentah, maupun berkas `.key` yang disimpan sebagai teks ASCII hex. Validasi ketat dengan pesan galat Bahasa Indonesia mencegah kesalahan ukuran share sebelum mencapai proses XOR.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Orkestrasi Enkripsi-Split & Combine-Dekripsi",
+          "lineRange": [140, 188],
+          "explanation": "`encrypt_and_split` membangkitkan kunci master baru per berkas lewat `os.urandom`, mengenkripsi payload memakai `Fernet.encrypt`, memecah kunci menjadi `n` share, serta mencatat waktu presisi tinggi melalui `time.perf_counter()`. Sebaliknya, `combine_and_decrypt` menggabungkan seluruh share yang diberikan via `xor_combine` lalu memanggil `Fernet.decrypt`. Poin krusial saat demo: karena Fernet memakai skema *Encrypt-then-MAC*, kehilangan satu share saja menghasilkan kunci rekonstruksi yang salah dan langsung memicu `InvalidToken` pada tahap verifikasi HMAC sebelum 1 byte ciphertext pun didekripsi.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Simulasi Tampering & Ekspor Publik",
+          "lineRange": [190, 214],
+          "explanation": "Fungsi `tamper_vault_byte` membalik tepat 1 bit (`^= 0x01`) di tengah token `.vault` (atau pada `offset` tertentu) guna menyimulasikan modifikasi atau korupsi berkas di penyimpanan awan. Fitur ini dipakai langsung oleh antarmuka demo untuk membuktikan ketahanan anti-tampering HMAC-SHA256 secara langsung di depan penguji. Daftar `__all__` menutup modul dengan menegaskan API publik yang diekspos ke modul lain.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "metrics.py": {
+      "overview": "Modul `metrics.py` menyediakan seluruh instrumen pengukuran kuantitatif untuk membuktikan klaim keamanan, keacakan, integritas, dan performa VaultXOR. Berkas ini mengonsumsi fungsi inti dari `crypto_core.py` serta dipanggil oleh `web_app.py`, `app.py`, dan `run_benchmark_export.py` untuk menyusun tabel evaluasi maupun grafik Matplotlib. Dalam tur proyek, modul ini merupakan materi inti Langkah 3.",
+      "sections": [
+        {
+          "title": "Impor Komputasi & Spesifikasi 10 Payload",
+          "lineRange": [1, 36],
+          "explanation": "Bagian awal mengatur backend Matplotlib ke `Agg` (non-interaktif) agar perenderan grafik berjalan aman di thread latar belakang server tanpa membutuhkan display GUI. Konstanta `PAYLOAD_SPECS` mendefinisikan 10 skenario ukuran uji standar dari `1 KB` hingga `50 MB`. Daftar terpusat ini menjamin hasil benchmark dari CLI, server web Starlette, dan Streamlit selalu konsisten dan dapat dibandingkan.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Perhitungan Bit Error Rate (BER)",
+          "lineRange": [38, 62],
+          "explanation": "Fungsi `compute_ber_percent` menghitung persentase perbedaan bit antara berkas asli dan hasil pemulihan menggunakan jarak Hamming dari `scipy.spatial.distance.hamming`. Untuk menghindari lonjakan memori saat menguji payload 50 MB (yang akan menjadi 400 juta elemen bit bila diurai sekaligus), perhitungan dipecah ke potongan (`chunk_bytes`) sebesar 2 MB. Target evaluasi VaultXOR pada dekripsi valid adalah `BER = 0.0%` yang membuktikan pemulihan identik bit demi bit.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Metrik Keacakan: Entropi & Korelasi",
+          "lineRange": [64, 103],
+          "explanation": "`compute_ciphertext_entropy` mendekode token Base64 Fernet kembali ke byte biner mentah sebelum menghitung entropi Shannon (`base=2`, ideal mendekati 8.0 bit/byte), sehingga pengukuran tidak terdistorsi oleh alfabet Base64 yang hanya 64 simbol. Selanjutnya, `compute_share_bit_entropies` mengevaluasi keseimbangan bit 0 dan 1 tiap share (ideal mendekati 1.0 bit/bit), sedangkan `compute_share_correlations` mengukur koefisien korelasi Pearson antar-pasangan vektor 32 byte share (ideal mendekati 0.0). Ketiga metrik ini memberikan bukti statistik kuat bahwa ciphertext dan share kunci tidak mengandung pola terprediksi.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Validasi Otomatis Penolakan n-1 Share",
+          "lineRange": [105, 114],
+          "explanation": "Fungsi `verify_n_minus_one_blocked` menguji secara otomatis apakah pemanggilan `combine_and_decrypt` dengan `shares[:-1]` (kekurangan 1 share) benar-benar ditolak dengan pengecualian `InvalidToken`. Jika dekripsi justru berhasil tanpa error, fungsi mengembalikan `False` sebagai tanda kegagalan keamanan. Ini memverifikasi properti ambang *n*-dari-*n* di setiap ukuran payload benchmark.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Eksekusi Benchmark Tunggal & Penuh",
+          "lineRange": [116, 169],
+          "explanation": "`run_single_payload_benchmark` membangkitkan payload acak lewat `os.urandom`, menjalankan siklus penuh enkripsi-split-combine-dekripsi, lalu menghimpun seluruh metrik keamanan dan latensi ke dalam satu baris kamus terstruktur. Di bawahnya, `run_full_benchmark` mengiterasi seluruh spesifikasi payload menjadi sebuah `pandas.DataFrame` dengan dukungan opsional `progress_callback` untuk pembaruan bilah progres secara real-time di UI.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Generator 4 Grafik Evaluasi Matplotlib",
+          "lineRange": [171, 264],
+          "explanation": "Fungsi `build_benchmark_figures` merender empat figur Matplotlib beresolusi tinggi (`dpi=150`): (1) waktu proses per tahap yang memperlihatkan `XOR Split/Combine` konstan sub-milidetik sementara Fernet linear terhadap ukuran data, (2) entropi ciphertext & bit share beserta garis batas ideal `8.0` dan `1.0`, (3) korelasi Pearson antar-share terhadap garis ideal `0.0`, serta (4) ekspansi ukuran berkas `.vault` terhadap garis asimtot teoritis Base64 sebesar `33.33%`. Empat grafik inilah yang menjadi bahan visual utama pada panel evaluasi maupun slide presentasi.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Daftar Simbol Ekspor Publik",
+          "lineRange": [266, 276],
+          "explanation": "Blok `__all__` menetapkan sembilan simbol publik yang boleh diimpor dari `metrics.py`, mulai dari `PAYLOAD_SPECS` hingga `build_benchmark_figures`. Deklarasi eksplisit ini menjaga antarmuka modul tetap bersih dan mudah dirawat.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "web_app.py": {
+      "overview": "Berkas `web_app.py` adalah server web ASGI utama berbasis Starlette dan Uvicorn yang menghubungkan antarmuka SPA (`static/`) dengan logika kriptografi di `crypto_core.py` dan evaluasi di `metrics.py`. Server ini menyediakan endpoint REST untuk enkripsi, pengunduhan artefak, dekripsi beserta simulasi serangan, serta streaming Server-Sent Events (SSE) untuk benchmark. Dalam tur proyek, berkas ini menjadi fokus Langkah 4.",
+      "sections": [
+        {
+          "title": "Impor ASGI & Konfigurasi Direktori Server",
+          "lineRange": [1, 49],
+          "explanation": "Bagian awal mengimpor komponen Starlette, `anyio` untuk offloading komputasi sinkron, serta fungsi kriptografi dan metrik inti. Konstanta `BASE_DIR`, `STATIC_DIR`, `OUTPUTS_DIR`, dan `CACHED_BENCHMARK_CSV` memetakan lokasi aset secara relatif terhadap lokasi skrip agar portabel di berbagai direktori kerja. `MAX_UPLOAD_PART_BYTES` ditetapkan sebesar 100 MB dan `MAX_STORED_JOBS = 4` untuk menjaga keamanan pemakaian RAM server.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Penyimpanan Sesi Terbatas (JobStore LRU)",
+          "lineRange": [51, 72],
+          "explanation": "Kelas `JobStore` memanfaatkan `collections.OrderedDict` untuk menyimpan artefak demo enkripsi (`ENC_STORE`) dan pemulihan (`REC_STORE`) sementara di memori dengan kapasitas maksimal 4 sesi terbaru. Setiap kali entri baru dimasukkan dan kapasitas terlampaui, sesi paling lama otomatis dihapus (`popitem(last=False)`). Pola cache LRU sederhana ini sangat penting dijelaskan saat presentasi sebagai langkah mitigasi kebocoran memori ketika menguji berkas berukuran puluhan megabita.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Utilitas Nama Berkas, Pratinjau & Benchmark",
+          "lineRange": [74, 147],
+          "explanation": "Kumpulan helper privat ini menyanitasi nama berkas (`_safe_filename`) untuk mencegah *path traversal* maupun injeksi header `Content-Disposition`, memulihkan ekstensi asli dari akhiran `.vault`, serta membangun pratinjau aman UTF-8 atau heksadesimal 64 byte awal (`_build_preview`). Selain itu, `_summarize_benchmark`, `_df_to_json_rows`, dan `_save_benchmark_outputs` mengonversi hasil Pandas menjadi payload JSON bersih dan menyimpan berkas CSV serta empat grafik PNG sambil selalu menutup figur (`plt.close`) agar memori Matplotlib tidak menumpuk.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Endpoint Enkripsi & Unduh Artefak",
+          "lineRange": [149, 273],
+          "explanation": "`index_page` menyajikan SPA HTML utama, sementara `api_encrypt` menerima unggahan berkas dan parameter `n_shares` (divalidasi 2–6), lalu menjalankan `encrypt_and_split` beserta perhitungan entropi dan korelasi di worker thread lewat `anyio.to_thread.run_sync` agar *event loop* ASGI tidak terblokir. Hasil disimpan di `ENC_STORE` dan respons JSON mengembalikan KPI, pratinjau, serta URL unduhan. Endpoint `api_download_artifact` melayani unduhan biner `.vault` maupun tiap `share_{idx}.key` dengan header lampiran standar.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Endpoint Dekripsi & Simulasi Uji Keamanan",
+          "lineRange": [275, 419],
+          "explanation": "`api_decrypt` mendukung alur fleksibel untuk demo langsung: berkas `.vault` dapat berasal dari unggahan manual atau sesi enkripsi terakhir, sedangkan share kunci dapat berasal dari pilihan checkbox sesi, unggahan berkas `.key`, atau teks heksadesimal. Jika `simulate_tamper` aktif, server membalik 1 bit via `tamper_vault_byte` sebelum dekripsi. Ketika `InvalidToken` terjadi, server mengembalikan status terstruktur `{\"status\": \"rejected\", \"error_type\": \"InvalidToken\"}` agar antarmuka menampilkan kartu peringatan merah *Verify-before-Decrypt*, sedangkan jika berhasil, berkas pulih disimpan di `REC_STORE` untuk diunduh melalui `api_download_recovered`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "API Cache Benchmark & Streaming SSE",
+          "lineRange": [421, 493],
+          "explanation": "`api_benchmark_cached` membaca `outputs/benchmark_10_payload.csv` agar tab evaluasi langsung tampil instan tanpa menunggu pengujian ulang 50 MB. Sebaliknya, `api_benchmark_stream` menyediakan pengujian live (mode `full` 10 payload atau `quick` 6 payload) memakai `StreamingResponse` berformat `text/event-stream` (SSE) yang mengirim event progres tiap selesai satu payload dan event `done` berisi tabel serta URL grafik terbaru. Endpoint `api_benchmark_csv` memungkinkan presenter mengunduh dataset CSV mentah langsung dari browser.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Perakitan Aplikasi Starlette & Entri Uvicorn",
+          "lineRange": [495, 521],
+          "explanation": "`json_http_exception` memastikan seluruh error HTTP dikembalikan sebagai JSON yang seragam. Fungsi pabrik `create_app()` mendaftarkan seluruh rute API, memasang direktori statis `/static` dan `/outputs`, lalu mengembalikan instance `Starlette` yang dapat digunakan ulang saat pengujian E2E. Blok `if __name__ == \"__main__\"` memudahkan peluncuran langsung server pada `127.0.0.1:8000` dengan Uvicorn.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "static/index.html": {
+      "overview": "Berkas `static/index.html` menyusun kerangka dokumen Single-Page Application (SPA) VaultXOR menggunakan HTML5 semantik murni tanpa ketergantungan framework frontend. Struktur ini terhubung erat dengan `static/styles.css` untuk tata letak dan `static/app.js` untuk interaktivitas terhadap API Starlette. Dalam tur proyek, berkas ini menjadi titik awal lapisan presentasi pada Langkah 5.",
+      "sections": [
+        {
+          "title": "Struktur Kepala, Topbar & Navigasi Tab",
+          "lineRange": [1, 48],
+          "explanation": "Bagian kepala memuat metadata responsif serta tautan stylesheet `/static/styles.css?v=2` (dengan *cache-busting* query). Elemen `<header class=\"topbar\">` menampilkan ikon gembok SVG, judul aplikasi, ringkasan metode Fernet + XOR Secret Sharing, dan lencana identitas `CAPSTONE 2026`. Tepat di bawahnya, bilah navigasi `<nav>` berisi tiga tombol tab berbasis atribut `role=\"tablist\"` dan `data-tab` yang mengendalikan perpindahan fitur tanpa memuat ulang halaman.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Tab 1: Formulir & Hasil Amankan Berkas",
+          "lineRange": [49, 163],
+          "explanation": "Panel `#tab-encrypt` menyediakan area dropzone drag-and-drop unggah berkas serta input jumlah share (`n` antara 2 sampai 6, default 3). Bagian hasil `#enc-results` awalnya tersembunyi (`class=\"hidden\"`) dan akan menampilkan 4 kartu KPI (ukuran asli, ukuran `.vault`, ekspansi, waktu proses), kotak hash SHA-256 dengan tombol salin, perbandingan konten sebelum vs sesudah lengkap dengan lencana entropi ciphertext, tombol unduh `.vault`, serta grid kartu share kunci.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Tab 2: Pemulihan & Simulasi Serangan",
+          "lineRange": [165, 319],
+          "explanation": "Panel `#tab-decrypt` dirancang khusus untuk memandu demo skenario normal maupun skenario serangan di hadapan juri. Pengguna dapat memakai `.vault` dari sesi terakhir atau mengunggah manual, memilih tiga sumber share (checkbox sesi demo cepat, unggah beberapa berkas `.key`, atau tempel teks hex), mengaktifkan kotak centang merah simulasi modifikasi 1 bit, serta mengisi referensi SHA-256/berkas asli untuk verifikasi silang BER. Bagian keluaran memisahkan dengan tegas blok keberhasilan (`#dec-result-ok`) dan kartu merah `#dec-result-rejected` saat HMAC `InvalidToken` menolak akses.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Tab 3: Panel Evaluasi 10 Payload",
+          "lineRange": [321, 429],
+          "explanation": "Panel `#tab-benchmark` memuat tombol radio pemilihan mode penuh (10 payload 1 KB–50 MB) atau mode demo kilat (6 payload 1 KB–5 MB), bilah progres streaming SSE (`#bench-progress-wrap`), serta tombol ekspor CSV. Di bawahnya tersedia 5 kartu KPI ringkas (Hash Match, BER Maksimum, Uji `n-1` Blocked, rentang Entropi Ciphertext, dan latensi maksimal XOR), tabel hasil evaluasi dinamis, serta grid empat figur grafik (`timing`, `entropy`, `correlation`, `expansion`) yang dapat diklik untuk diperbesar.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Footer, Modal Lightbox & Skrip Klien",
+          "lineRange": [431, 452],
+          "explanation": "Bagian penutup memuat footer afiliasi `DTEI FT Universitas Negeri Malang`, elemen modal lightbox (`#chart-modal`) dengan atribut aksesibilitas `role=\"dialog\"` untuk memperbesar grafik saat presentasi di layar lebar, serta wadah notifikasi `#toast` untuk umpan balik penyalinan teks. Skrip `/static/app.js?v=2` dimuat paling akhir agar seluruh elemen DOM sudah siap diakses saat skrip mulai dieksekusi.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "static/app.js": {
+      "overview": "Berkas `static/app.js` mengendalikan seluruh logika interaktif sisi klien untuk antarmuka SPA VaultXOR menggunakan JavaScript vanila murni. Skrip ini menghubungkan interaksi pengguna di `static/index.html` ke endpoint REST dan SSE milik `web_app.py`, termasuk sinkronisasi otomatis hasil enkripsi ke tab dekripsi. Pada tur proyek, berkas ini berada di Langkah 5 bersama HTML dan CSS.",
+      "sections": [
+        {
+          "title": "Isolasi IIFE, State & Utilitas UI",
+          "lineRange": [1, 86],
+          "explanation": "Seluruh skrip dibungkus dalam pola IIFE (`(() => { \"use strict\"; ... })()`) agar variabel internal dan objek `state` tidak mencemari ruang lingkup global `window`. Bagian ini mendefinisikan helper singkat `$()`, pemformat ukuran byte (`formatBytes`), notifikasi sementara `showToast`, pengikat dropzone drag-and-drop yang juga aksesibel lewat keyboard (`Enter`/`Space`), pengalih tab `switchTab`, serta delegasi klik tombol salin clipboard.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Alur Enkripsi-Split & Render Share",
+          "lineRange": [87, 202],
+          "explanation": "Handler `#enc-submit-btn` mengemas berkas terpilih dan nilai `n_shares` ke dalam `FormData` lalu mengirimnya via `fetch(\"/api/encrypt\")` sembari menonaktifkan tombol untuk mencegah pengiriman ganda. Setelah sukses, `renderEncryptResults` mengisi seluruh KPI, pratinjau token Fernet, dan membangun kartu DOM per share secara aman memakai `document.createElement` dan `textContent` (mencegah risiko XSS) lengkap dengan tombol salin hex dan tautan unduh `.key`. Hasil enkripsi juga langsung diteruskan ke `syncSessionToDecryptTab`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Sinkronisasi Sesi & Mode Input Share",
+          "lineRange": [203, 316],
+          "explanation": "`syncSessionToDecryptTab` mempermudah alur demo langsung dengan otomatis menautkan berkas `.vault`, SHA-256 referensi, dan daftar checkbox share dari sesi enkripsi terakhir ke Tab 2. Fungsi `updateNMinusOneHint` memantau jumlah checkbox tercentang secara real-time dan memunculkan spanduk peringatan kuning begitu jumlah share kurang dari `n` (skenario uji `n-1`). Bagian ini juga mengelola perpindahan tiga mode masukan share (`session`, `files`, `hex`), dropzone multi-berkas `.key`, serta penambahan/penghapusan baris input teks hex dinamis.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Pengiriman Dekripsi & Respons Verifikasi HMAC",
+          "lineRange": [317, 411],
+          "explanation": "Listener `#dec-submit-btn` merakit payload `FormData` sesuai sumber `.vault` dan mode share yang aktif, menyertakan flag `simulate_tamper` serta berkas/hash pembanding opsional, lalu memanggil `POST /api/decrypt`. Jika respons mengembalikan `status === \"rejected\"`, skrip menampilkan kartu merah penolakan HMAC (`#dec-result-rejected`); sebaliknya, `renderDecryptSuccess` mengisi KPI Hash Match, BER, waktu XOR Combine/Fernet Decrypt, pratinjau isi pulih, dan tautan unduh berkas asli.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Konsumsi Benchmark Cache & Streaming SSE",
+          "lineRange": [412, 524],
+          "explanation": "`loadCachedBenchmark` dipanggil otomatis saat halaman dibuka untuk mengambil hasil tersimpan dari `/api/benchmark/cached` sehingga grafik langsung siap dilihat. Saat tombol `#bench-run-btn` diklik, skrip membuka koneksi browser `EventSource` ke `/api/benchmark/stream` untuk memperbarui bilah progres secara langsung tiap payload selesai tanpa *polling*. Fungsi `renderBenchmarkData` kemudian membangun tabel HTML dinamis (dengan lencana hijau/merah untuk nilai boolean) dan memperbarui keempat gambar grafik dengan parameter `?t=timestamp` agar browser tidak menampilkan cache gambar lama.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Kontrol Lightbox Grafik & Inisialisasi Awal",
+          "lineRange": [525, 548],
+          "explanation": "Bagian penutup memasang event klik pada setiap `.chart-card` untuk membuka modal lightbox beresolusi penuh, lengkap dengan mekanisme tutup lewat tombol silang, klik latar belakang, maupun tombol keyboard `Escape`. Pemanggilan `loadCachedBenchmark()` di baris terakhir memicu pemuatan data evaluasi tersimpan segera setelah skrip selesai diinisialisasi.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "static/styles.css": {
+      "overview": "Berkas `static/styles.css` mengatur seluruh estetika visual dan tata letak responsif antarmuka web VaultXOR dengan tema profesional teal-slate. Desainnya difokuskan pada keterbacaan angka KPI, blok kode monospace, dan kartu peringatan keamanan saat ditampilkan di layar proyektor maupun perangkat bergerak. Dalam tur proyek, berkas ini melengkapi lapisan antarmuka pada Langkah 5.",
+      "sections": [
+        {
+          "title": "Variabel Tema & Aturan Dasar Tata Letak",
+          "lineRange": [1, 60],
+          "explanation": "Blok `:root` mendefinisikan palet warna semantik melalui CSS Custom Properties (`--primary: #0f766e`, `--danger`, `--success`, `--warning`, `--info`) sehingga konsistensi warna terjaga di seluruh komponen. Aturan dasar menetapkan `box-sizing: border-box`, tata letak `flex-direction: column` pada `body` agar footer selalu menempel di bawah layar, tipografi monospace untuk kode/hash, serta kelas utilitas `.hidden` dan `.container` selebar maksimal `1200px`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Gaya Topbar Identitas & Navigasi Tab",
+          "lineRange": [61, 179],
+          "explanation": "Header `.topbar` memakai gradien gelap slate-ke-teal (`#0f172a` ke `#134e4a`) agar identitas VaultXOR dan lencana `CAPSTONE 2026` langsung menonjol di bagian atas layar. Bilah navigasi `.tabbar-wrap` diatur `position: sticky; top: 0` sehingga presenter tetap mudah berpindah antar-tab meski sedang menggulir tabel atau grafik di bagian bawah halaman.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Kartu Konten, Dropzone & Komponen Tombol",
+          "lineRange": [180, 393],
+          "explanation": "Bagian ini menata wadah `.card`, grid formulir dua kolom `.encrypt-form-grid`, serta `.dropzone` bergaris putus-putus yang berubah warna menjadi teal lembut saat berkas diseret melintasinya (`.dragover`). Gaya tombol (`.btn-primary`, `.btn-secondary`, `.btn-outline-success`) dilengkapi status `:disabled` yang menurunkan opasitas agar pengguna melihat jelas saat proses kriptografi sedang berjalan.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Alert, Kartu Penolakan Keamanan & KPI",
+          "lineRange": [394, 512],
+          "explanation": "Komponen `.alert` membedakan pesan sukses, gagal, peringatan, dan info secara visual. Khusus untuk demonstrasi serangan `n-1` atau tamper 1 bit, `.security-reject-card` diberi bingkai merah tebal `2px` dan lencana `.reject-badge` mencolok agar penolakan HMAC langsung terbaca dari jarak jauh. Grid `.kpi-4` dan `.kpi-5` menyusun kartu metrik secara proporsional tanpa meluap berkat `minmax(0, 1fr)`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Blok Kode, Perbandingan & Grid Share",
+          "lineRange": [513, 634],
+          "explanation": "Blok `.code-block` memakai latar gelap `#0f172a` dengan teks terang serta `word-break: break-all` agar string panjang SHA-256 dan token Base64 Fernet tetap rapi di dalam kotak bergulir (`.code-scroll`). Tata letak `.compare-grid` menyandingkan isi berkas sebelum dan sesudah enkripsi, sementara `.shares-grid` memanfaatkan `repeat(auto-fit, minmax(260px, 1fr))` agar kartu share menyesuaikan otomatis untuk `n = 2` hingga `n = 6`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Kontrol Dekripsi, Mode Share & Tampering",
+          "lineRange": [635, 770],
+          "explanation": "Sekumpulan gaya ini menata spanduk sesi terakhir (`.session-box`), tombol pil pemilih mode share (`.mode-pill`), chip checkbox share (`.check-chip`), dan baris input hex (`.hex-row`). Kotak `.tamper-box` diberi aksen merah muda lembut (`#fff1f2`) dengan warna centang merah (`accent-color: #dc2626`) sebagai penanda visual bahwa opsi simulasi kerusakan 1 bit sedang aktif.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Kontrol Benchmark, Progress Bar, Tabel & Grafik",
+          "lineRange": [771, 898],
+          "explanation": "Bagian ini mengatur bilah progres SSE `.progress-fill` bergradien teal dengan transisi lebar halus, tabel data bergulir horizontal (`.table-wrap`, `.data-table`), serta grid dua kolom `.charts-grid`. Setiap `.chart-card` menampilkan kursor `zoom-in` dan efek elevasi halus saat disentuh kursor untuk memberi isyarat bahwa grafik dapat diklik ke tampilan lightbox.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Modal Lightbox, Toast & Responsivitas Layar",
+          "lineRange": [899, 996],
+          "explanation": "Bagian penutup menata `.modal` layar penuh berlatar gelap semi-transparan untuk memperbesar grafik evaluasi, notifikasi melayang `.toast` di pojok kanan bawah, dan footer proyek. Media query `@media (max-width: 900px)` meruntuhkan grid multi-kolom menjadi satu kolom dan KPI menjadi 2 kolom agar aplikasi tetap nyaman digunakan pada layar laptop beresolusi kecil maupun tablet.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "app.py": {
+      "overview": "Berkas `app.py` menyediakan antarmuka prototipe alternatif berbasis Streamlit yang memanggil `crypto_core.py` dan `metrics.py` secara langsung tanpa melalui server REST. Fitur di dalamnya sejajar 1:1 dengan antarmuka web Starlette—mencakup tiga tab utama plus sidebar panduan demo—sehingga menunjukkan pemisahan tanggung jawab (*separation of concerns*) yang rapi sekaligus menjadi cadangan siap pakai saat presentasi. Dalam tur proyek, berkas ini dibahas pada Langkah 6.",
+      "sections": [
+        {
+          "title": "Impor Modul & Utilitas Pratinjau Berkas",
+          "lineRange": [1, 67],
+          "explanation": "Bagian awal mengimpor `streamlit`, `pandas`, `matplotlib.pyplot`, serta seluruh fungsi inti dari `crypto_core` dan `metrics`, lalu menentukan lokasi cache `outputs/benchmark_10_payload.csv`. Tiga fungsi pembantu (`format_size`, `preview_content`, dan `strip_vault_suffix`) memformat ukuran byte, menampilkan pratinjau aman UTF-8 atau 64 byte hex awal, serta mengembalikan nama berkas asli dari ekstensi `.vault`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Sidebar Identitas Proyek & Panduan Demo",
+          "lineRange": [69, 95],
+          "explanation": "Fungsi `render_sidebar` menampilkan identitas `VaultXOR — CAPSTONE 2026`, ringkasan dua metode wajib (Fernet + XOR Secret Sharing), alur demo 5 langkah siap baca, serta nama ketua tim dan afiliasi DTEI FT UM. Saat presentasi langsung, sidebar ini berfungsi sebagai contekan terstruktur bagi presenter sekaligus konteks instan bagi juri yang melihat layar.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Tab 1: Antarmuka Amankan Berkas",
+          "lineRange": [97, 224],
+          "explanation": "`render_encrypt_tab` menyediakan widget `st.file_uploader` dan pemilih jumlah share `n` (2–6). Ketika tombol ditekan, fungsi menjalankan `encrypt_and_split` serta menghitung entropi dan korelasi, lalu menyimpan hasilnya ke `st.session_state[\"last_enc\"]` agar bertahan melintasi siklus *rerun* Streamlit. Selanjutnya, tampilan merender 4 metrik KPI, hash SHA-256, perbandingan isi sebelum-sesudah, tombol unduh `.vault`, serta kolom tombol unduh per `share_{idx}.key`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Pengumpul Input Share Multi-Mode",
+          "lineRange": [226, 303],
+          "explanation": "Helper `_load_shares_for_decryption` mengabstraksikan tiga cara pemasukan share di Streamlit: `st.multiselect` dari sesi terakhir (dengan peringatan otomatis jika jumlah pilihan `< n`), unggah banyak berkas `.key` lewat `file_uploader`, atau input teks hex dinamis. Setiap masukan divalidasi lewat `parse_share_input` dan seluruh pesan galat dikumpulkan ke daftar `errors` agar ditampilkan serentak secara informatif.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Tab 2: Pemulihan & Uji Anti-Tampering",
+          "lineRange": [305, 433],
+          "explanation": "`render_decrypt_tab` memungkinkan presenter memakai `.vault` dari `st.session_state[\"last_enc\"]` atau mengunggah berkas manual, mengaktifkan simulasi pembalikan 1 bit (`tamper_vault_byte`), serta mengisi referensi SHA-256 atau berkas asli untuk menghitung BER. Jika `combine_and_decrypt` memicu `InvalidToken`, Streamlit menampilkan kotak `st.error` yang menjelaskan prinsip *Verify-before-Decrypt*. Jika berhasil, aplikasi menampilkan KPI Hash Match, BER, durasi kombinasi/dekripsi, pratinjau hasil, dan tombol unduh berkas pulih.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Tab 3: Panel Benchmark & Render Grafik",
+          "lineRange": [435, 524],
+          "explanation": "`_display_benchmark_results` menampilkan 5 metrik ringkasan, tabel interaktif `st.dataframe`, tombol ekspor CSV, serta 4 grafik Matplotlib dari `build_benchmark_figures` (diikuti `plt.close(fig)` untuk membebaskan memori). Di bawahnya, `render_benchmark_tab` mendukung eksekusi langsung mode penuh (10 payload) maupun mode demo kilat (6 payload) dengan `st.progress` real-time, sekaligus otomatis memuat `outputs/benchmark_10_payload.csv` jika belum ada hasil live di `st.session_state`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Fungsi Utama & Tata Letak Tiga Tab",
+          "lineRange": [526, 559],
+          "explanation": "Fungsi `main()` mengonfigurasi halaman lebar (`layout=\"wide\"`), merender sidebar serta judul utama aplikasi, lalu membagi alur ke tiga tab (`st.tabs`) yang memanggil `render_encrypt_tab`, `render_decrypt_tab`, dan `render_benchmark_tab`. Pemisahan setiap tab ke fungsi tersendiri membuat kode antarmuka tetap modular dan mudah diuji otomatis oleh `tests/test_app_smoke.py`.",
+          "tourOrder": 6
+        }
+      ]
+    }
+  }
+}

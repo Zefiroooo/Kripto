@@ -1,0 +1,2336 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 3,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 3,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "metrics.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 276,
+      "nonEmptyLines": 239,
+      "functions": [
+        {
+          "name": "compute_ber_percent",
+          "startLine": 38,
+          "endLine": 61,
+          "params": [
+            "original",
+            "recovered",
+            "chunk_bytes"
+          ]
+        },
+        {
+          "name": "compute_ciphertext_entropy",
+          "startLine": 64,
+          "endLine": 75,
+          "params": [
+            "vault_bytes"
+          ]
+        },
+        {
+          "name": "compute_share_bit_entropies",
+          "startLine": 78,
+          "endLine": 85,
+          "params": [
+            "shares"
+          ]
+        },
+        {
+          "name": "compute_share_correlations",
+          "startLine": 88,
+          "endLine": 102,
+          "params": [
+            "shares"
+          ]
+        },
+        {
+          "name": "verify_n_minus_one_blocked",
+          "startLine": 105,
+          "endLine": 113,
+          "params": [
+            "vault_bytes",
+            "shares"
+          ]
+        },
+        {
+          "name": "run_single_payload_benchmark",
+          "startLine": 116,
+          "endLine": 150,
+          "params": [
+            "label",
+            "size_bytes",
+            "n"
+          ]
+        },
+        {
+          "name": "run_full_benchmark",
+          "startLine": 153,
+          "endLine": 168,
+          "params": [
+            "n",
+            "payload_specs",
+            "progress_callback"
+          ]
+        },
+        {
+          "name": "build_benchmark_figures",
+          "startLine": 171,
+          "endLine": 263,
+          "params": [
+            "df"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "compute_ber_percent",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "compute_ciphertext_entropy",
+          "line": 64,
+          "isDefault": false
+        },
+        {
+          "name": "compute_share_bit_entropies",
+          "line": 78,
+          "isDefault": false
+        },
+        {
+          "name": "compute_share_correlations",
+          "line": 88,
+          "isDefault": false
+        },
+        {
+          "name": "verify_n_minus_one_blocked",
+          "line": 105,
+          "isDefault": false
+        },
+        {
+          "name": "run_single_payload_benchmark",
+          "line": 116,
+          "isDefault": false
+        },
+        {
+          "name": "run_full_benchmark",
+          "line": 153,
+          "isDefault": false
+        },
+        {
+          "name": "build_benchmark_figures",
+          "line": 171,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "compute_ber_percent",
+          "callee": "len",
+          "lineNumber": 44
+        },
+        {
+          "caller": "compute_ber_percent",
+          "callee": "len",
+          "lineNumber": 44
+        },
+        {
+          "caller": "compute_ber_percent",
+          "callee": "max",
+          "lineNumber": 45
+        },
+        {
+          "caller": "compute_ber_percent",
+          "callee": "len",
+          "lineNumber": 45
+        },
+        {
+          "caller": "compute_ber_percent",
+          "callee": "len",
+          "lineNumber": 45
+        },
+        {
+          "caller": "compute_ber_percent",
+          "callee": "original.ljust",
+          "lineNumber": 48
+        },
+        {
+          "caller": "compute_ber_percent",
+          "callee": "recovered.ljust",
+          "lineNumber": 49
+        },
+        {
+          "caller": "compute_ber_percent",
+          "callee": "len",
+          "lineNumber": 51
+        },
+        {
+          "caller": "compute_ber_percent",
+          "callee": "range",
+          "lineNumber": 56
+        },
+        {
+          "caller": "compute_ber_percent",
+          "callee": "len",
+          "lineNumber": 56
+        },
+        {
+          "caller": "compute_ber_percent",
+          "callee": "np.unpackbits",
+          "lineNumber": 58
+        },
+        {
+          "caller": "compute_ber_percent",
+          "callee": "np.frombuffer",
+          "lineNumber": 58
+        },
+        {
+          "caller": "compute_ber_percent",
+          "callee": "np.unpackbits",
+          "lineNumber": 59
+        },
+        {
+          "caller": "compute_ber_percent",
+          "callee": "np.frombuffer",
+          "lineNumber": 59
+        },
+        {
+          "caller": "compute_ber_percent",
+          "callee": "float",
+          "lineNumber": 60
+        },
+        {
+          "caller": "compute_ber_percent",
+          "callee": "hamming",
+          "lineNumber": 60
+        },
+        {
+          "caller": "compute_ber_percent",
+          "callee": "len",
+          "lineNumber": 60
+        },
+        {
+          "caller": "compute_ciphertext_entropy",
+          "callee": "base64.urlsafe_b64decode",
+          "lineNumber": 69
+        },
+        {
+          "caller": "compute_ciphertext_entropy",
+          "callee": "np.frombuffer",
+          "lineNumber": 73
+        },
+        {
+          "caller": "compute_ciphertext_entropy",
+          "callee": "np.bincount",
+          "lineNumber": 74
+        },
+        {
+          "caller": "compute_ciphertext_entropy",
+          "callee": "float",
+          "lineNumber": 75
+        },
+        {
+          "caller": "compute_ciphertext_entropy",
+          "callee": "entropy",
+          "lineNumber": 75
+        },
+        {
+          "caller": "compute_share_bit_entropies",
+          "callee": "np.unpackbits",
+          "lineNumber": 82
+        },
+        {
+          "caller": "compute_share_bit_entropies",
+          "callee": "np.frombuffer",
+          "lineNumber": 82
+        },
+        {
+          "caller": "compute_share_bit_entropies",
+          "callee": "np.bincount",
+          "lineNumber": 83
+        },
+        {
+          "caller": "compute_share_bit_entropies",
+          "callee": "results.append",
+          "lineNumber": 84
+        },
+        {
+          "caller": "compute_share_bit_entropies",
+          "callee": "float",
+          "lineNumber": 84
+        },
+        {
+          "caller": "compute_share_bit_entropies",
+          "callee": "entropy",
+          "lineNumber": 84
+        },
+        {
+          "caller": "compute_share_correlations",
+          "callee": "range",
+          "lineNumber": 91
+        },
+        {
+          "caller": "compute_share_correlations",
+          "callee": "len",
+          "lineNumber": 91
+        },
+        {
+          "caller": "compute_share_correlations",
+          "callee": "range",
+          "lineNumber": 92
+        },
+        {
+          "caller": "compute_share_correlations",
+          "callee": "len",
+          "lineNumber": 92
+        },
+        {
+          "caller": "compute_share_correlations",
+          "callee": "np.frombuffer(shares[i], dtype=np.uint8).astype",
+          "lineNumber": 93
+        },
+        {
+          "caller": "compute_share_correlations",
+          "callee": "np.frombuffer",
+          "lineNumber": 93
+        },
+        {
+          "caller": "compute_share_correlations",
+          "callee": "np.frombuffer(shares[j], dtype=np.uint8).astype",
+          "lineNumber": 94
+        },
+        {
+          "caller": "compute_share_correlations",
+          "callee": "np.frombuffer",
+          "lineNumber": 94
+        },
+        {
+          "caller": "compute_share_correlations",
+          "callee": "np.std",
+          "lineNumber": 95
+        },
+        {
+          "caller": "compute_share_correlations",
+          "callee": "np.std",
+          "lineNumber": 95
+        },
+        {
+          "caller": "compute_share_correlations",
+          "callee": "float",
+          "lineNumber": 98
+        },
+        {
+          "caller": "compute_share_correlations",
+          "callee": "pearsonr",
+          "lineNumber": 98
+        },
+        {
+          "caller": "compute_share_correlations",
+          "callee": "pairs.append",
+          "lineNumber": 99
+        },
+        {
+          "caller": "compute_share_correlations",
+          "callee": "float",
+          "lineNumber": 101
+        },
+        {
+          "caller": "compute_share_correlations",
+          "callee": "np.mean",
+          "lineNumber": 101
+        },
+        {
+          "caller": "verify_n_minus_one_blocked",
+          "callee": "len",
+          "lineNumber": 107
+        },
+        {
+          "caller": "verify_n_minus_one_blocked",
+          "callee": "combine_and_decrypt",
+          "lineNumber": 110
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "os.urandom",
+          "lineNumber": 118
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "encrypt_and_split",
+          "lineNumber": 119
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "combine_and_decrypt",
+          "lineNumber": 120
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "compute_ber_percent",
+          "lineNumber": 123
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "verify_n_minus_one_blocked",
+          "lineNumber": 124
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "compute_ciphertext_entropy",
+          "lineNumber": 125
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "float",
+          "lineNumber": 126
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "np.mean",
+          "lineNumber": 126
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "compute_share_bit_entropies",
+          "lineNumber": 126
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "compute_share_correlations",
+          "lineNumber": 127
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "round",
+          "lineNumber": 135
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "bool",
+          "lineNumber": 136
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "round",
+          "lineNumber": 137
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "bool",
+          "lineNumber": 138
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "round",
+          "lineNumber": 139
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "round",
+          "lineNumber": 140
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "round",
+          "lineNumber": 141
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "round",
+          "lineNumber": 142
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "round",
+          "lineNumber": 143
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "round",
+          "lineNumber": 144
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "round",
+          "lineNumber": 145
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "round",
+          "lineNumber": 146
+        },
+        {
+          "caller": "run_single_payload_benchmark",
+          "callee": "round",
+          "lineNumber": 149
+        },
+        {
+          "caller": "run_full_benchmark",
+          "callee": "len",
+          "lineNumber": 161
+        },
+        {
+          "caller": "run_full_benchmark",
+          "callee": "enumerate",
+          "lineNumber": 162
+        },
+        {
+          "caller": "run_full_benchmark",
+          "callee": "progress_callback",
+          "lineNumber": 164
+        },
+        {
+          "caller": "run_full_benchmark",
+          "callee": "rows.append",
+          "lineNumber": 165
+        },
+        {
+          "caller": "run_full_benchmark",
+          "callee": "run_single_payload_benchmark",
+          "lineNumber": 165
+        },
+        {
+          "caller": "run_full_benchmark",
+          "callee": "progress_callback",
+          "lineNumber": 167
+        },
+        {
+          "caller": "run_full_benchmark",
+          "callee": "pd.DataFrame",
+          "lineNumber": 168
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "df[\"Payload\"].tolist",
+          "lineNumber": 173
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "np.arange",
+          "lineNumber": 174
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "len",
+          "lineNumber": 174
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "plt.subplots",
+          "lineNumber": 177
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_time.plot",
+          "lineNumber": 178
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_time.plot",
+          "lineNumber": 179
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_time.plot",
+          "lineNumber": 180
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_time.plot",
+          "lineNumber": 181
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_time.set_title",
+          "lineNumber": 182
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_time.set_xlabel",
+          "lineNumber": 183
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_time.set_ylabel",
+          "lineNumber": 184
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_time.set_xticks",
+          "lineNumber": 185
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_time.set_xticklabels",
+          "lineNumber": 186
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_time.grid",
+          "lineNumber": 187
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_time.legend",
+          "lineNumber": 188
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "fig_time.tight_layout",
+          "lineNumber": 189
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "plt.subplots",
+          "lineNumber": 192
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_ct.plot",
+          "lineNumber": 193
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_ct.axhline",
+          "lineNumber": 194
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_ct.set_title",
+          "lineNumber": 195
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_ct.set_xlabel",
+          "lineNumber": 196
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_ct.set_ylabel",
+          "lineNumber": 197
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_ct.set_xticks",
+          "lineNumber": 198
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_ct.set_xticklabels",
+          "lineNumber": 199
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "float",
+          "lineNumber": 200
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "df[\"Entropi Ciphertext (bit/byte)\"].min",
+          "lineNumber": 200
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_ct.set_ylim",
+          "lineNumber": 201
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "min",
+          "lineNumber": 201
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_ct.grid",
+          "lineNumber": 202
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_ct.legend",
+          "lineNumber": 203
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_sh.plot",
+          "lineNumber": 205
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_sh.axhline",
+          "lineNumber": 206
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_sh.set_title",
+          "lineNumber": 207
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_sh.set_xlabel",
+          "lineNumber": 208
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_sh.set_ylabel",
+          "lineNumber": 209
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_sh.set_xticks",
+          "lineNumber": 210
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_sh.set_xticklabels",
+          "lineNumber": 211
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "float",
+          "lineNumber": 212
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "df[\"Entropi Bit Share\"].min",
+          "lineNumber": 212
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_sh.set_ylim",
+          "lineNumber": 213
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "min",
+          "lineNumber": 213
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_sh.grid",
+          "lineNumber": 214
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_sh.legend",
+          "lineNumber": 215
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "fig_ent.tight_layout",
+          "lineNumber": 216
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "plt.subplots",
+          "lineNumber": 219
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "c.startswith",
+          "lineNumber": 220
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_corr.plot",
+          "lineNumber": 222
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "col.replace",
+          "lineNumber": 222
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_corr.plot",
+          "lineNumber": 223
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_corr.axhline",
+          "lineNumber": 231
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_corr.set_title",
+          "lineNumber": 232
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_corr.set_xlabel",
+          "lineNumber": 233
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_corr.set_ylabel",
+          "lineNumber": 234
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_corr.set_xticks",
+          "lineNumber": 235
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_corr.set_xticklabels",
+          "lineNumber": 236
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "df[corr_cols + [\"Korelasi Antar Share (Mean)\"]].to_numpy",
+          "lineNumber": 237
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "float",
+          "lineNumber": 238
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "np.max",
+          "lineNumber": 238
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "np.abs",
+          "lineNumber": 238
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "max",
+          "lineNumber": 239
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "min",
+          "lineNumber": 239
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_corr.set_ylim",
+          "lineNumber": 240
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_corr.grid",
+          "lineNumber": 241
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_corr.legend",
+          "lineNumber": 242
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "fig_corr.tight_layout",
+          "lineNumber": 243
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "plt.subplots",
+          "lineNumber": 246
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_exp.bar",
+          "lineNumber": 247
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_exp.axhline",
+          "lineNumber": 248
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_exp.set_title",
+          "lineNumber": 249
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_exp.set_xlabel",
+          "lineNumber": 250
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_exp.set_ylabel",
+          "lineNumber": 251
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_exp.set_xticks",
+          "lineNumber": 252
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_exp.set_xticklabels",
+          "lineNumber": 253
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_exp.grid",
+          "lineNumber": 254
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "ax_exp.legend",
+          "lineNumber": 255
+        },
+        {
+          "caller": "build_benchmark_figures",
+          "callee": "fig_exp.tight_layout",
+          "lineNumber": 256
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 8,
+        "functionCount": 8,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "run_benchmark_export.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 55,
+      "nonEmptyLines": 42,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 12,
+          "endLine": 51,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "main",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "Path",
+          "lineNumber": 13
+        },
+        {
+          "caller": "main",
+          "callee": "out_dir.mkdir",
+          "lineNumber": 14
+        },
+        {
+          "caller": "on_progress",
+          "callee": "print",
+          "lineNumber": 17
+        },
+        {
+          "caller": "main",
+          "callee": "run_full_benchmark",
+          "lineNumber": 19
+        },
+        {
+          "caller": "main",
+          "callee": "df.to_csv",
+          "lineNumber": 22
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 23
+        },
+        {
+          "caller": "main",
+          "callee": "build_benchmark_figures",
+          "lineNumber": 25
+        },
+        {
+          "caller": "main",
+          "callee": "figs.items",
+          "lineNumber": 26
+        },
+        {
+          "caller": "main",
+          "callee": "fig.savefig",
+          "lineNumber": 28
+        },
+        {
+          "caller": "main",
+          "callee": "plt.close",
+          "lineNumber": 29
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 30
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 32
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 33
+        },
+        {
+          "caller": "main",
+          "callee": "df[\n            [\n                \"Payload\",\n                \"Hash Match\",\n                \"BER (%)\",\n                \"n-1 Blocked\",\n                \"Entropi Ciphertext (bit/byte)\",\n                \"Entropi Bit Share\",\n                \"Korelasi Antar Share (Mean)\",\n                \"Ekspansi (%)\",\n                \"Enc (ms)\",\n                \"Split (ms)\",\n                \"Comb (ms)\",\n                \"Dec (ms)\",\n                \"Total (ms)\",\n            ]\n        ].to_string",
+          "lineNumber": 34
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "web_app.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 521,
+      "nonEmptyLines": 437,
+      "functions": [
+        {
+          "name": "_safe_filename",
+          "startLine": 74,
+          "endLine": 76,
+          "params": [
+            "name",
+            "fallback"
+          ]
+        },
+        {
+          "name": "_strip_vault_suffix",
+          "startLine": 79,
+          "endLine": 83,
+          "params": [
+            "filename"
+          ]
+        },
+        {
+          "name": "_build_preview",
+          "startLine": 86,
+          "endLine": 101,
+          "params": [
+            "data",
+            "max_chars"
+          ]
+        },
+        {
+          "name": "_summarize_benchmark",
+          "startLine": 104,
+          "endLine": 115,
+          "params": [
+            "df"
+          ]
+        },
+        {
+          "name": "_df_to_json_rows",
+          "startLine": 118,
+          "endLine": 127,
+          "params": [
+            "df"
+          ]
+        },
+        {
+          "name": "_save_benchmark_outputs",
+          "startLine": 130,
+          "endLine": 146,
+          "params": [
+            "df",
+            "is_full"
+          ]
+        },
+        {
+          "name": "index_page",
+          "startLine": 149,
+          "endLine": 150,
+          "params": [
+            "_request"
+          ]
+        },
+        {
+          "name": "api_encrypt",
+          "startLine": 153,
+          "endLine": 240,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "api_download_artifact",
+          "startLine": 243,
+          "endLine": 272,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "api_decrypt",
+          "startLine": 275,
+          "endLine": 406,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "api_download_recovered",
+          "startLine": 409,
+          "endLine": 418,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "api_benchmark_cached",
+          "startLine": 421,
+          "endLine": 441,
+          "params": [
+            "_request"
+          ]
+        },
+        {
+          "name": "api_benchmark_stream",
+          "startLine": 444,
+          "endLine": 482,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "api_benchmark_csv",
+          "startLine": 485,
+          "endLine": 492,
+          "params": [
+            "_request"
+          ]
+        },
+        {
+          "name": "json_http_exception",
+          "startLine": 495,
+          "endLine": 496,
+          "params": [
+            "_request",
+            "exc"
+          ]
+        },
+        {
+          "name": "create_app",
+          "startLine": 499,
+          "endLine": 514,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "JobStore",
+          "startLine": 51,
+          "endLine": 67,
+          "methods": [
+            "__init__",
+            "put",
+            "get"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "JobStore",
+          "line": 51,
+          "isDefault": false
+        },
+        {
+          "name": "_safe_filename",
+          "line": 74,
+          "isDefault": false
+        },
+        {
+          "name": "_strip_vault_suffix",
+          "line": 79,
+          "isDefault": false
+        },
+        {
+          "name": "_build_preview",
+          "line": 86,
+          "isDefault": false
+        },
+        {
+          "name": "_summarize_benchmark",
+          "line": 104,
+          "isDefault": false
+        },
+        {
+          "name": "_df_to_json_rows",
+          "line": 118,
+          "isDefault": false
+        },
+        {
+          "name": "_save_benchmark_outputs",
+          "line": 130,
+          "isDefault": false
+        },
+        {
+          "name": "index_page",
+          "line": 149,
+          "isDefault": false
+        },
+        {
+          "name": "api_encrypt",
+          "line": 153,
+          "isDefault": false
+        },
+        {
+          "name": "api_download_artifact",
+          "line": 243,
+          "isDefault": false
+        },
+        {
+          "name": "api_decrypt",
+          "line": 275,
+          "isDefault": false
+        },
+        {
+          "name": "api_download_recovered",
+          "line": 409,
+          "isDefault": false
+        },
+        {
+          "name": "api_benchmark_cached",
+          "line": 421,
+          "isDefault": false
+        },
+        {
+          "name": "api_benchmark_stream",
+          "line": 444,
+          "isDefault": false
+        },
+        {
+          "name": "api_benchmark_csv",
+          "line": 485,
+          "isDefault": false
+        },
+        {
+          "name": "json_http_exception",
+          "line": 495,
+          "isDefault": false
+        },
+        {
+          "name": "create_app",
+          "line": 499,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "OrderedDict",
+          "lineNumber": 56
+        },
+        {
+          "caller": "put",
+          "callee": "uuid.uuid4",
+          "lineNumber": 59
+        },
+        {
+          "caller": "put",
+          "callee": "self._items.move_to_end",
+          "lineNumber": 61
+        },
+        {
+          "caller": "put",
+          "callee": "len",
+          "lineNumber": 62
+        },
+        {
+          "caller": "put",
+          "callee": "self._items.popitem",
+          "lineNumber": 63
+        },
+        {
+          "caller": "get",
+          "callee": "self._items.get",
+          "lineNumber": 67
+        },
+        {
+          "caller": "_safe_filename",
+          "callee": "Path(name).name.replace('\"', \"\").replace(\"\\r\", \"\").replace(\"\\n\", \"\").strip",
+          "lineNumber": 75
+        },
+        {
+          "caller": "_safe_filename",
+          "callee": "Path(name).name.replace('\"', \"\").replace(\"\\r\", \"\").replace",
+          "lineNumber": 75
+        },
+        {
+          "caller": "_safe_filename",
+          "callee": "Path(name).name.replace('\"', \"\").replace",
+          "lineNumber": 75
+        },
+        {
+          "caller": "_safe_filename",
+          "callee": "Path(name).name.replace",
+          "lineNumber": 75
+        },
+        {
+          "caller": "_safe_filename",
+          "callee": "Path",
+          "lineNumber": 75
+        },
+        {
+          "caller": "_strip_vault_suffix",
+          "callee": "_safe_filename",
+          "lineNumber": 80
+        },
+        {
+          "caller": "_strip_vault_suffix",
+          "callee": "clean.lower().endswith",
+          "lineNumber": 81
+        },
+        {
+          "caller": "_strip_vault_suffix",
+          "callee": "clean.lower",
+          "lineNumber": 81
+        },
+        {
+          "caller": "_strip_vault_suffix",
+          "callee": "len",
+          "lineNumber": 81
+        },
+        {
+          "caller": "_build_preview",
+          "callee": "sample.decode",
+          "lineNumber": 89
+        },
+        {
+          "caller": "_build_preview",
+          "callee": "all",
+          "lineNumber": 90
+        },
+        {
+          "caller": "_build_preview",
+          "callee": "ch.isprintable",
+          "lineNumber": 90
+        },
+        {
+          "caller": "_build_preview",
+          "callee": "len",
+          "lineNumber": 92
+        },
+        {
+          "caller": "_build_preview",
+          "callee": "\" \".join",
+          "lineNumber": 98
+        },
+        {
+          "caller": "_build_preview",
+          "callee": "len",
+          "lineNumber": 99
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "int",
+          "lineNumber": 105
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "len",
+          "lineNumber": 105
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "int",
+          "lineNumber": 108
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "df[\"Hash Match\"].astype(bool).sum",
+          "lineNumber": 108
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "df[\"Hash Match\"].astype",
+          "lineNumber": 108
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "int",
+          "lineNumber": 109
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "df[\"n-1 Blocked\"].astype(bool).sum",
+          "lineNumber": 109
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "df[\"n-1 Blocked\"].astype",
+          "lineNumber": 109
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "round",
+          "lineNumber": 110
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "float",
+          "lineNumber": 110
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "df[\"BER (%)\"].max",
+          "lineNumber": 110
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "round",
+          "lineNumber": 111
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "float",
+          "lineNumber": 111
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "df[\"Entropi Ciphertext (bit/byte)\"].min",
+          "lineNumber": 111
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "round",
+          "lineNumber": 112
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "float",
+          "lineNumber": 112
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "df[\"Entropi Ciphertext (bit/byte)\"].max",
+          "lineNumber": 112
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "round",
+          "lineNumber": 113
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "float",
+          "lineNumber": 113
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "max",
+          "lineNumber": 113
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "df[\"Split (ms)\"].max",
+          "lineNumber": 113
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "df[\"Comb (ms)\"].max",
+          "lineNumber": 113
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "round",
+          "lineNumber": 114
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "float",
+          "lineNumber": 114
+        },
+        {
+          "caller": "_summarize_benchmark",
+          "callee": "df[\"Total (ms)\"].max",
+          "lineNumber": 114
+        },
+        {
+          "caller": "_df_to_json_rows",
+          "callee": "df.to_dict",
+          "lineNumber": 120
+        },
+        {
+          "caller": "_df_to_json_rows",
+          "callee": "raw_row.items",
+          "lineNumber": 122
+        },
+        {
+          "caller": "_df_to_json_rows",
+          "callee": "hasattr",
+          "lineNumber": 123
+        },
+        {
+          "caller": "_df_to_json_rows",
+          "callee": "v.item",
+          "lineNumber": 124
+        },
+        {
+          "caller": "_df_to_json_rows",
+          "callee": "str",
+          "lineNumber": 125
+        },
+        {
+          "caller": "_df_to_json_rows",
+          "callee": "records.append",
+          "lineNumber": 126
+        },
+        {
+          "caller": "_save_benchmark_outputs",
+          "callee": "OUTPUTS_DIR.mkdir",
+          "lineNumber": 131
+        },
+        {
+          "caller": "_save_benchmark_outputs",
+          "callee": "df.to_csv",
+          "lineNumber": 133
+        },
+        {
+          "caller": "_save_benchmark_outputs",
+          "callee": "df.to_csv",
+          "lineNumber": 136
+        },
+        {
+          "caller": "_save_benchmark_outputs",
+          "callee": "build_benchmark_figures",
+          "lineNumber": 139
+        },
+        {
+          "caller": "_save_benchmark_outputs",
+          "callee": "figs.items",
+          "lineNumber": 141
+        },
+        {
+          "caller": "_save_benchmark_outputs",
+          "callee": "fig.savefig",
+          "lineNumber": 143
+        },
+        {
+          "caller": "_save_benchmark_outputs",
+          "callee": "plt.close",
+          "lineNumber": 144
+        },
+        {
+          "caller": "index_page",
+          "callee": "FileResponse",
+          "lineNumber": 150
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "request.form",
+          "lineNumber": 154
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "form.get",
+          "lineNumber": 155
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "isinstance",
+          "lineNumber": 156
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "JSONResponse",
+          "lineNumber": 157
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "uploaded.read",
+          "lineNumber": 159
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "len",
+          "lineNumber": 160
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "JSONResponse",
+          "lineNumber": 161
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "int",
+          "lineNumber": 164
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "form.get",
+          "lineNumber": 164
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "JSONResponse",
+          "lineNumber": 166
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "JSONResponse",
+          "lineNumber": 168
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "_safe_filename",
+          "lineNumber": 170
+        },
+        {
+          "caller": "_run",
+          "callee": "encrypt_and_split",
+          "lineNumber": 174
+        },
+        {
+          "caller": "_run",
+          "callee": "compute_ciphertext_entropy",
+          "lineNumber": 175
+        },
+        {
+          "caller": "_run",
+          "callee": "compute_share_bit_entropies",
+          "lineNumber": 176
+        },
+        {
+          "caller": "_run",
+          "callee": "compute_share_correlations",
+          "lineNumber": 177
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "anyio.to_thread.run_sync",
+          "lineNumber": 186
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "ENC_STORE.put",
+          "lineNumber": 189
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "sha256_hex",
+          "lineNumber": 196
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "res.vault_bytes[:360].decode",
+          "lineNumber": 202
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "len",
+          "lineNumber": 203
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "share.hex",
+          "lineNumber": 210
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "len",
+          "lineNumber": 211
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "round",
+          "lineNumber": 212
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "enumerate",
+          "lineNumber": 215
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "JSONResponse",
+          "lineNumber": 218
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "round",
+          "lineNumber": 225
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "round",
+          "lineNumber": 226
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "round",
+          "lineNumber": 227
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "round",
+          "lineNumber": 229
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "round",
+          "lineNumber": 230
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "round",
+          "lineNumber": 232
+        },
+        {
+          "caller": "api_encrypt",
+          "callee": "_build_preview",
+          "lineNumber": 234
+        },
+        {
+          "caller": "api_download_artifact",
+          "callee": "ENC_STORE.get",
+          "lineNumber": 246
+        },
+        {
+          "caller": "api_download_artifact",
+          "callee": "JSONResponse",
+          "lineNumber": 248
+        },
+        {
+          "caller": "api_download_artifact",
+          "callee": "Response",
+          "lineNumber": 252
+        },
+        {
+          "caller": "api_download_artifact",
+          "callee": "int",
+          "lineNumber": 260
+        },
+        {
+          "caller": "api_download_artifact",
+          "callee": "JSONResponse",
+          "lineNumber": 262
+        },
+        {
+          "caller": "api_download_artifact",
+          "callee": "len",
+          "lineNumber": 264
+        },
+        {
+          "caller": "api_download_artifact",
+          "callee": "JSONResponse",
+          "lineNumber": 265
+        },
+        {
+          "caller": "api_download_artifact",
+          "callee": "Response",
+          "lineNumber": 266
+        },
+        {
+          "caller": "api_download_artifact",
+          "callee": "JSONResponse",
+          "lineNumber": 272
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "request.form",
+          "lineNumber": 276
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "str(form.get(\"use_job_id\", \"\")).strip",
+          "lineNumber": 277
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "str",
+          "lineNumber": 277
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "form.get",
+          "lineNumber": 277
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "str(form.get(\"simulate_tamper\", \"false\")).lower",
+          "lineNumber": 278
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "str",
+          "lineNumber": 278
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "form.get",
+          "lineNumber": 278
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "str(form.get(\"expected_sha256\", \"\")).strip().lower",
+          "lineNumber": 279
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "str(form.get(\"expected_sha256\", \"\")).strip",
+          "lineNumber": 279
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "str",
+          "lineNumber": 279
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "form.get",
+          "lineNumber": 279
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "form.get",
+          "lineNumber": 285
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "ENC_STORE.get",
+          "lineNumber": 286
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "isinstance",
+          "lineNumber": 288
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "uploaded_vault.read",
+          "lineNumber": 289
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "_safe_filename",
+          "lineNumber": 290
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "len",
+          "lineNumber": 295
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "JSONResponse",
+          "lineNumber": 296
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "sha256_hex",
+          "lineNumber": 298
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "form.get",
+          "lineNumber": 303
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "isinstance",
+          "lineNumber": 304
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "ref_file.read",
+          "lineNumber": 305
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "len",
+          "lineNumber": 306
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "sha256_hex",
+          "lineNumber": 309
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "str(form.get(\"session_share_indices\", \"\")).strip",
+          "lineNumber": 314
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "str",
+          "lineNumber": 314
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "form.get",
+          "lineNumber": 314
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "json.loads",
+          "lineNumber": 317
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "int",
+          "lineNumber": 319
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "len",
+          "lineNumber": 320
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "shares.append",
+          "lineNumber": 321
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "JSONResponse",
+          "lineNumber": 323
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "form.getlist",
+          "lineNumber": 326
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "isinstance",
+          "lineNumber": 327
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "uploaded_key.read",
+          "lineNumber": 328
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "len",
+          "lineNumber": 329
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "shares.append",
+          "lineNumber": 331
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "parse_share_input",
+          "lineNumber": 331
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "_safe_filename",
+          "lineNumber": 333
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "JSONResponse",
+          "lineNumber": 334
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "str(form.get(\"share_hexes\", \"\")).strip",
+          "lineNumber": 337
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "str",
+          "lineNumber": 337
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "form.get",
+          "lineNumber": 337
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "json.loads",
+          "lineNumber": 340
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "JSONResponse",
+          "lineNumber": 342
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "enumerate",
+          "lineNumber": 343
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "isinstance",
+          "lineNumber": 344
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "hex_str.strip",
+          "lineNumber": 344
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "shares.append",
+          "lineNumber": 346
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "parse_share_input",
+          "lineNumber": 346
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "JSONResponse",
+          "lineNumber": 348
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "JSONResponse",
+          "lineNumber": 351
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "tamper_vault_byte",
+          "lineNumber": 353
+        },
+        {
+          "caller": "_decrypt",
+          "callee": "combine_and_decrypt",
+          "lineNumber": 356
+        },
+        {
+          "caller": "_decrypt",
+          "callee": "round",
+          "lineNumber": 359
+        },
+        {
+          "caller": "_decrypt",
+          "callee": "compute_ber_percent",
+          "lineNumber": 359
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "anyio.to_thread.run_sync",
+          "lineNumber": 363
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "JSONResponse",
+          "lineNumber": 365
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "JSONResponse",
+          "lineNumber": 378
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "str",
+          "lineNumber": 378
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "_strip_vault_suffix",
+          "lineNumber": 381
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "REC_STORE.put",
+          "lineNumber": 382
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "JSONResponse",
+          "lineNumber": 393
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "len",
+          "lineNumber": 397
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "round",
+          "lineNumber": 401
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "round",
+          "lineNumber": 402
+        },
+        {
+          "caller": "api_decrypt",
+          "callee": "_build_preview",
+          "lineNumber": 403
+        },
+        {
+          "caller": "api_download_recovered",
+          "callee": "REC_STORE.get",
+          "lineNumber": 411
+        },
+        {
+          "caller": "api_download_recovered",
+          "callee": "JSONResponse",
+          "lineNumber": 413
+        },
+        {
+          "caller": "api_download_recovered",
+          "callee": "Response",
+          "lineNumber": 414
+        },
+        {
+          "caller": "api_benchmark_cached",
+          "callee": "CACHED_BENCHMARK_CSV.exists",
+          "lineNumber": 422
+        },
+        {
+          "caller": "api_benchmark_cached",
+          "callee": "JSONResponse",
+          "lineNumber": 423
+        },
+        {
+          "caller": "api_benchmark_cached",
+          "callee": "pd.read_csv",
+          "lineNumber": 425
+        },
+        {
+          "caller": "api_benchmark_cached",
+          "callee": "JSONResponse",
+          "lineNumber": 426
+        },
+        {
+          "caller": "api_benchmark_cached",
+          "callee": "_df_to_json_rows",
+          "lineNumber": 430
+        },
+        {
+          "caller": "api_benchmark_cached",
+          "callee": "_summarize_benchmark",
+          "lineNumber": 431
+        },
+        {
+          "caller": "api_benchmark_cached",
+          "callee": "int",
+          "lineNumber": 439
+        },
+        {
+          "caller": "api_benchmark_cached",
+          "callee": "CACHED_BENCHMARK_CSV.stat",
+          "lineNumber": 439
+        },
+        {
+          "caller": "api_benchmark_stream",
+          "callee": "request.query_params.get",
+          "lineNumber": 445
+        },
+        {
+          "caller": "event_stream",
+          "callee": "len",
+          "lineNumber": 451
+        },
+        {
+          "caller": "event_stream",
+          "callee": "enumerate",
+          "lineNumber": 452
+        },
+        {
+          "caller": "event_stream",
+          "callee": "json.dumps",
+          "lineNumber": 459
+        },
+        {
+          "caller": "event_stream",
+          "callee": "anyio.to_thread.run_sync",
+          "lineNumber": 460
+        },
+        {
+          "caller": "event_stream",
+          "callee": "rows.append",
+          "lineNumber": 461
+        },
+        {
+          "caller": "event_stream",
+          "callee": "pd.DataFrame",
+          "lineNumber": 463
+        },
+        {
+          "caller": "event_stream",
+          "callee": "anyio.to_thread.run_sync",
+          "lineNumber": 464
+        },
+        {
+          "caller": "event_stream",
+          "callee": "_df_to_json_rows",
+          "lineNumber": 470
+        },
+        {
+          "caller": "event_stream",
+          "callee": "_summarize_benchmark",
+          "lineNumber": 471
+        },
+        {
+          "caller": "event_stream",
+          "callee": "int",
+          "lineNumber": 474
+        },
+        {
+          "caller": "event_stream",
+          "callee": "time.time",
+          "lineNumber": 474
+        },
+        {
+          "caller": "event_stream",
+          "callee": "json.dumps",
+          "lineNumber": 476
+        },
+        {
+          "caller": "api_benchmark_stream",
+          "callee": "StreamingResponse",
+          "lineNumber": 478
+        },
+        {
+          "caller": "api_benchmark_stream",
+          "callee": "event_stream",
+          "lineNumber": 479
+        },
+        {
+          "caller": "api_benchmark_csv",
+          "callee": "CACHED_BENCHMARK_CSV.exists",
+          "lineNumber": 486
+        },
+        {
+          "caller": "api_benchmark_csv",
+          "callee": "JSONResponse",
+          "lineNumber": 487
+        },
+        {
+          "caller": "api_benchmark_csv",
+          "callee": "FileResponse",
+          "lineNumber": 488
+        },
+        {
+          "caller": "json_http_exception",
+          "callee": "JSONResponse",
+          "lineNumber": 496
+        },
+        {
+          "caller": "json_http_exception",
+          "callee": "str",
+          "lineNumber": 496
+        },
+        {
+          "caller": "create_app",
+          "callee": "OUTPUTS_DIR.mkdir",
+          "lineNumber": 500
+        },
+        {
+          "caller": "create_app",
+          "callee": "Route",
+          "lineNumber": 502
+        },
+        {
+          "caller": "create_app",
+          "callee": "Route",
+          "lineNumber": 503
+        },
+        {
+          "caller": "create_app",
+          "callee": "Route",
+          "lineNumber": 504
+        },
+        {
+          "caller": "create_app",
+          "callee": "Route",
+          "lineNumber": 505
+        },
+        {
+          "caller": "create_app",
+          "callee": "Route",
+          "lineNumber": 506
+        },
+        {
+          "caller": "create_app",
+          "callee": "Route",
+          "lineNumber": 507
+        },
+        {
+          "caller": "create_app",
+          "callee": "Route",
+          "lineNumber": 508
+        },
+        {
+          "caller": "create_app",
+          "callee": "Route",
+          "lineNumber": 509
+        },
+        {
+          "caller": "create_app",
+          "callee": "Route",
+          "lineNumber": 510
+        },
+        {
+          "caller": "create_app",
+          "callee": "Mount",
+          "lineNumber": 511
+        },
+        {
+          "caller": "create_app",
+          "callee": "StaticFiles",
+          "lineNumber": 511
+        },
+        {
+          "caller": "create_app",
+          "callee": "str",
+          "lineNumber": 511
+        },
+        {
+          "caller": "create_app",
+          "callee": "Mount",
+          "lineNumber": 512
+        },
+        {
+          "caller": "create_app",
+          "callee": "StaticFiles",
+          "lineNumber": 512
+        },
+        {
+          "caller": "create_app",
+          "callee": "str",
+          "lineNumber": 512
+        },
+        {
+          "caller": "create_app",
+          "callee": "Starlette",
+          "lineNumber": 514
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 17,
+        "functionCount": 16,
+        "classCount": 1
+      }
+    }
+  ]
+}

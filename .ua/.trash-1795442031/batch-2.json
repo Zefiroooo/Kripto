@@ -1,0 +1,1081 @@
+{
+  "nodes": [
+    {
+      "id": "file:metrics.py",
+      "type": "file",
+      "name": "metrics.py",
+      "filePath": "metrics.py",
+      "summary": "Modul evaluasi keamanan dan performa kriptografi yang menghitung Bit Error Rate (BER), entropi Shannon ciphertext dan bit share, korelasi Pearson antar-share, serta menjalankan benchmark otomatis 10 payload (1 KB hingga 50 MB). Modul ini juga membangun empat grafik Matplotlib untuk memvisualisasikan waktu proses, entropi, independensi share, dan ekspansi ukuran berkas.",
+      "tags": [
+        "metrik-keamanan",
+        "benchmark",
+        "entropi-shannon",
+        "visualisasi-matplotlib",
+        "evaluasi-performa"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:metrics.py:compute_ber_percent",
+      "type": "function",
+      "name": "compute_ber_percent",
+      "filePath": "metrics.py",
+      "lineRange": [38, 61],
+      "summary": "Menghitung persentase Bit Error Rate (BER) antara data asli dan data hasil pemulihan menggunakan jarak Hamming dari SciPy secara bertahap per potongan memori 2 MB. Jika panjang kedua byte berbeda, data yang lebih pendek diberi padding nol agar perbandingan bit tetap terukur.",
+      "tags": [
+        "bit-error-rate",
+        "jarak-hamming",
+        "integritas-data",
+        "pemrosesan-chunk"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:metrics.py:compute_ciphertext_entropy",
+      "type": "function",
+      "name": "compute_ciphertext_entropy",
+      "filePath": "metrics.py",
+      "lineRange": [64, 75],
+      "summary": "Menghitung entropi Shannon dalam satuan bit per byte (maksimum 8.0) pada token ciphertext Fernet setelah didekode dari Base64 URL-safe. Nilai mendekati 8.0 menunjukkan distribusi byte acak yang baik pada ciphertext.",
+      "tags": [
+        "entropi-ciphertext",
+        "entropi-shannon",
+        "keacakan-kriptografi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:metrics.py:compute_share_bit_entropies",
+      "type": "function",
+      "name": "compute_share_bit_entropies",
+      "filePath": "metrics.py",
+      "lineRange": [78, 85],
+      "summary": "Menghitung entropi Shannon biner (bit per bit, maksimum 1.0) untuk setiap share kunci 32-byte hasil pembagian XOR. Metrik ini mengevaluasi keseimbangan distribusi bit 0 dan 1 pada masing-masing share.",
+      "tags": [
+        "entropi-share",
+        "entropi-biner",
+        "secret-sharing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:metrics.py:compute_share_correlations",
+      "type": "function",
+      "name": "compute_share_correlations",
+      "filePath": "metrics.py",
+      "lineRange": [88, 102],
+      "summary": "Menghitung koefisien korelasi Pearson untuk setiap pasangan vektor share kunci 32-byte beserta nilai rata-ratanya. Nilai korelasi mendekati nol membuktikan independensi statistik antar-share kunci XOR.",
+      "tags": [
+        "korelasi-pearson",
+        "independensi-share",
+        "analisis-statistik"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:metrics.py:verify_n_minus_one_blocked",
+      "type": "function",
+      "name": "verify_n_minus_one_blocked",
+      "filePath": "metrics.py",
+      "lineRange": [105, 113],
+      "summary": "Memverifikasi properti keamanan n-dari-n dengan mencoba mendekripsi berkas vault hanya menggunakan n-1 share kunci. Fungsi mengembalikan True apabila percobaan tersebut ditolak oleh verifikasi HMAC-SHA256 melalui pengecualian InvalidToken.",
+      "tags": [
+        "uji-keamanan",
+        "validasi-threshold",
+        "hmac-sha256"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:metrics.py:run_single_payload_benchmark",
+      "type": "function",
+      "name": "run_single_payload_benchmark",
+      "filePath": "metrics.py",
+      "lineRange": [116, 150],
+      "summary": "Menjalankan satu siklus pengujian lengkap (enkripsi, split XOR, combine XOR, dan dekripsi) pada payload acak berukuran tertentu serta menghimpun seluruh metrik performa dan keamanan. Mengembalikan kamus satu baris hasil benchmark termasuk waktu tiap tahap, kecocokan hash, BER, entropi, dan korelasi pasangan share.",
+      "tags": [
+        "benchmark-payload",
+        "pengujian-performa",
+        "metrik-keamanan",
+        "siklus-enkripsi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:metrics.py:run_full_benchmark",
+      "type": "function",
+      "name": "run_full_benchmark",
+      "filePath": "metrics.py",
+      "lineRange": [153, 168],
+      "summary": "Mengorkestrasi benchmark otomatis di seluruh spesifikasi ukuran payload (bawaan 10 payload dari 1 KB sampai 50 MB) dengan dukungan progress_callback untuk pelaporan progres secara real-time. Mengembalikan hasil gabungan dalam bentuk DataFrame Pandas.",
+      "tags": [
+        "benchmark-penuh",
+        "orkestrasi-pengujian",
+        "dataframe-pandas"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:metrics.py:build_benchmark_figures",
+      "type": "function",
+      "name": "build_benchmark_figures",
+      "filePath": "metrics.py",
+      "lineRange": [171, 263],
+      "summary": "Membangun empat objek grafik Matplotlib (timing, entropy, correlation, dan expansion) dari DataFrame hasil benchmark untuk kebutuhan laporan dan antarmuka web. Setiap grafik dilengkapi garis referensi ideal seperti batas entropi 8.0 bit/byte, korelasi 0.0, dan asimtot ekspansi Base64 sekitar 33,33%.",
+      "tags": [
+        "grafik-benchmark",
+        "matplotlib",
+        "visualisasi-data",
+        "laporan-evaluasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:run_benchmark_export.py",
+      "type": "file",
+      "name": "run_benchmark_export.py",
+      "filePath": "run_benchmark_export.py",
+      "summary": "Skrip CLI mandiri yang menjalankan benchmark penuh 10 payload (n=3) lalu mengekspor tabel hasil ke outputs/benchmark_10_payload.csv dan empat grafik PNG beresolusi tinggi ke direktori outputs/. Skrip ini memudahkan pembuatan artefak evaluasi yang juga dikonsumsi sebagai cache oleh server web.",
+      "tags": [
+        "entry-point",
+        "skrip-cli",
+        "ekspor-benchmark",
+        "artefak-evaluasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:run_benchmark_export.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "run_benchmark_export.py",
+      "lineRange": [12, 51],
+      "summary": "Titik masuk utama ekspor benchmark CLI yang menyiapkan direktori outputs/, menjalankan run_full_benchmark dengan pelaporan progres ke konsol, menyimpan berkas CSV serta empat grafik PNG, lalu mencetak ringkasan tabel metrik ke stdout.",
+      "tags": [
+        "entry-point",
+        "ekspor-csv",
+        "ekspor-grafik",
+        "cli"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web_app.py",
+      "type": "file",
+      "name": "web_app.py",
+      "filePath": "web_app.py",
+      "summary": "Server web ASGI berbasis Starlette dan Uvicorn yang menyediakan antarmuka HTML/CSS/JS statis serta REST API dan SSE untuk enkripsi-split, unduh artefak vault/share, dekripsi-verifikasi dengan simulasi tamper, serta benchmark cached maupun streaming. Operasi kriptografi dan benchmark berat dijalankan di worker thread via anyio agar event loop tetap responsif.",
+      "tags": [
+        "server-web",
+        "starlette",
+        "api-handler",
+        "sse",
+        "entry-point"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:web_app.py:JobStore",
+      "type": "class",
+      "name": "JobStore",
+      "filePath": "web_app.py",
+      "lineRange": [51, 67],
+      "summary": "Penyimpanan sementara di memori berbasis OrderedDict berkapasitas terbatas (LRU sederhana, bawaan 4 item) untuk menyimpan artefak sesi enkripsi dan berkas hasil pemulihan demo. Menyediakan metode put untuk menyimpan rekaman dengan ID acak 12 karakter hex serta get untuk mengambilnya kembali.",
+      "tags": [
+        "penyimpanan-sesi",
+        "cache-memori",
+        "ordered-dict",
+        "manajemen-artefak"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:_build_preview",
+      "type": "function",
+      "name": "_build_preview",
+      "filePath": "web_app.py",
+      "lineRange": [86, 101],
+      "summary": "Menghasilkan pratinjau aman dari data biner atau teks UTF-8 untuk ditampilkan di UI web. Jika 4096 byte awal valid UTF-8 dan dapat dicetak, fungsi mengembalikan cuplikan teks; jika tidak, fungsi mengembalikan representasi heksadesimal 64 byte pertama.",
+      "tags": [
+        "pratinjau-berkas",
+        "helper-internal",
+        "format-heksadesimal"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:_summarize_benchmark",
+      "type": "function",
+      "name": "_summarize_benchmark",
+      "filePath": "web_app.py",
+      "lineRange": [104, 115],
+      "summary": "Meringkas DataFrame hasil benchmark menjadi statistik agregat untuk kartu ringkasan di dashboard web, meliputi jumlah kecocokan hash, jumlah blokir n-1, BER maksimum, rentang entropi ciphertext, serta waktu proses maksimum.",
+      "tags": [
+        "ringkasan-benchmark",
+        "agregasi-metrik",
+        "helper-internal"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:_df_to_json_rows",
+      "type": "function",
+      "name": "_df_to_json_rows",
+      "filePath": "web_app.py",
+      "lineRange": [118, 127],
+      "summary": "Mengonversi baris-baris DataFrame Pandas menjadi daftar kamus Python murni yang aman diserialisasi ke JSON dengan mengekstrak tipe skalar NumPy melalui metode item().",
+      "tags": [
+        "serialisasi-json",
+        "konversi-dataframe",
+        "helper-internal"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:_save_benchmark_outputs",
+      "type": "function",
+      "name": "_save_benchmark_outputs",
+      "filePath": "web_app.py",
+      "lineRange": [130, 146],
+      "summary": "Menyimpan hasil benchmark (mode penuh atau cepat) ke berkas CSV serta merender empat grafik PNG ke direktori outputs/, lalu mengembalikan pemetaan URL publik grafik yang siap dimuat frontend.",
+      "tags": [
+        "penyimpanan-benchmark",
+        "ekspor-grafik",
+        "helper-internal"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:web_app.py:index_page",
+      "type": "function",
+      "name": "index_page",
+      "filePath": "web_app.py",
+      "lineRange": [149, 150],
+      "summary": "Handler endpoint GET / yang menyajikan halaman utama aplikasi web VaultXOR dari berkas static/index.html.",
+      "tags": [
+        "api-handler",
+        "halaman-utama",
+        "berkas-statis"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:api_encrypt",
+      "type": "function",
+      "name": "api_encrypt",
+      "filePath": "web_app.py",
+      "lineRange": [153, 240],
+      "summary": "Handler endpoint POST /api/encrypt yang memvalidasi berkas unggahan dan jumlah share (2-6), menjalankan enkripsi Fernet serta pemecahan kunci XOR beserta perhitungan entropi dan korelasi di thread terpisah, menyimpan artefak ke ENC_STORE, lalu mengembalikan ringkasan metrik dan tautan unduhan dalam JSON.",
+      "tags": [
+        "api-handler",
+        "endpoint-enkripsi",
+        "xor-secret-sharing",
+        "fernet"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:web_app.py:api_download_artifact",
+      "type": "function",
+      "name": "api_download_artifact",
+      "filePath": "web_app.py",
+      "lineRange": [243, 272],
+      "summary": "Handler endpoint GET /api/artifact/{job_id}/{kind} yang melayani pengunduhan berkas terenkripsi (.vault) atau berkas kunci individual (share_i.key) dari sesi ENC_STORE dengan header Content-Disposition attachment.",
+      "tags": [
+        "api-handler",
+        "unduh-artefak",
+        "vault",
+        "share-kunci"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:web_app.py:api_decrypt",
+      "type": "function",
+      "name": "api_decrypt",
+      "filePath": "web_app.py",
+      "lineRange": [275, 406],
+      "summary": "Handler endpoint POST /api/decrypt yang menerima berkas .vault dan share kunci dari tiga sumber (sesi demo, unggahan berkas .key, atau teks hex), mendukung simulasi modifikasi byte (tamper), memverifikasi HMAC-SHA256 sebelum dekripsi, menghitung kecocokan SHA-256 dan BER terhadap referensi, serta menyimpan berkas pulih ke REC_STORE.",
+      "tags": [
+        "api-handler",
+        "endpoint-dekripsi",
+        "verifikasi-hmac",
+        "simulasi-tamper"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:web_app.py:api_download_recovered",
+      "type": "function",
+      "name": "api_download_recovered",
+      "filePath": "web_app.py",
+      "lineRange": [409, 418],
+      "summary": "Handler endpoint GET /api/recovered/{rec_id} yang mengambil berkas hasil dekripsi dari REC_STORE dan mengirimkannya sebagai unduhan biner dengan nama asli tanpa akhiran .vault.",
+      "tags": [
+        "api-handler",
+        "unduh-pemulihan",
+        "artefak-sesi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:api_benchmark_cached",
+      "type": "function",
+      "name": "api_benchmark_cached",
+      "filePath": "web_app.py",
+      "lineRange": [421, 441],
+      "summary": "Handler endpoint GET /api/benchmark/cached yang membaca hasil benchmark tersimpan dari outputs/benchmark_10_payload.csv dan mengembalikan baris data, statistik ringkasan, serta URL grafik PNG jika cache tersedia.",
+      "tags": [
+        "api-handler",
+        "benchmark-cache",
+        "pembacaan-csv"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:api_benchmark_stream",
+      "type": "function",
+      "name": "api_benchmark_stream",
+      "filePath": "web_app.py",
+      "lineRange": [444, 482],
+      "summary": "Handler endpoint GET /api/benchmark/stream berbasis Server-Sent Events (SSE) yang menjalankan benchmark mode penuh (10 payload) atau cepat (6 payload) secara bertahap di worker thread, mengirimkan event progres real-time, lalu menyimpan dan mengirimkan hasil akhir lengkap dengan URL grafik.",
+      "tags": [
+        "api-handler",
+        "sse",
+        "benchmark-streaming",
+        "eksekusi-asinkron"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:web_app.py:api_benchmark_csv",
+      "type": "function",
+      "name": "api_benchmark_csv",
+      "filePath": "web_app.py",
+      "lineRange": [485, 492],
+      "summary": "Handler endpoint GET /api/benchmark/csv yang melayani pengunduhan langsung berkas CSV benchmark 10 payload dari direktori outputs/ atau mengembalikan status 404 jika belum tersedia.",
+      "tags": [
+        "api-handler",
+        "unduh-csv",
+        "benchmark"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:json_http_exception",
+      "type": "function",
+      "name": "json_http_exception",
+      "filePath": "web_app.py",
+      "lineRange": [495, 496],
+      "summary": "Penangan pengecualian global Starlette yang mengonversi setiap HTTPException menjadi respons JSON konsisten dengan kunci error dan kode status aslinya.",
+      "tags": [
+        "exception-handler",
+        "respons-json",
+        "starlette"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:create_app",
+      "type": "function",
+      "name": "create_app",
+      "filePath": "web_app.py",
+      "lineRange": [499, 514],
+      "summary": "Fungsi factory yang membuat instance aplikasi Starlette, memastikan direktori outputs/ tersedia, mendaftarkan seluruh rute REST API dan SSE, me-mount direktori /static dan /outputs, serta mengaitkan penangan pengecualian HTTP JSON.",
+      "tags": [
+        "app-factory",
+        "routing-starlette",
+        "konfigurasi-server"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:compute_ber_percent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:compute_ber_percent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:compute_ciphertext_entropy",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:compute_ciphertext_entropy",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:compute_share_bit_entropies",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:compute_share_bit_entropies",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:compute_share_correlations",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:compute_share_correlations",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:verify_n_minus_one_blocked",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:verify_n_minus_one_blocked",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:run_single_payload_benchmark",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:run_single_payload_benchmark",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:run_full_benchmark",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:run_full_benchmark",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:build_benchmark_figures",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:build_benchmark_figures",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "file:crypto_core.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "file:tests/test_crypto_core.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:metrics.py:verify_n_minus_one_blocked",
+      "target": "function:crypto_core.py:combine_and_decrypt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:metrics.py:run_single_payload_benchmark",
+      "target": "function:crypto_core.py:encrypt_and_split",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:metrics.py:run_single_payload_benchmark",
+      "target": "function:crypto_core.py:combine_and_decrypt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:metrics.py:run_single_payload_benchmark",
+      "target": "function:metrics.py:compute_ber_percent",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:metrics.py:run_single_payload_benchmark",
+      "target": "function:metrics.py:verify_n_minus_one_blocked",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:metrics.py:run_single_payload_benchmark",
+      "target": "function:metrics.py:compute_ciphertext_entropy",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:metrics.py:run_single_payload_benchmark",
+      "target": "function:metrics.py:compute_share_bit_entropies",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:metrics.py:run_single_payload_benchmark",
+      "target": "function:metrics.py:compute_share_correlations",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:metrics.py:run_full_benchmark",
+      "target": "function:metrics.py:run_single_payload_benchmark",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:run_benchmark_export.py",
+      "target": "function:run_benchmark_export.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:run_benchmark_export.py",
+      "target": "function:run_benchmark_export.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:run_benchmark_export.py",
+      "target": "file:metrics.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:run_benchmark_export.py",
+      "target": "file:outputs/benchmark_10_payload.csv",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:run_benchmark_export.py:main",
+      "target": "function:metrics.py:run_full_benchmark",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:run_benchmark_export.py:main",
+      "target": "function:metrics.py:build_benchmark_figures",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "class:web_app.py:JobStore",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "class:web_app.py:JobStore",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:_build_preview",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:_summarize_benchmark",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:_df_to_json_rows",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:_save_benchmark_outputs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:index_page",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:index_page",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_encrypt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_encrypt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_download_artifact",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_download_artifact",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_decrypt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_decrypt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_download_recovered",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_download_recovered",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_benchmark_cached",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_benchmark_cached",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_benchmark_stream",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_benchmark_stream",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_benchmark_csv",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_benchmark_csv",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:json_http_exception",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:json_http_exception",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:create_app",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:create_app",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "file:crypto_core.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "file:metrics.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "file:static/index.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "file:static/app.js",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "file:static/styles.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "file:outputs/benchmark_10_payload.csv",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "file:tests/test_web_app.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:web_app.py:_save_benchmark_outputs",
+      "target": "function:metrics.py:build_benchmark_figures",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_encrypt",
+      "target": "function:crypto_core.py:encrypt_and_split",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_encrypt",
+      "target": "function:metrics.py:compute_ciphertext_entropy",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_encrypt",
+      "target": "function:metrics.py:compute_share_bit_entropies",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_encrypt",
+      "target": "function:metrics.py:compute_share_correlations",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_encrypt",
+      "target": "function:crypto_core.py:sha256_hex",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_encrypt",
+      "target": "function:web_app.py:_build_preview",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_encrypt",
+      "target": "class:web_app.py:JobStore",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:api_download_artifact",
+      "target": "class:web_app.py:JobStore",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:api_decrypt",
+      "target": "function:crypto_core.py:sha256_hex",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_decrypt",
+      "target": "function:crypto_core.py:parse_share_input",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_decrypt",
+      "target": "function:crypto_core.py:tamper_vault_byte",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_decrypt",
+      "target": "function:crypto_core.py:combine_and_decrypt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_decrypt",
+      "target": "function:metrics.py:compute_ber_percent",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_decrypt",
+      "target": "function:web_app.py:_build_preview",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_decrypt",
+      "target": "class:web_app.py:JobStore",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:api_download_recovered",
+      "target": "class:web_app.py:JobStore",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:api_benchmark_cached",
+      "target": "function:web_app.py:_df_to_json_rows",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_benchmark_cached",
+      "target": "function:web_app.py:_summarize_benchmark",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_benchmark_stream",
+      "target": "function:metrics.py:run_single_payload_benchmark",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_benchmark_stream",
+      "target": "function:web_app.py:_save_benchmark_outputs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_benchmark_stream",
+      "target": "function:web_app.py:_df_to_json_rows",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_benchmark_stream",
+      "target": "function:web_app.py:_summarize_benchmark",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:index_page",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:api_encrypt",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:api_download_artifact",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:api_decrypt",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:api_download_recovered",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:api_benchmark_cached",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:api_benchmark_stream",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:api_benchmark_csv",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:json_http_exception",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

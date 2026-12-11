@@ -1,0 +1,1553 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 5,
+  "filesSkipped": [
+    "Hasil/dokumen.pdf.vault",
+    "Hasil/share_1.key",
+    "Hasil/share_2.key",
+    "Hasil/share_3.key",
+    "outputs/benchmark_10_payload.csv",
+    "requirements.txt",
+    "static/index.html",
+    "static/styles.css"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 5,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 2,
+      "failed": 0,
+      "skipped": 3
+    }
+  },
+  "results": [
+    {
+      "path": ".streamlit/config.toml",
+      "language": "toml",
+      "fileCategory": "config",
+      "totalLines": 9,
+      "nonEmptyLines": 8,
+      "sections": [
+        {
+          "heading": "theme",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "server",
+          "level": 1,
+          "line": 8
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "sections": [
+        {
+          "heading": "outputLanguage",
+          "level": 1,
+          "line": 2
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "pyproject.toml",
+      "language": "toml",
+      "fileCategory": "config",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "sections": [
+        {
+          "heading": "tool.pytest.ini_options",
+          "level": 3,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "static/app.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 548,
+      "nonEmptyLines": 477,
+      "callGraph": [
+        {
+          "caller": "$",
+          "callee": "document.getElementById",
+          "lineNumber": 14
+        },
+        {
+          "caller": "formatBytes",
+          "callee": "(numBytes / 1024).toFixed",
+          "lineNumber": 19
+        },
+        {
+          "caller": "formatBytes",
+          "callee": "(numBytes / (1024 * 1024)).toFixed",
+          "lineNumber": 20
+        },
+        {
+          "caller": "showToast",
+          "callee": "$",
+          "lineNumber": 24
+        },
+        {
+          "caller": "showToast",
+          "callee": "toast.classList.remove",
+          "lineNumber": 26
+        },
+        {
+          "caller": "showToast",
+          "callee": "clearTimeout",
+          "lineNumber": 27
+        },
+        {
+          "caller": "showToast",
+          "callee": "setTimeout",
+          "lineNumber": 28
+        },
+        {
+          "caller": "showToast",
+          "callee": "toast.classList.add",
+          "lineNumber": 28
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "zoneEl.addEventListener",
+          "lineNumber": 32
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "inputEl.click",
+          "lineNumber": 32
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "zoneEl.addEventListener",
+          "lineNumber": 33
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "e.preventDefault",
+          "lineNumber": 35
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "inputEl.click",
+          "lineNumber": 36
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "zoneEl.addEventListener",
+          "lineNumber": 39
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "e.preventDefault",
+          "lineNumber": 40
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "zoneEl.classList.add",
+          "lineNumber": 41
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "zoneEl.addEventListener",
+          "lineNumber": 43
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "zoneEl.classList.remove",
+          "lineNumber": 44
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "zoneEl.addEventListener",
+          "lineNumber": 46
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "e.preventDefault",
+          "lineNumber": 47
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "zoneEl.classList.remove",
+          "lineNumber": 48
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "onFilesSelected",
+          "lineNumber": 50
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "Array.from",
+          "lineNumber": 50
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "inputEl.addEventListener",
+          "lineNumber": 53
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "onFilesSelected",
+          "lineNumber": 55
+        },
+        {
+          "caller": "bindDropzone",
+          "callee": "Array.from",
+          "lineNumber": 55
+        },
+        {
+          "caller": "switchTab",
+          "callee": "document.querySelectorAll(\".tab-btn\").forEach",
+          "lineNumber": 62
+        },
+        {
+          "caller": "switchTab",
+          "callee": "document.querySelectorAll",
+          "lineNumber": 62
+        },
+        {
+          "caller": "switchTab",
+          "callee": "btn.classList.toggle",
+          "lineNumber": 64
+        },
+        {
+          "caller": "switchTab",
+          "callee": "btn.setAttribute",
+          "lineNumber": 65
+        },
+        {
+          "caller": "switchTab",
+          "callee": "document.querySelectorAll(\".tab-panel\").forEach",
+          "lineNumber": 67
+        },
+        {
+          "caller": "switchTab",
+          "callee": "document.querySelectorAll",
+          "lineNumber": 67
+        },
+        {
+          "caller": "switchTab",
+          "callee": "panel.classList.toggle",
+          "lineNumber": 68
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$(\"enc-results\").classList.remove",
+          "lineNumber": 131
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 131
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 132
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 135
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "formatBytes",
+          "lineNumber": 135
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 136
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "data.original_size.toLocaleString",
+          "lineNumber": 136
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 137
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "formatBytes",
+          "lineNumber": 137
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 138
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "data.vault_size.toLocaleString",
+          "lineNumber": 138
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 139
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "data.expansion_pct.toFixed",
+          "lineNumber": 139
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 140
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "(data.enc_ms + data.split_ms).toFixed",
+          "lineNumber": 140
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 141
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "data.enc_ms.toFixed",
+          "lineNumber": 141
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "data.split_ms.toFixed",
+          "lineNumber": 141
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 143
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 144
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 145
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 146
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "data.ct_entropy.toFixed",
+          "lineNumber": 146
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 147
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 149
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 154
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "data.mean_corr.toFixed",
+          "lineNumber": 155
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "$",
+          "lineNumber": 157
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "data.shares.forEach",
+          "lineNumber": 159
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "document.createElement",
+          "lineNumber": 160
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "document.createElement",
+          "lineNumber": 163
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "document.createElement",
+          "lineNumber": 165
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "document.createElement",
+          "lineNumber": 167
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "share.bit_entropy.toFixed",
+          "lineNumber": 169
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "head.append",
+          "lineNumber": 170
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "document.createElement",
+          "lineNumber": 172
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "document.createElement",
+          "lineNumber": 176
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "document.createElement",
+          "lineNumber": 179
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "copyHexBtn.addEventListener",
+          "lineNumber": 183
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "navigator.clipboard.writeText(share.hex).then",
+          "lineNumber": 184
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "navigator.clipboard.writeText",
+          "lineNumber": 184
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "showToast",
+          "lineNumber": 184
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "document.createElement",
+          "lineNumber": 187
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "actions.append",
+          "lineNumber": 193
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "card.append",
+          "lineNumber": 194
+        },
+        {
+          "caller": "renderEncryptResults",
+          "callee": "grid.appendChild",
+          "lineNumber": 195
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "$(\"dec-session-banner\").classList.remove",
+          "lineNumber": 205
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "$",
+          "lineNumber": 205
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "$",
+          "lineNumber": 206
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "$",
+          "lineNumber": 207
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "$(\"dec-manual-vault-wrap\").classList.add",
+          "lineNumber": 208
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "$",
+          "lineNumber": 208
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "$",
+          "lineNumber": 209
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "$(\"mode-btn-session\").classList.remove",
+          "lineNumber": 211
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "$",
+          "lineNumber": 211
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "setDecryptShareMode",
+          "lineNumber": 212
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "$",
+          "lineNumber": 214
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "job.shares.forEach",
+          "lineNumber": 216
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "document.createElement",
+          "lineNumber": 217
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "document.createElement",
+          "lineNumber": 219
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "String",
+          "lineNumber": 221
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "cb.addEventListener",
+          "lineNumber": 223
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "document.createElement",
+          "lineNumber": 224
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "label.append",
+          "lineNumber": 226
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "checksWrap.appendChild",
+          "lineNumber": 227
+        },
+        {
+          "caller": "syncSessionToDecryptTab",
+          "callee": "updateNMinusOneHint",
+          "lineNumber": 229
+        },
+        {
+          "caller": "updateNMinusOneHint",
+          "callee": "$(\"dec-session-share-checks\").querySelectorAll",
+          "lineNumber": 235
+        },
+        {
+          "caller": "updateNMinusOneHint",
+          "callee": "$",
+          "lineNumber": 235
+        },
+        {
+          "caller": "updateNMinusOneHint",
+          "callee": "$",
+          "lineNumber": 236
+        },
+        {
+          "caller": "updateNMinusOneHint",
+          "callee": "hintEl.classList.remove",
+          "lineNumber": 240
+        },
+        {
+          "caller": "updateNMinusOneHint",
+          "callee": "hintEl.classList.add",
+          "lineNumber": 242
+        },
+        {
+          "caller": "setDecryptShareMode",
+          "callee": "document.querySelectorAll(\".mode-pill\").forEach",
+          "lineNumber": 256
+        },
+        {
+          "caller": "setDecryptShareMode",
+          "callee": "document.querySelectorAll",
+          "lineNumber": 256
+        },
+        {
+          "caller": "setDecryptShareMode",
+          "callee": "btn.classList.toggle",
+          "lineNumber": 257
+        },
+        {
+          "caller": "setDecryptShareMode",
+          "callee": "$(\"share-panel-session\").classList.toggle",
+          "lineNumber": 259
+        },
+        {
+          "caller": "setDecryptShareMode",
+          "callee": "$",
+          "lineNumber": 259
+        },
+        {
+          "caller": "setDecryptShareMode",
+          "callee": "$(\"share-panel-files\").classList.toggle",
+          "lineNumber": 260
+        },
+        {
+          "caller": "setDecryptShareMode",
+          "callee": "$",
+          "lineNumber": 260
+        },
+        {
+          "caller": "setDecryptShareMode",
+          "callee": "$(\"share-panel-hex\").classList.toggle",
+          "lineNumber": 261
+        },
+        {
+          "caller": "setDecryptShareMode",
+          "callee": "$",
+          "lineNumber": 261
+        },
+        {
+          "caller": "addHexRow",
+          "callee": "$",
+          "lineNumber": 286
+        },
+        {
+          "caller": "addHexRow",
+          "callee": "document.createElement",
+          "lineNumber": 287
+        },
+        {
+          "caller": "addHexRow",
+          "callee": "document.createElement",
+          "lineNumber": 290
+        },
+        {
+          "caller": "addHexRow",
+          "callee": "document.createElement",
+          "lineNumber": 296
+        },
+        {
+          "caller": "addHexRow",
+          "callee": "removeBtn.addEventListener",
+          "lineNumber": 300
+        },
+        {
+          "caller": "addHexRow",
+          "callee": "row.remove",
+          "lineNumber": 302
+        },
+        {
+          "caller": "addHexRow",
+          "callee": "row.append",
+          "lineNumber": 308
+        },
+        {
+          "caller": "addHexRow",
+          "callee": "container.appendChild",
+          "lineNumber": 309
+        },
+        {
+          "caller": "renderDecryptSuccess",
+          "callee": "$(\"dec-result-ok\").classList.remove",
+          "lineNumber": 388
+        },
+        {
+          "caller": "renderDecryptSuccess",
+          "callee": "$",
+          "lineNumber": 388
+        },
+        {
+          "caller": "renderDecryptSuccess",
+          "callee": "$",
+          "lineNumber": 391
+        },
+        {
+          "caller": "renderDecryptSuccess",
+          "callee": "$",
+          "lineNumber": 393
+        },
+        {
+          "caller": "renderDecryptSuccess",
+          "callee": "$",
+          "lineNumber": 395
+        },
+        {
+          "caller": "renderDecryptSuccess",
+          "callee": "$",
+          "lineNumber": 398
+        },
+        {
+          "caller": "renderDecryptSuccess",
+          "callee": "data.ber_pct.toFixed",
+          "lineNumber": 398
+        },
+        {
+          "caller": "renderDecryptSuccess",
+          "callee": "$",
+          "lineNumber": 399
+        },
+        {
+          "caller": "renderDecryptSuccess",
+          "callee": "data.comb_ms.toFixed",
+          "lineNumber": 399
+        },
+        {
+          "caller": "renderDecryptSuccess",
+          "callee": "$",
+          "lineNumber": 400
+        },
+        {
+          "caller": "renderDecryptSuccess",
+          "callee": "data.dec_ms.toFixed",
+          "lineNumber": 400
+        },
+        {
+          "caller": "renderDecryptSuccess",
+          "callee": "$",
+          "lineNumber": 402
+        },
+        {
+          "caller": "renderDecryptSuccess",
+          "callee": "$",
+          "lineNumber": 403
+        },
+        {
+          "caller": "renderDecryptSuccess",
+          "callee": "$",
+          "lineNumber": 404
+        },
+        {
+          "caller": "renderDecryptSuccess",
+          "callee": "$",
+          "lineNumber": 406
+        },
+        {
+          "caller": "loadCachedBenchmark",
+          "callee": "fetch",
+          "lineNumber": 415
+        },
+        {
+          "caller": "loadCachedBenchmark",
+          "callee": "resp.json",
+          "lineNumber": 416
+        },
+        {
+          "caller": "loadCachedBenchmark",
+          "callee": "$",
+          "lineNumber": 418
+        },
+        {
+          "caller": "loadCachedBenchmark",
+          "callee": "$(\"bench-source-note\").classList.remove",
+          "lineNumber": 420
+        },
+        {
+          "caller": "loadCachedBenchmark",
+          "callee": "$",
+          "lineNumber": 420
+        },
+        {
+          "caller": "loadCachedBenchmark",
+          "callee": "renderBenchmarkData",
+          "lineNumber": 421
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "$(\"bench-results\").classList.remove",
+          "lineNumber": 466
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "$",
+          "lineNumber": 466
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "$",
+          "lineNumber": 467
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "csvBtn.classList.remove",
+          "lineNumber": 469
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "$",
+          "lineNumber": 471
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "$",
+          "lineNumber": 472
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "summary.max_ber.toFixed",
+          "lineNumber": 472
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "$",
+          "lineNumber": 473
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "$",
+          "lineNumber": 474
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "summary.ct_entropy_min.toFixed",
+          "lineNumber": 474
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "summary.ct_entropy_max.toFixed",
+          "lineNumber": 474
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "$",
+          "lineNumber": 475
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "summary.xor_max_ms.toFixed",
+          "lineNumber": 475
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "$",
+          "lineNumber": 477
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "table.querySelector",
+          "lineNumber": 478
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "table.querySelector",
+          "lineNumber": 479
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "Object.keys",
+          "lineNumber": 484
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "document.createElement",
+          "lineNumber": 485
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "cols.forEach",
+          "lineNumber": 486
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "document.createElement",
+          "lineNumber": 487
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "headRow.appendChild",
+          "lineNumber": 489
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "thead.appendChild",
+          "lineNumber": 491
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "rows.forEach",
+          "lineNumber": 493
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "document.createElement",
+          "lineNumber": 494
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "cols.forEach",
+          "lineNumber": 495
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "document.createElement",
+          "lineNumber": 496
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "document.createElement",
+          "lineNumber": 499
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "td.appendChild",
+          "lineNumber": 502
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "String",
+          "lineNumber": 504
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "tr.appendChild",
+          "lineNumber": 506
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "tbody.appendChild",
+          "lineNumber": 508
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "Date.now",
+          "lineNumber": 512
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "$",
+          "lineNumber": 519
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "$",
+          "lineNumber": 520
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "$",
+          "lineNumber": 521
+        },
+        {
+          "caller": "renderBenchmarkData",
+          "callee": "$",
+          "lineNumber": 522
+        },
+        {
+          "caller": "closeModal",
+          "callee": "$(\"chart-modal\").classList.add",
+          "lineNumber": 538
+        },
+        {
+          "caller": "closeModal",
+          "callee": "$",
+          "lineNumber": 538
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/test_web_app.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 250,
+      "nonEmptyLines": 219,
+      "functions": [
+        {
+          "name": "_find_free_port",
+          "startLine": 21,
+          "endLine": 24,
+          "params": []
+        },
+        {
+          "name": "_encode_multipart",
+          "startLine": 27,
+          "endLine": 53,
+          "params": [
+            "fields",
+            "files"
+          ]
+        },
+        {
+          "name": "live_server_url",
+          "startLine": 57,
+          "endLine": 90,
+          "params": []
+        },
+        {
+          "name": "test_html_and_static_assets_served",
+          "startLine": 93,
+          "endLine": 103,
+          "params": [
+            "live_server_url"
+          ]
+        },
+        {
+          "name": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "startLine": 106,
+          "endLine": 209,
+          "params": [
+            "live_server_url"
+          ]
+        },
+        {
+          "name": "test_benchmark_cached_and_csv_endpoints",
+          "startLine": 212,
+          "endLine": 223,
+          "params": [
+            "live_server_url"
+          ]
+        },
+        {
+          "name": "test_benchmark_stream_quick_sse",
+          "startLine": 226,
+          "endLine": 249,
+          "params": [
+            "live_server_url"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "_find_free_port",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "_encode_multipart",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "live_server_url",
+          "line": 56,
+          "isDefault": false
+        },
+        {
+          "name": "test_html_and_static_assets_served",
+          "line": 93,
+          "isDefault": false
+        },
+        {
+          "name": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "line": 106,
+          "isDefault": false
+        },
+        {
+          "name": "test_benchmark_cached_and_csv_endpoints",
+          "line": 212,
+          "isDefault": false
+        },
+        {
+          "name": "test_benchmark_stream_quick_sse",
+          "line": 226,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_find_free_port",
+          "callee": "socket.socket",
+          "lineNumber": 22
+        },
+        {
+          "caller": "_find_free_port",
+          "callee": "s.bind",
+          "lineNumber": 23
+        },
+        {
+          "caller": "_find_free_port",
+          "callee": "int",
+          "lineNumber": 24
+        },
+        {
+          "caller": "_find_free_port",
+          "callee": "s.getsockname",
+          "lineNumber": 24
+        },
+        {
+          "caller": "_encode_multipart",
+          "callee": "uuid.uuid4",
+          "lineNumber": 31
+        },
+        {
+          "caller": "_encode_multipart",
+          "callee": "chunks.append",
+          "lineNumber": 34
+        },
+        {
+          "caller": "_encode_multipart",
+          "callee": "(\n                f\"--{boundary}\\r\\n\"\n                f'Content-Disposition: form-data; name=\"{name}\"\\r\\n\\r\\n'\n                f\"{val}\\r\\n\"\n            ).encode",
+          "lineNumber": 35
+        },
+        {
+          "caller": "_encode_multipart",
+          "callee": "chunks.append",
+          "lineNumber": 42
+        },
+        {
+          "caller": "_encode_multipart",
+          "callee": "(\n                f\"--{boundary}\\r\\n\"\n                f'Content-Disposition: form-data; name=\"{field_name}\"; filename=\"{filename}\"\\r\\n'\n                \"Content-Type: application/octet-stream\\r\\n\\r\\n\"\n            ).encode",
+          "lineNumber": 43
+        },
+        {
+          "caller": "_encode_multipart",
+          "callee": "chunks.append",
+          "lineNumber": 49
+        },
+        {
+          "caller": "_encode_multipart",
+          "callee": "chunks.append",
+          "lineNumber": 50
+        },
+        {
+          "caller": "_encode_multipart",
+          "callee": "chunks.append",
+          "lineNumber": 51
+        },
+        {
+          "caller": "_encode_multipart",
+          "callee": "f\"--{boundary}--\\r\\n\".encode",
+          "lineNumber": 51
+        },
+        {
+          "caller": "_encode_multipart",
+          "callee": "b\"\".join",
+          "lineNumber": 52
+        },
+        {
+          "caller": "live_server_url",
+          "callee": "_find_free_port",
+          "lineNumber": 58
+        },
+        {
+          "caller": "live_server_url",
+          "callee": "subprocess.Popen",
+          "lineNumber": 59
+        },
+        {
+          "caller": "live_server_url",
+          "callee": "str",
+          "lineNumber": 68
+        },
+        {
+          "caller": "live_server_url",
+          "callee": "str",
+          "lineNumber": 70
+        },
+        {
+          "caller": "live_server_url",
+          "callee": "range",
+          "lineNumber": 77
+        },
+        {
+          "caller": "live_server_url",
+          "callee": "time.sleep",
+          "lineNumber": 78
+        },
+        {
+          "caller": "live_server_url",
+          "callee": "urllib.request.urlopen",
+          "lineNumber": 80
+        },
+        {
+          "caller": "live_server_url",
+          "callee": "RuntimeError",
+          "lineNumber": 86
+        },
+        {
+          "caller": "live_server_url",
+          "callee": "proc.terminate",
+          "lineNumber": 89
+        },
+        {
+          "caller": "live_server_url",
+          "callee": "proc.wait",
+          "lineNumber": 90
+        },
+        {
+          "caller": "test_html_and_static_assets_served",
+          "callee": "urllib.request.urlopen",
+          "lineNumber": 94
+        },
+        {
+          "caller": "test_html_and_static_assets_served",
+          "callee": "resp.read().decode",
+          "lineNumber": 96
+        },
+        {
+          "caller": "test_html_and_static_assets_served",
+          "callee": "resp.read",
+          "lineNumber": 96
+        },
+        {
+          "caller": "test_html_and_static_assets_served",
+          "callee": "urllib.request.urlopen",
+          "lineNumber": 101
+        },
+        {
+          "caller": "test_html_and_static_assets_served",
+          "callee": "len",
+          "lineNumber": 103
+        },
+        {
+          "caller": "test_html_and_static_assets_served",
+          "callee": "resp.read",
+          "lineNumber": 103
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "os.urandom",
+          "lineNumber": 108
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "_encode_multipart",
+          "lineNumber": 110
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "urllib.request.Request",
+          "lineNumber": 114
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "urllib.request.urlopen",
+          "lineNumber": 120
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "json.loads",
+          "lineNumber": 122
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "resp.read().decode",
+          "lineNumber": 122
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "resp.read",
+          "lineNumber": 122
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "len",
+          "lineNumber": 126
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "enc_data[\"vault_preview\"].startswith",
+          "lineNumber": 127
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "urllib.request.urlopen",
+          "lineNumber": 130
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "r.read",
+          "lineNumber": 131
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "vault_bytes.startswith",
+          "lineNumber": 132
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "urllib.request.urlopen",
+          "lineNumber": 136
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "r.read",
+          "lineNumber": 137
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "len",
+          "lineNumber": 138
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "share_bytes_list.append",
+          "lineNumber": 139
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "_encode_multipart",
+          "lineNumber": 142
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "urllib.request.Request",
+          "lineNumber": 155
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "urllib.request.urlopen",
+          "lineNumber": 161
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "json.loads",
+          "lineNumber": 162
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "resp.read().decode",
+          "lineNumber": 162
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "resp.read",
+          "lineNumber": 162
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "urllib.request.urlopen",
+          "lineNumber": 169
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "r.read",
+          "lineNumber": 170
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "_encode_multipart",
+          "lineNumber": 173
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "urllib.request.Request",
+          "lineNumber": 181
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "urllib.request.urlopen",
+          "lineNumber": 187
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "json.loads",
+          "lineNumber": 188
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "resp.read().decode",
+          "lineNumber": 188
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "resp.read",
+          "lineNumber": 188
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "_encode_multipart",
+          "lineNumber": 193
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "json.dumps",
+          "lineNumber": 196
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "urllib.request.Request",
+          "lineNumber": 200
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "urllib.request.urlopen",
+          "lineNumber": 206
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "json.loads",
+          "lineNumber": 207
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "resp.read().decode",
+          "lineNumber": 207
+        },
+        {
+          "caller": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "callee": "resp.read",
+          "lineNumber": 207
+        },
+        {
+          "caller": "test_benchmark_cached_and_csv_endpoints",
+          "callee": "urllib.request.urlopen",
+          "lineNumber": 213
+        },
+        {
+          "caller": "test_benchmark_cached_and_csv_endpoints",
+          "callee": "json.loads",
+          "lineNumber": 214
+        },
+        {
+          "caller": "test_benchmark_cached_and_csv_endpoints",
+          "callee": "resp.read().decode",
+          "lineNumber": 214
+        },
+        {
+          "caller": "test_benchmark_cached_and_csv_endpoints",
+          "callee": "resp.read",
+          "lineNumber": 214
+        },
+        {
+          "caller": "test_benchmark_cached_and_csv_endpoints",
+          "callee": "len",
+          "lineNumber": 216
+        },
+        {
+          "caller": "test_benchmark_cached_and_csv_endpoints",
+          "callee": "urllib.request.urlopen",
+          "lineNumber": 220
+        },
+        {
+          "caller": "test_benchmark_cached_and_csv_endpoints",
+          "callee": "resp.read().decode",
+          "lineNumber": 222
+        },
+        {
+          "caller": "test_benchmark_cached_and_csv_endpoints",
+          "callee": "resp.read",
+          "lineNumber": 222
+        },
+        {
+          "caller": "test_benchmark_stream_quick_sse",
+          "callee": "urllib.request.urlopen",
+          "lineNumber": 229
+        },
+        {
+          "caller": "test_benchmark_stream_quick_sse",
+          "callee": "raw_line.decode(\"utf-8\").strip",
+          "lineNumber": 232
+        },
+        {
+          "caller": "test_benchmark_stream_quick_sse",
+          "callee": "raw_line.decode",
+          "lineNumber": 232
+        },
+        {
+          "caller": "test_benchmark_stream_quick_sse",
+          "callee": "line.startswith",
+          "lineNumber": 233
+        },
+        {
+          "caller": "test_benchmark_stream_quick_sse",
+          "callee": "events.append",
+          "lineNumber": 234
+        },
+        {
+          "caller": "test_benchmark_stream_quick_sse",
+          "callee": "json.loads",
+          "lineNumber": 234
+        },
+        {
+          "caller": "test_benchmark_stream_quick_sse",
+          "callee": "any",
+          "lineNumber": 235
+        },
+        {
+          "caller": "test_benchmark_stream_quick_sse",
+          "callee": "ev.get",
+          "lineNumber": 235
+        },
+        {
+          "caller": "test_benchmark_stream_quick_sse",
+          "callee": "ev.get",
+          "lineNumber": 236
+        },
+        {
+          "caller": "test_benchmark_stream_quick_sse",
+          "callee": "len",
+          "lineNumber": 237
+        },
+        {
+          "caller": "test_benchmark_stream_quick_sse",
+          "callee": "len",
+          "lineNumber": 238
+        },
+        {
+          "caller": "test_benchmark_stream_quick_sse",
+          "callee": "(out_dir / name).unlink",
+          "lineNumber": 249
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 7,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    }
+  ]
+}

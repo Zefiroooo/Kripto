@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "louvain",
+  "totalFiles": 20,
+  "totalBatches": 3,
+  "exportsByPath": {
+    "Hasil/dokumen.pdf.vault": [],
+    "Hasil/share_1.key": [],
+    "Hasil/share_2.key": [],
+    "Hasil/share_3.key": [],
+    "app.py": [
+      "format_size",
+      "preview_content",
+      "strip_vault_suffix",
+      "render_sidebar",
+      "render_encrypt_tab",
+      "_load_shares_for_decryption",
+      "render_decrypt_tab",
+      "_display_benchmark_results",
+      "render_benchmark_tab",
+      "main"
+    ],
+    "crypto_core.py": [
+      "EncryptionResult",
+      "DecryptionResult",
+      "sha256_hex",
+      "xor_split",
+      "xor_combine",
+      "raw_key_to_fernet_key",
+      "parse_share_input",
+      "encrypt_and_split",
+      "combine_and_decrypt",
+      "tamper_vault_byte"
+    ],
+    "metrics.py": [
+      "compute_ber_percent",
+      "compute_ciphertext_entropy",
+      "compute_share_bit_entropies",
+      "compute_share_correlations",
+      "verify_n_minus_one_blocked",
+      "run_single_payload_benchmark",
+      "run_full_benchmark",
+      "build_benchmark_figures"
+    ],
+    "run_benchmark_export.py": [
+      "main"
+    ],
+    "static/app.js": [],
+    "tests/test_app_smoke.py": [
+      "test_app_renders_cleanly_without_exceptions",
+      "test_app_session_decrypt_n_minus_one_and_tamper_flows"
+    ],
+    "tests/test_crypto_core.py": [
+      "test_xor_split_and_combine_roundtrip",
+      "test_xor_validation_errors",
+      "test_encrypt_decrypt_roundtrip_hash_and_ber",
+      "test_n_minus_one_shares_always_blocked",
+      "test_tampered_vault_rejected_by_hmac",
+      "test_parse_share_input_binary_and_hex",
+      "test_metrics_entropy_correlation_and_single_benchmark"
+    ],
+    "tests/test_web_app.py": [
+      "_find_free_port",
+      "_encode_multipart",
+      "live_server_url",
+      "test_html_and_static_assets_served",
+      "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+      "test_benchmark_cached_and_csv_endpoints",
+      "test_benchmark_stream_quick_sse"
+    ],
+    "web_app.py": [
+      "JobStore",
+      "_safe_filename",
+      "_strip_vault_suffix",
+      "_build_preview",
+      "_summarize_benchmark",
+      "_df_to_json_rows",
+      "_save_benchmark_outputs",
+      "index_page",
+      "api_encrypt",
+      "api_download_artifact",
+      "api_decrypt",
+      "api_download_recovered",
+      "api_benchmark_cached",
+      "api_benchmark_stream",
+      "api_benchmark_csv",
+      "json_http_exception",
+      "create_app"
+    ]
+  },
+  "batches": [
+    {
+      "batchIndex": 1,
+      "files": [
+        {
+          "path": "app.py",
+          "language": "python",
+          "sizeLines": 559,
+          "fileCategory": "code"
+        },
+        {
+          "path": "crypto_core.py",
+          "language": "python",
+          "sizeLines": 214,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_app_smoke.py",
+          "language": "python",
+          "sizeLines": 69,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_crypto_core.py",
+          "language": "python",
+          "sizeLines": 114,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "app.py": [
+          "crypto_core.py",
+          "metrics.py"
+        ],
+        "crypto_core.py": [],
+        "tests/test_app_smoke.py": [
+          "crypto_core.py"
+        ],
+        "tests/test_crypto_core.py": [
+          "crypto_core.py",
+          "metrics.py"
+        ]
+      },
+      "neighborMap": {
+        "app.py": [
+          {
+            "path": "metrics.py",
+            "batchIndex": 2,
+            "symbols": [
+              "compute_ber_percent",
+              "compute_ciphertext_entropy",
+              "compute_share_bit_entropies",
+              "compute_share_correlations",
+              "verify_n_minus_one_blocked",
+              "run_single_payload_benchmark",
+              "run_full_benchmark",
+              "build_benchmark_figures"
+            ]
+          }
+        ],
+        "crypto_core.py": [
+          {
+            "path": "metrics.py",
+            "batchIndex": 2,
+            "symbols": [
+              "compute_ber_percent",
+              "compute_ciphertext_entropy",
+              "compute_share_bit_entropies",
+              "compute_share_correlations",
+              "verify_n_minus_one_blocked",
+              "run_single_payload_benchmark",
+              "run_full_benchmark",
+              "build_benchmark_figures"
+            ]
+          },
+          {
+            "path": "web_app.py",
+            "batchIndex": 2,
+            "symbols": [
+              "JobStore",
+              "_safe_filename",
+              "_strip_vault_suffix",
+              "_build_preview",
+              "_summarize_benchmark",
+              "_df_to_json_rows",
+              "_save_benchmark_outputs",
+              "index_page",
+              "api_encrypt",
+              "api_download_artifact",
+              "api_decrypt",
+              "api_download_recovered",
+              "api_benchmark_cached",
+              "api_benchmark_stream",
+              "api_benchmark_csv",
+              "json_http_exception",
+              "create_app"
+            ]
+          }
+        ],
+        "tests/test_crypto_core.py": [
+          {
+            "path": "metrics.py",
+            "batchIndex": 2,
+            "symbols": [
+              "compute_ber_percent",
+              "compute_ciphertext_entropy",
+              "compute_share_bit_entropies",
+              "compute_share_correlations",
+              "verify_n_minus_one_blocked",
+              "run_single_payload_benchmark",
+              "run_full_benchmark",
+              "build_benchmark_figures"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 2,
+      "files": [
+        {
+          "path": "metrics.py",
+          "language": "python",
+          "sizeLines": 276,
+          "fileCategory": "code"
+        },
+        {
+          "path": "run_benchmark_export.py",
+          "language": "python",
+          "sizeLines": 55,
+          "fileCategory": "code"
+        },
+        {
+          "path": "web_app.py",
+          "language": "python",
+          "sizeLines": 521,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "metrics.py": [
+          "crypto_core.py"
+        ],
+        "run_benchmark_export.py": [
+          "metrics.py"
+        ],
+        "web_app.py": [
+          "crypto_core.py",
+          "metrics.py"
+        ]
+      },
+      "neighborMap": {
+        "metrics.py": [
+          {
+            "path": "crypto_core.py",
+            "batchIndex": 1,
+            "symbols": [
+              "EncryptionResult",
+              "DecryptionResult",
+              "sha256_hex",
+              "xor_split",
+              "xor_combine",
+              "raw_key_to_fernet_key",
+              "parse_share_input",
+              "encrypt_and_split",
+              "combine_and_decrypt",
+              "tamper_vault_byte"
+            ]
+          },
+          {
+            "path": "app.py",
+            "batchIndex": 1,
+            "symbols": [
+              "format_size",
+              "preview_content",
+              "strip_vault_suffix",
+              "render_sidebar",
+              "render_encrypt_tab",
+              "_load_shares_for_decryption",
+              "render_decrypt_tab",
+              "_display_benchmark_results",
+              "render_benchmark_tab",
+              "main"
+            ]
+          },
+          {
+            "path": "tests/test_crypto_core.py",
+            "batchIndex": 1,
+            "symbols": [
+              "test_xor_split_and_combine_roundtrip",
+              "test_xor_validation_errors",
+              "test_encrypt_decrypt_roundtrip_hash_and_ber",
+              "test_n_minus_one_shares_always_blocked",
+              "test_tampered_vault_rejected_by_hmac",
+              "test_parse_share_input_binary_and_hex",
+              "test_metrics_entropy_correlation_and_single_benchmark"
+            ]
+          }
+        ],
+        "web_app.py": [
+          {
+            "path": "crypto_core.py",
+            "batchIndex": 1,
+            "symbols": [
+              "EncryptionResult",
+              "DecryptionResult",
+              "sha256_hex",
+              "xor_split",
+              "xor_combine",
+              "raw_key_to_fernet_key",
+              "parse_share_input",
+              "encrypt_and_split",
+              "combine_and_decrypt",
+              "tamper_vault_byte"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 3,
+      "files": [
+        {
+          "path": ".streamlit/config.toml",
+          "language": "toml",
+          "sizeLines": 9,
+          "fileCategory": "config"
+        },
+        {
+          "path": ".ua/config.json",
+          "language": "json",
+          "sizeLines": 3,
+          "fileCategory": "config"
+        },
+        {
+          "path": "Hasil/dokumen.pdf.vault",
+          "language": "vault",
+          "sizeLines": 0,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Hasil/share_1.key",
+          "language": "key",
+          "sizeLines": 0,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Hasil/share_2.key",
+          "language": "key",
+          "sizeLines": 0,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Hasil/share_3.key",
+          "language": "key",
+          "sizeLines": 0,
+          "fileCategory": "code"
+        },
+        {
+          "path": "outputs/benchmark_10_payload.csv",
+          "language": "csv",
+          "sizeLines": 11,
+          "fileCategory": "data"
+        },
+        {
+          "path": "pyproject.toml",
+          "language": "toml",
+          "sizeLines": 3,
+          "fileCategory": "config"
+        },
+        {
+          "path": "requirements.txt",
+          "language": "txt",
+          "sizeLines": 9,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "static/app.js",
+          "language": "javascript",
+          "sizeLines": 548,
+          "fileCategory": "code"
+        },
+        {
+          "path": "static/index.html",
+          "language": "html",
+          "sizeLines": 452,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "static/styles.css",
+          "language": "css",
+          "sizeLines": 996,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "tests/test_web_app.py",
+          "language": "python",
+          "sizeLines": 250,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        ".streamlit/config.toml": [],
+        ".ua/config.json": [],
+        "Hasil/dokumen.pdf.vault": [],
+        "Hasil/share_1.key": [],
+        "Hasil/share_2.key": [],
+        "Hasil/share_3.key": [],
+        "outputs/benchmark_10_payload.csv": [],
+        "pyproject.toml": [],
+        "requirements.txt": [],
+        "static/app.js": [],
+        "static/index.html": [],
+        "static/styles.css": [],
+        "tests/test_web_app.py": []
+      },
+      "neighborMap": {}
+    }
+  ]
+}

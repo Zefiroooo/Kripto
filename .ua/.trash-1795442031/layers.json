@@ -1,0 +1,64 @@
+[
+  {
+    "id": "layer:inti-kriptografi-dan-evaluasi",
+    "name": "Inti Kriptografi & Evaluasi",
+    "description": "Lapisan logika inti yang mengimplementasikan enkripsi terautentikasi Fernet (AES-128-CBC + HMAC-SHA256) dan XOR Secret Sharing n-dari-n, sekaligus menyediakan modul perhitungan metrik keamanan (BER, entropi Shannon, korelasi Pearson) serta skrip CLI ekspor benchmark 10 payload.",
+    "nodeIds": [
+      "file:crypto_core.py",
+      "file:metrics.py",
+      "file:run_benchmark_export.py"
+    ]
+  },
+  {
+    "id": "layer:antarmuka-web-dan-server-asgi",
+    "name": "Antarmuka Web & Server ASGI",
+    "description": "Lapisan aplikasi web utama yang memadukan server ASGI berbasis Starlette dan Uvicorn (REST API serta streaming SSE) dengan Frontend SPA HTML/CSS/JavaScript vanila untuk alur pengamanan berkas, pemulihan, simulasi serangan, dan panel benchmark.",
+    "nodeIds": [
+      "file:web_app.py",
+      "file:static/index.html",
+      "file:static/app.js",
+      "file:static/styles.css"
+    ]
+  },
+  {
+    "id": "layer:antarmuka-alternatif-streamlit",
+    "name": "Antarmuka Alternatif Streamlit",
+    "description": "Lapisan antarmuka prototipe interaktif berbasis Streamlit yang mengakses modul kriptografi dan evaluasi secara langsung sebagai alternatif UI mandiri untuk demonstrasi enkripsi, pengujian serangan n-1/tampering, dan benchmark.",
+    "nodeIds": [
+      "file:app.py"
+    ]
+  },
+  {
+    "id": "layer:pengujian-otomatis",
+    "name": "Pengujian Otomatis",
+    "description": "Lapisan verifikasi kualitas berbasis Pytest yang mencakup Unit Test inti kriptografi dan metrik, Smoke Test antarmuka Streamlit, serta pengujian integrasi HTTP end-to-end terhadap server Uvicorn dan endpoint SSE.",
+    "nodeIds": [
+      "file:tests/test_crypto_core.py",
+      "file:tests/test_web_app.py",
+      "file:tests/test_app_smoke.py"
+    ]
+  },
+  {
+    "id": "layer:konfigurasi-dan-dependensi",
+    "name": "Konfigurasi & Dependensi",
+    "description": "Lapisan konfigurasi proyek dan manifes paket yang mengatur daftar pustaka Python, konfigurasi runner Pytest, tema serta batas unggah server Streamlit, dan pengaturan bahasa graf pengetahuan Understand-Anything.",
+    "nodeIds": [
+      "config:.streamlit/config.toml",
+      "config:pyproject.toml",
+      "document:requirements.txt",
+      "config:.ua/config.json"
+    ]
+  },
+  {
+    "id": "layer:artefak-sampel-dan-data-benchmark",
+    "name": "Artefak Sampel & Data Benchmark",
+    "description": "Lapisan data luaran dan artefak demonstrasi yang menyimpan sampel berkas terenkripsi (.vault), tiga berkas share kunci 3-dari-3 (.key), serta dataset CSV hasil benchmark 10 payload yang juga dimanfaatkan sebagai cache oleh server web.",
+    "nodeIds": [
+      "file:Hasil/dokumen.pdf.vault",
+      "file:Hasil/share_1.key",
+      "file:Hasil/share_2.key",
+      "file:Hasil/share_3.key",
+      "file:outputs/benchmark_10_payload.csv"
+    ]
+  }
+]

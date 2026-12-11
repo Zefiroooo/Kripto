@@ -1,0 +1,33 @@
+{
+  "projectRoot": "/home/ophio/Project/Kripto",
+  "batchFiles": [
+    {"path": ".streamlit/config.toml", "language": "toml", "sizeLines": 9, "fileCategory": "config"},
+    {"path": ".ua/config.json", "language": "json", "sizeLines": 3, "fileCategory": "config"},
+    {"path": "Hasil/dokumen.pdf.vault", "language": "vault", "sizeLines": 0, "fileCategory": "code"},
+    {"path": "Hasil/share_1.key", "language": "key", "sizeLines": 0, "fileCategory": "code"},
+    {"path": "Hasil/share_2.key", "language": "key", "sizeLines": 0, "fileCategory": "code"},
+    {"path": "Hasil/share_3.key", "language": "key", "sizeLines": 0, "fileCategory": "code"},
+    {"path": "outputs/benchmark_10_payload.csv", "language": "csv", "sizeLines": 11, "fileCategory": "data"},
+    {"path": "pyproject.toml", "language": "toml", "sizeLines": 3, "fileCategory": "config"},
+    {"path": "requirements.txt", "language": "txt", "sizeLines": 9, "fileCategory": "docs"},
+    {"path": "static/app.js", "language": "javascript", "sizeLines": 548, "fileCategory": "code"},
+    {"path": "static/index.html", "language": "html", "sizeLines": 452, "fileCategory": "markup"},
+    {"path": "static/styles.css", "language": "css", "sizeLines": 996, "fileCategory": "markup"},
+    {"path": "tests/test_web_app.py", "language": "python", "sizeLines": 250, "fileCategory": "code"}
+  ],
+  "batchImportData": {
+    ".streamlit/config.toml": [],
+    ".ua/config.json": [],
+    "Hasil/dokumen.pdf.vault": [],
+    "Hasil/share_1.key": [],
+    "Hasil/share_2.key": [],
+    "Hasil/share_3.key": [],
+    "outputs/benchmark_10_payload.csv": [],
+    "pyproject.toml": [],
+    "requirements.txt": [],
+    "static/app.js": [],
+    "static/index.html": [],
+    "static/styles.css": [],
+    "tests/test_web_app.py": []
+  }
+}

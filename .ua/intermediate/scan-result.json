@@ -1,0 +1,184 @@
+{
+  "name": "Kripto",
+  "description": "Prototipe sistem pengamanan berkas terdistribusi CAPSTONE 2026 menggunakan enkripsi terautentikasi Fernet (AES-128-CBC + HMAC-SHA256) dan skema pembagian kunci rahasia XOR Secret Sharing n-dari-n, lengkap dengan antarmuka web Starlette, antarmuka alternatif Streamlit, serta panel evaluasi benchmark 10 ukuran payload.",
+  "languages": [
+    "css",
+    "csv",
+    "html",
+    "javascript",
+    "json",
+    "key",
+    "python",
+    "toml",
+    "txt",
+    "vault"
+  ],
+  "frameworks": [
+    "Starlette",
+    "Uvicorn",
+    "Streamlit",
+    "Pytest"
+  ],
+  "files": [
+    {
+      "path": ".streamlit/config.toml",
+      "language": "toml",
+      "sizeLines": 9,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "sizeLines": 3,
+      "fileCategory": "config"
+    },
+    {
+      "path": "Hasil/dokumen.pdf.vault",
+      "language": "vault",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Hasil/share_1.key",
+      "language": "key",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Hasil/share_2.key",
+      "language": "key",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Hasil/share_3.key",
+      "language": "key",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app.py",
+      "language": "python",
+      "sizeLines": 559,
+      "fileCategory": "code"
+    },
+    {
+      "path": "crypto_core.py",
+      "language": "python",
+      "sizeLines": 214,
+      "fileCategory": "code"
+    },
+    {
+      "path": "metrics.py",
+      "language": "python",
+      "sizeLines": 276,
+      "fileCategory": "code"
+    },
+    {
+      "path": "outputs/benchmark_10_payload.csv",
+      "language": "csv",
+      "sizeLines": 11,
+      "fileCategory": "data"
+    },
+    {
+      "path": "pyproject.toml",
+      "language": "toml",
+      "sizeLines": 3,
+      "fileCategory": "config"
+    },
+    {
+      "path": "requirements.txt",
+      "language": "txt",
+      "sizeLines": 9,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "run_benchmark_export.py",
+      "language": "python",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "static/app.js",
+      "language": "javascript",
+      "sizeLines": 548,
+      "fileCategory": "code"
+    },
+    {
+      "path": "static/index.html",
+      "language": "html",
+      "sizeLines": 452,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "static/styles.css",
+      "language": "css",
+      "sizeLines": 996,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "tests/test_app_smoke.py",
+      "language": "python",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_crypto_core.py",
+      "language": "python",
+      "sizeLines": 114,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_web_app.py",
+      "language": "python",
+      "sizeLines": 250,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web_app.py",
+      "language": "python",
+      "sizeLines": 521,
+      "fileCategory": "code"
+    }
+  ],
+  "totalFiles": 20,
+  "filteredByIgnore": 0,
+  "estimatedComplexity": "small",
+  "importMap": {
+    ".streamlit/config.toml": [],
+    ".ua/config.json": [],
+    "Hasil/dokumen.pdf.vault": [],
+    "Hasil/share_1.key": [],
+    "Hasil/share_2.key": [],
+    "Hasil/share_3.key": [],
+    "app.py": [
+      "crypto_core.py",
+      "metrics.py"
+    ],
+    "crypto_core.py": [],
+    "metrics.py": [
+      "crypto_core.py"
+    ],
+    "outputs/benchmark_10_payload.csv": [],
+    "pyproject.toml": [],
+    "requirements.txt": [],
+    "run_benchmark_export.py": [
+      "metrics.py"
+    ],
+    "static/app.js": [],
+    "static/index.html": [],
+    "static/styles.css": [],
+    "tests/test_app_smoke.py": [
+      "crypto_core.py"
+    ],
+    "tests/test_crypto_core.py": [
+      "crypto_core.py",
+      "metrics.py"
+    ],
+    "tests/test_web_app.py": [],
+    "web_app.py": [
+      "crypto_core.py",
+      "metrics.py"
+    ]
+  }
+}

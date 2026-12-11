@@ -1,0 +1,90 @@
+[
+  {
+    "order": 1,
+    "title": "Fondasi Proyek & Konfigurasi Lingkungan",
+    "description": "Mulailah pemaparan VaultXOR CAPSTONE 2026 dari ekosistem dependensi dan konfigurasi lingkungan yang menopang seluruh aplikasi. Berkas requirements.txt mendefinisikan pustaka inti kriptografi (cryptography), komputasi ilmiah (NumPy, SciPy, Pandas, Matplotlib), serta dua lapisan server antarmuka (Starlette/Uvicorn dan Streamlit). Sementara itu, pyproject.toml mengatur jalur pengujian pytest dan .streamlit/config.toml menetapkan tema teal serta batas unggah berkas hingga 100 MB untuk mendukung pengujian payload besar.",
+    "nodeIds": [
+      "document:requirements.txt",
+      "config:pyproject.toml",
+      "config:.streamlit/config.toml"
+    ]
+  },
+  {
+    "order": 2,
+    "title": "Inti Kriptografi: Fernet & XOR Secret Sharing",
+    "description": "Modul crypto_core.py adalah jantung keamanan VaultXOR yang memadukan tepat dua metode: enkripsi simetris terautentikasi Fernet (AES-128-CBC + PKCS7 + HMAC-SHA256) dan skema XOR Secret Sharing n-dari-n untuk kunci master 32 byte. Kunci acak dari os.urandom dipecah menjadi n share melalui operasi bitwise XOR berantai sehingga setiap bagian berdiri independen tanpa membocorkan informasi kunci. Modul ini juga menyediakan simulasi tamper_vault_byte (pembalikan 1 bit) dan parser share fleksibel (biner maupun heksadesimal) untuk membuktikan prinsip Verify-before-Decrypt di hadapan juri.",
+    "nodeIds": [
+      "file:crypto_core.py"
+    ],
+    "languageLesson": "Di Python, kelas EncryptionResult dan DecryptionResult memanfaatkan decorator @dataclass yang bersifat immutable untuk membungkus luaran proses kriptografi secara rapi dan aman dari mutasi tidak sengaja. Untuk pembagian kunci, numpy.bitwise_xor memproses seluruh 32 byte kunci secara tervektorisasi pada array uint8, sedangkan Fernet menerapkan skema Encrypt-then-MAC yang selalu memverifikasi segel HMAC-SHA256 terlebih dahulu sebelum mendekripsi ciphertext."
+  },
+  {
+    "order": 3,
+    "title": "Metrik Keamanan & Evaluasi Performa",
+    "description": "Agar klaim keamanan dan kecepatan sistem dapat dibuktikan secara kuantitatif saat presentasi, metrics.py mengukur seluruh indikator evaluasi utama. Modul ini menghitung Bit Error Rate (BER, target 0.0%), entropi Shannon ciphertext (mendekati 8.0 bit/byte), entropi bit tiap share (mendekati 1.0), korelasi Pearson antar-share (mendekati 0.0), serta validasi otomatis bahwa kombinasi n-1 share selalu diblokir. Selain itu, run_full_benchmark menguji 10 ukuran payload dari 1 KB hingga 50 MB dan build_benchmark_figures merender empat grafik Matplotlib lengkap dengan garis referensi ideal seperti asimtot ekspansi Base64 sebesar 33,33%.",
+    "nodeIds": [
+      "file:metrics.py"
+    ],
+    "languageLesson": "Fungsi compute_ber_percent memproses payload besar hingga 50 MB secara bertahap per potongan (chunk) 2 MB menggunakan jarak Hamming dari SciPy agar penggunaan RAM tetap efisien. Sementara itu, entropi Shannon dihitung setelah token Fernet didekode dari Base64 URL-safe agar pengukuran benar-benar mencerminkan keacakan byte mentah ciphertext, bukan keterbatasan alfabet karakter Base64."
+  },
+  {
+    "order": 4,
+    "title": "Server Web ASGI Starlette & API REST/SSE",
+    "description": "Sebagai titik masuk aplikasi web utama, web_app.py membangun server ASGI berbasis Starlette dan Uvicorn yang menghubungkan logika kriptografi dengan peramban pengguna. Server menyediakan endpoint REST untuk enkripsi-split, unduhan artefak .vault/.key, serta dekripsi dengan opsi simulasi serangan 1-bit tamper dan uji n-1 share. Untuk menjaga responsivitas saat memproses berkas besar maupun benchmark panjang, server mengoper komputasi berat ke worker thread dan memanfaatkan Server-Sent Events (SSE) guna mengalirkan progres benchmark secara real-time.",
+    "nodeIds": [
+      "file:web_app.py"
+    ],
+    "languageLesson": "Arsitektur ASGI (Asynchronous Server Gateway Interface) memungkinkan Starlette menangani koneksi streaming seperti Server-Sent Events (SSE) pada /api/benchmark/stream tanpa memblokir permintaan lain, karena tugas CPU berat dijalankan lewat anyio.to_thread.run_sync. Di sisi manajemen memori, kelas JobStore menggunakan collections.OrderedDict sebagai cache LRU berkapasitas terbatas (bawaan 4 sesi) agar artefak unggahan sementara tidak memenuhi memori server."
+  },
+  {
+    "order": 5,
+    "title": "Antarmuka SPA Web Vanila (HTML, CSS & JS)",
+    "description": "Lapisan presentasi utama disajikan melalui static/index.html, static/styles.css, dan static/app.js tanpa ketergantungan framework frontend berat sehingga ringan dan stabil untuk demo langsung. Antarmuka terbagi menjadi tiga tab interaktif—Amankan Berkas, Pulihkan Berkas & Uji Keamanan, serta Panel Evaluasi 10 Payload—lengkap dengan dropzone drag-and-drop, sinkronisasi otomatis hasil enkripsi ke tab dekripsi, peringatan visual uji n-1, dan lightbox grafik. Desain responsif bertema teal-slate pada styles.css menonjolkan kartu KPI dan pesan penolakan HMAC secara jelas di layar proyektor.",
+    "nodeIds": [
+      "file:static/index.html",
+      "file:static/app.js",
+      "file:static/styles.css"
+    ],
+    "languageLesson": "Seluruh logika klien di static/app.js dibungkus dalam pola IIFE (Immediately Invoked Function Expression) untuk mencegah polusi variabel global pada objek window. Untuk komunikasi backend, skrip memadukan Fetch API + FormData saat mengirim berkas biner dan antarmuka browser EventSource untuk menerima event progres benchmark SSE secara langsung tanpa polling berulang."
+  },
+  {
+    "order": 6,
+    "title": "Antarmuka Alternatif Berbasis Streamlit",
+    "description": "Selain server Starlette, proyek menyediakan app.py sebagai prototipe antarmuka alternatif berbasis Streamlit yang memanggil crypto_core.py dan metrics.py secara langsung tanpa lapisan REST API. Aplikasi ini menghadirkan tiga tab fungsional yang sepadan beserta sidebar identitas proyek CAPSTONE 2026 dan panduan langkah demo cepat. Kehadiran dua antarmuka atas satu inti kriptografi yang sama menunjukkan pemisahan tanggung jawab (separation of concerns) yang bersih dan memudahkan presenter memiliki opsi cadangan saat demo.",
+    "nodeIds": [
+      "file:app.py"
+    ],
+    "languageLesson": "Streamlit bekerja dengan model eksekusi ulang (rerun) dari atas ke bawah setiap kali pengguna berinteraksi dengan widget. Oleh karena itu, app.py menyimpan artefak hasil enkripsi terakhir di kamus st.session_state agar pengguna dapat langsung berpindah ke tab Pulihkan Berkas dan menguji skenario n-1 atau tamper 1 bit tanpa perlu mengunggah ulang berkas."
+  },
+  {
+    "order": 7,
+    "title": "Skrip Ekspor Benchmark CLI & Dataset CSV",
+    "description": "Untuk menghasilkan data evaluasi eksperimental secara reproduktif sebelum presentasi atau penulisan laporan, run_benchmark_export.py berfungsi sebagai skrip CLI mandiri yang menjalankan seluruh pengujian 10 payload (n=3). Skrip ini menyimpan tabel hasil ke outputs/benchmark_10_payload.csv sekaligus merender empat berkas grafik PNG beresolusi tinggi ke direktori outputs/. Dataset CSV inilah yang kemudian dibaca sebagai cache oleh endpoint /api/benchmark/cached dan tab evaluasi Streamlit agar juri dapat langsung melihat hasil 10 payload tanpa menunggu komputasi ulang 50 MB.",
+    "nodeIds": [
+      "file:run_benchmark_export.py",
+      "file:outputs/benchmark_10_payload.csv"
+    ]
+  },
+  {
+    "order": 8,
+    "title": "Rangkaian Pengujian Otomatis (Unit, E2E & Smoke)",
+    "description": "Keandalan seluruh lapisan VaultXOR diverifikasi secara otomatis melalui tiga suite pengujian berbasis pytest. Berkas test_crypto_core.py menguji kebenaran matematika XOR, roundtrip Fernet dengan BER 0%, penolakan n-1, dan deteksi tamper HMAC; test_web_app.py menjalankan server Uvicorn sungguhan untuk menguji integrasi HTTP end-to-end payload >1 MB serta streaming SSE; sedangkan test_app_smoke.py memverifikasi rendering dan alur interaksi antarmuka Streamlit. Keberadaan pengujian berlapis ini menjadi bukti kuat kesiapan teknis sistem saat sesi tanya-jawab.",
+    "nodeIds": [
+      "file:tests/test_crypto_core.py",
+      "file:tests/test_web_app.py",
+      "file:tests/test_app_smoke.py"
+    ],
+    "languageLesson": "Di test_web_app.py, fixture pytest bercakupan modul (live_server_url) otomatis menyalakan subprocess Uvicorn di port lokal bebas sebelum pengujian berjalan dan mematikannya setelah selesai. Sementara itu, test_crypto_core.py menggunakan pengujian terparameterisasi untuk berbagai ukuran payload, dan test_app_smoke.py memanfaatkan Streamlit AppTest untuk menyimulasikan klik tombol dan pemeriksaan session_state tanpa perlu membuka browser."
+  },
+  {
+    "order": 9,
+    "title": "Artefak Sampel Vault & Share Kunci Siap Demo",
+    "description": "Langkah terakhir memperlihatkan luaran konkret sistem pada folder Hasil/, berupa satu berkas terenkripsi dokumen.pdf.vault dan tiga berkas share kunci 32 byte (share_1.key, share_2.key, dan share_3.key). Dalam skenario penyimpanan terdistribusi, berkas .vault dapat disimpan di penyimpanan awan sementara ketiga share kunci didistribusikan ke tiga pemegang atau lokasi terpisah. Saat demo langsung, Anda dapat mengunggah artefak ini ke tab Pulihkan Berkas untuk membuktikan bahwa 3 share memulihkan dokumen.pdf secara utuh (BER 0%), sedangkan hanya 2 share langsung ditolak oleh Fernet HMAC-SHA256.",
+    "nodeIds": [
+      "file:Hasil/dokumen.pdf.vault",
+      "file:Hasil/share_1.key",
+      "file:Hasil/share_2.key",
+      "file:Hasil/share_3.key"
+    ]
+  }
+]

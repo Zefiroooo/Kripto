@@ -1,0 +1,2153 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 4,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 4,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 4,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "app.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 559,
+      "nonEmptyLines": 485,
+      "functions": [
+        {
+          "name": "format_size",
+          "startLine": 34,
+          "endLine": 40,
+          "params": [
+            "num_bytes"
+          ]
+        },
+        {
+          "name": "preview_content",
+          "startLine": 43,
+          "endLine": 59,
+          "params": [
+            "data",
+            "max_chars"
+          ]
+        },
+        {
+          "name": "strip_vault_suffix",
+          "startLine": 62,
+          "endLine": 66,
+          "params": [
+            "filename"
+          ]
+        },
+        {
+          "name": "render_sidebar",
+          "startLine": 69,
+          "endLine": 94,
+          "params": []
+        },
+        {
+          "name": "render_encrypt_tab",
+          "startLine": 97,
+          "endLine": 223,
+          "params": []
+        },
+        {
+          "name": "_load_shares_for_decryption",
+          "startLine": 226,
+          "endLine": 302,
+          "params": [
+            "enc_state",
+            "use_session_vault"
+          ]
+        },
+        {
+          "name": "render_decrypt_tab",
+          "startLine": 305,
+          "endLine": 432,
+          "params": []
+        },
+        {
+          "name": "_display_benchmark_results",
+          "startLine": 435,
+          "endLine": 475,
+          "params": [
+            "df"
+          ]
+        },
+        {
+          "name": "render_benchmark_tab",
+          "startLine": 478,
+          "endLine": 523,
+          "params": []
+        },
+        {
+          "name": "main",
+          "startLine": 526,
+          "endLine": 555,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "format_size",
+          "line": 34,
+          "isDefault": false
+        },
+        {
+          "name": "preview_content",
+          "line": 43,
+          "isDefault": false
+        },
+        {
+          "name": "strip_vault_suffix",
+          "line": 62,
+          "isDefault": false
+        },
+        {
+          "name": "render_sidebar",
+          "line": 69,
+          "isDefault": false
+        },
+        {
+          "name": "render_encrypt_tab",
+          "line": 97,
+          "isDefault": false
+        },
+        {
+          "name": "_load_shares_for_decryption",
+          "line": 226,
+          "isDefault": false
+        },
+        {
+          "name": "render_decrypt_tab",
+          "line": 305,
+          "isDefault": false
+        },
+        {
+          "name": "_display_benchmark_results",
+          "line": 435,
+          "isDefault": false
+        },
+        {
+          "name": "render_benchmark_tab",
+          "line": 478,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 526,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "preview_content",
+          "callee": "sample.decode",
+          "lineNumber": 47
+        },
+        {
+          "caller": "preview_content",
+          "callee": "all",
+          "lineNumber": 48
+        },
+        {
+          "caller": "preview_content",
+          "callee": "ch.isprintable",
+          "lineNumber": 48
+        },
+        {
+          "caller": "preview_content",
+          "callee": "len",
+          "lineNumber": 50
+        },
+        {
+          "caller": "preview_content",
+          "callee": "\" \".join",
+          "lineNumber": 56
+        },
+        {
+          "caller": "preview_content",
+          "callee": "len",
+          "lineNumber": 57
+        },
+        {
+          "caller": "strip_vault_suffix",
+          "callee": "filename.lower().endswith",
+          "lineNumber": 64
+        },
+        {
+          "caller": "strip_vault_suffix",
+          "callee": "filename.lower",
+          "lineNumber": 64
+        },
+        {
+          "caller": "strip_vault_suffix",
+          "callee": "len",
+          "lineNumber": 64
+        },
+        {
+          "caller": "render_sidebar",
+          "callee": "st.markdown",
+          "lineNumber": 72
+        },
+        {
+          "caller": "render_sidebar",
+          "callee": "st.caption",
+          "lineNumber": 73
+        },
+        {
+          "caller": "render_sidebar",
+          "callee": "st.divider",
+          "lineNumber": 74
+        },
+        {
+          "caller": "render_sidebar",
+          "callee": "st.markdown",
+          "lineNumber": 75
+        },
+        {
+          "caller": "render_sidebar",
+          "callee": "st.divider",
+          "lineNumber": 82
+        },
+        {
+          "caller": "render_sidebar",
+          "callee": "st.markdown",
+          "lineNumber": 83
+        },
+        {
+          "caller": "render_sidebar",
+          "callee": "st.divider",
+          "lineNumber": 93
+        },
+        {
+          "caller": "render_sidebar",
+          "callee": "st.caption",
+          "lineNumber": 94
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.subheader",
+          "lineNumber": 99
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.write",
+          "lineNumber": 100
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.columns",
+          "lineNumber": 106
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.file_uploader",
+          "lineNumber": 108
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "int",
+          "lineNumber": 114
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.number_input",
+          "lineNumber": 115
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "uploaded.getvalue",
+          "lineNumber": 126
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.caption",
+          "lineNumber": 127
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "format_size",
+          "lineNumber": 127
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "len",
+          "lineNumber": 127
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "len",
+          "lineNumber": 127
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.button",
+          "lineNumber": 129
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "len",
+          "lineNumber": 130
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.warning",
+          "lineNumber": 131
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.spinner",
+          "lineNumber": 133
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "encrypt_and_split",
+          "lineNumber": 134
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "sha256_hex",
+          "lineNumber": 135
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "compute_ciphertext_entropy",
+          "lineNumber": 136
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "compute_share_bit_entropies",
+          "lineNumber": 137
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "compute_share_correlations",
+          "lineNumber": 138
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.session_state.get",
+          "lineNumber": 159
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.success",
+          "lineNumber": 161
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.columns",
+          "lineNumber": 166
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "m1.metric",
+          "lineNumber": 167
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "format_size",
+          "lineNumber": 167
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "m2.metric",
+          "lineNumber": 168
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "format_size",
+          "lineNumber": 168
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "m3.metric",
+          "lineNumber": 169
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "m4.metric",
+          "lineNumber": 170
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.markdown",
+          "lineNumber": 176
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.code",
+          "lineNumber": 177
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.markdown",
+          "lineNumber": 180
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.columns",
+          "lineNumber": 181
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "preview_content",
+          "lineNumber": 183
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.caption",
+          "lineNumber": 184
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.code",
+          "lineNumber": 185
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "enc_state[\"vault_bytes\"][:360].decode",
+          "lineNumber": 187
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "len",
+          "lineNumber": 188
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.caption",
+          "lineNumber": 190
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.code",
+          "lineNumber": 193
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.download_button",
+          "lineNumber": 195
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.markdown",
+          "lineNumber": 204
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.columns",
+          "lineNumber": 208
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "enumerate",
+          "lineNumber": 209
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "zip",
+          "lineNumber": 210
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.markdown",
+          "lineNumber": 214
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.code",
+          "lineNumber": 215
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "share_bytes.hex",
+          "lineNumber": 215
+        },
+        {
+          "caller": "render_encrypt_tab",
+          "callee": "st.download_button",
+          "lineNumber": 216
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "st.radio",
+          "lineNumber": 232
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "st.radio",
+          "lineNumber": 243
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "st.multiselect",
+          "lineNumber": 252
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "list",
+          "lineNumber": 254
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "range",
+          "lineNumber": 254
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "list",
+          "lineNumber": 255
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "range",
+          "lineNumber": 255
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "shares.append",
+          "lineNumber": 259
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "len",
+          "lineNumber": 260
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "st.info",
+          "lineNumber": 261
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "len",
+          "lineNumber": 262
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "st.file_uploader",
+          "lineNumber": 267
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "shares.append",
+          "lineNumber": 275
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "parse_share_input",
+          "lineNumber": 275
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "kf.getvalue",
+          "lineNumber": 275
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "errors.append",
+          "lineNumber": 277
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "int",
+          "lineNumber": 280
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "st.number_input",
+          "lineNumber": 281
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "range",
+          "lineNumber": 290
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "st.text_input",
+          "lineNumber": 291
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "hex_val.strip",
+          "lineNumber": 296
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "shares.append",
+          "lineNumber": 298
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "parse_share_input",
+          "lineNumber": 298
+        },
+        {
+          "caller": "_load_shares_for_decryption",
+          "callee": "errors.append",
+          "lineNumber": 300
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.subheader",
+          "lineNumber": 307
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.write",
+          "lineNumber": 308
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.session_state.get",
+          "lineNumber": 314
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.checkbox",
+          "lineNumber": 317
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.file_uploader",
+          "lineNumber": 329
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "uploaded_vault.getvalue",
+          "lineNumber": 334
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "_load_shares_for_decryption",
+          "lineNumber": 337
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.expander",
+          "lineNumber": 339
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.checkbox",
+          "lineNumber": 340
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "sha256_hex",
+          "lineNumber": 348
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.columns",
+          "lineNumber": 352
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.text_input(\n                \"SHA-256 Referensi Asli (Opsional)\",\n                value=auto_ref_sha,\n                help=\"Otomatis terisi jika menggunakan berkas dari sesi Amankan Berkas terakhir.\",\n            ).strip().lower",
+          "lineNumber": 354
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.text_input(\n                \"SHA-256 Referensi Asli (Opsional)\",\n                value=auto_ref_sha,\n                help=\"Otomatis terisi jika menggunakan berkas dari sesi Amankan Berkas terakhir.\",\n            ).strip",
+          "lineNumber": 354
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.text_input",
+          "lineNumber": 354
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.file_uploader",
+          "lineNumber": 360
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "ref_file.getvalue",
+          "lineNumber": 365
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "sha256_hex",
+          "lineNumber": 367
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.button",
+          "lineNumber": 369
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "len",
+          "lineNumber": 370
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.warning",
+          "lineNumber": 371
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.error",
+          "lineNumber": 375
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.warning",
+          "lineNumber": 378
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "tamper_vault_byte",
+          "lineNumber": 381
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "combine_and_decrypt",
+          "lineNumber": 384
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.error",
+          "lineNumber": 386
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.error",
+          "lineNumber": 395
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.success",
+          "lineNumber": 398
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "compute_ber_percent",
+          "lineNumber": 408
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.columns",
+          "lineNumber": 411
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "m1.metric",
+          "lineNumber": 412
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "m2.metric",
+          "lineNumber": 413
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "m3.metric",
+          "lineNumber": 414
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "m4.metric",
+          "lineNumber": 415
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.markdown",
+          "lineNumber": 417
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.code",
+          "lineNumber": 418
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "preview_content",
+          "lineNumber": 420
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.caption",
+          "lineNumber": 421
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.code",
+          "lineNumber": 422
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "strip_vault_suffix",
+          "lineNumber": 424
+        },
+        {
+          "caller": "render_decrypt_tab",
+          "callee": "st.download_button",
+          "lineNumber": 425
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "len",
+          "lineNumber": 437
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "int",
+          "lineNumber": 438
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "df[\"Hash Match\"].sum",
+          "lineNumber": 438
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "int",
+          "lineNumber": 439
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "df[\"n-1 Blocked\"].sum",
+          "lineNumber": 439
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "float",
+          "lineNumber": 440
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "df[\"BER (%)\"].max",
+          "lineNumber": 440
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "float",
+          "lineNumber": 441
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "df[\"Entropi Ciphertext (bit/byte)\"].min",
+          "lineNumber": 441
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "float",
+          "lineNumber": 442
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "df[\"Entropi Ciphertext (bit/byte)\"].max",
+          "lineNumber": 442
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "float",
+          "lineNumber": 443
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "max",
+          "lineNumber": 443
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "df[\"Split (ms)\"].max",
+          "lineNumber": 443
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "df[\"Comb (ms)\"].max",
+          "lineNumber": 443
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "st.columns",
+          "lineNumber": 445
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "k1.metric",
+          "lineNumber": 446
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "k2.metric",
+          "lineNumber": 447
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "k3.metric",
+          "lineNumber": 448
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "k4.metric",
+          "lineNumber": 449
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "k5.metric",
+          "lineNumber": 450
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "st.markdown",
+          "lineNumber": 452
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "st.dataframe",
+          "lineNumber": 453
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "df.to_csv(index=False).encode",
+          "lineNumber": 455
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "df.to_csv",
+          "lineNumber": 455
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "st.download_button",
+          "lineNumber": 456
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "build_benchmark_figures",
+          "lineNumber": 464
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "st.markdown",
+          "lineNumber": 465
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "st.columns",
+          "lineNumber": 466
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "st.pyplot",
+          "lineNumber": 468
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "st.pyplot",
+          "lineNumber": 469
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "st.pyplot",
+          "lineNumber": 471
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "st.pyplot",
+          "lineNumber": 472
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "figs.values",
+          "lineNumber": 474
+        },
+        {
+          "caller": "_display_benchmark_results",
+          "callee": "plt.close",
+          "lineNumber": 475
+        },
+        {
+          "caller": "render_benchmark_tab",
+          "callee": "st.subheader",
+          "lineNumber": 480
+        },
+        {
+          "caller": "render_benchmark_tab",
+          "callee": "st.write",
+          "lineNumber": 481
+        },
+        {
+          "caller": "render_benchmark_tab",
+          "callee": "st.columns",
+          "lineNumber": 487
+        },
+        {
+          "caller": "render_benchmark_tab",
+          "callee": "st.checkbox",
+          "lineNumber": 489
+        },
+        {
+          "caller": "render_benchmark_tab",
+          "callee": "st.button",
+          "lineNumber": 495
+        },
+        {
+          "caller": "render_benchmark_tab",
+          "callee": "st.progress",
+          "lineNumber": 503
+        },
+        {
+          "caller": "on_progress",
+          "callee": "progress_bar.progress",
+          "lineNumber": 506
+        },
+        {
+          "caller": "render_benchmark_tab",
+          "callee": "run_full_benchmark",
+          "lineNumber": 508
+        },
+        {
+          "caller": "render_benchmark_tab",
+          "callee": "CACHED_BENCHMARK_CSV.exists",
+          "lineNumber": 512
+        },
+        {
+          "caller": "render_benchmark_tab",
+          "callee": "pd.read_csv",
+          "lineNumber": 513
+        },
+        {
+          "caller": "render_benchmark_tab",
+          "callee": "st.session_state.get",
+          "lineNumber": 517
+        },
+        {
+          "caller": "render_benchmark_tab",
+          "callee": "st.info",
+          "lineNumber": 519
+        },
+        {
+          "caller": "render_benchmark_tab",
+          "callee": "_display_benchmark_results",
+          "lineNumber": 523
+        },
+        {
+          "caller": "main",
+          "callee": "st.set_page_config",
+          "lineNumber": 528
+        },
+        {
+          "caller": "main",
+          "callee": "render_sidebar",
+          "lineNumber": 534
+        },
+        {
+          "caller": "main",
+          "callee": "st.title",
+          "lineNumber": 536
+        },
+        {
+          "caller": "main",
+          "callee": "st.caption",
+          "lineNumber": 537
+        },
+        {
+          "caller": "main",
+          "callee": "st.tabs",
+          "lineNumber": 542
+        },
+        {
+          "caller": "main",
+          "callee": "render_encrypt_tab",
+          "lineNumber": 551
+        },
+        {
+          "caller": "main",
+          "callee": "render_decrypt_tab",
+          "lineNumber": 553
+        },
+        {
+          "caller": "main",
+          "callee": "render_benchmark_tab",
+          "lineNumber": 555
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 10,
+        "functionCount": 10,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "crypto_core.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 214,
+      "nonEmptyLines": 170,
+      "functions": [
+        {
+          "name": "sha256_hex",
+          "startLine": 43,
+          "endLine": 45,
+          "params": [
+            "data"
+          ]
+        },
+        {
+          "name": "xor_split",
+          "startLine": 48,
+          "endLine": 63,
+          "params": [
+            "secret_bytes",
+            "n"
+          ]
+        },
+        {
+          "name": "xor_combine",
+          "startLine": 66,
+          "endLine": 83,
+          "params": [
+            "shares"
+          ]
+        },
+        {
+          "name": "raw_key_to_fernet_key",
+          "startLine": 86,
+          "endLine": 93,
+          "params": [
+            "raw_key"
+          ]
+        },
+        {
+          "name": "parse_share_input",
+          "startLine": 96,
+          "endLine": 137,
+          "params": [
+            "raw_bytes",
+            "hex_text"
+          ]
+        },
+        {
+          "name": "encrypt_and_split",
+          "startLine": 140,
+          "endLine": 167,
+          "params": [
+            "raw_data",
+            "n"
+          ]
+        },
+        {
+          "name": "combine_and_decrypt",
+          "startLine": 170,
+          "endLine": 187,
+          "params": [
+            "vault_bytes",
+            "shares"
+          ]
+        },
+        {
+          "name": "tamper_vault_byte",
+          "startLine": 190,
+          "endLine": 198,
+          "params": [
+            "vault_bytes",
+            "offset"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "EncryptionResult",
+          "startLine": 19,
+          "endLine": 30,
+          "methods": [],
+          "properties": [
+            "vault_bytes",
+            "raw_key",
+            "shares",
+            "original_sha256",
+            "original_size",
+            "vault_size",
+            "expansion_pct",
+            "enc_ms",
+            "split_ms"
+          ]
+        },
+        {
+          "name": "DecryptionResult",
+          "startLine": 34,
+          "endLine": 40,
+          "methods": [],
+          "properties": [
+            "recovered_bytes",
+            "recovered_sha256",
+            "comb_ms",
+            "dec_ms"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "EncryptionResult",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "DecryptionResult",
+          "line": 33,
+          "isDefault": false
+        },
+        {
+          "name": "sha256_hex",
+          "line": 43,
+          "isDefault": false
+        },
+        {
+          "name": "xor_split",
+          "line": 48,
+          "isDefault": false
+        },
+        {
+          "name": "xor_combine",
+          "line": 66,
+          "isDefault": false
+        },
+        {
+          "name": "raw_key_to_fernet_key",
+          "line": 86,
+          "isDefault": false
+        },
+        {
+          "name": "parse_share_input",
+          "line": 96,
+          "isDefault": false
+        },
+        {
+          "name": "encrypt_and_split",
+          "line": 140,
+          "isDefault": false
+        },
+        {
+          "name": "combine_and_decrypt",
+          "line": 170,
+          "isDefault": false
+        },
+        {
+          "name": "tamper_vault_byte",
+          "line": 190,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "sha256_hex",
+          "callee": "hashlib.sha256(data).hexdigest",
+          "lineNumber": 45
+        },
+        {
+          "caller": "sha256_hex",
+          "callee": "hashlib.sha256",
+          "lineNumber": 45
+        },
+        {
+          "caller": "xor_split",
+          "callee": "ValueError",
+          "lineNumber": 51
+        },
+        {
+          "caller": "xor_split",
+          "callee": "ValueError",
+          "lineNumber": 53
+        },
+        {
+          "caller": "xor_split",
+          "callee": "np.frombuffer",
+          "lineNumber": 55
+        },
+        {
+          "caller": "xor_split",
+          "callee": "secret_arr.copy",
+          "lineNumber": 57
+        },
+        {
+          "caller": "xor_split",
+          "callee": "range",
+          "lineNumber": 58
+        },
+        {
+          "caller": "xor_split",
+          "callee": "np.frombuffer",
+          "lineNumber": 59
+        },
+        {
+          "caller": "xor_split",
+          "callee": "os.urandom",
+          "lineNumber": 59
+        },
+        {
+          "caller": "xor_split",
+          "callee": "len",
+          "lineNumber": 59
+        },
+        {
+          "caller": "xor_split",
+          "callee": "shares.append",
+          "lineNumber": 60
+        },
+        {
+          "caller": "xor_split",
+          "callee": "rand_share.tobytes",
+          "lineNumber": 60
+        },
+        {
+          "caller": "xor_split",
+          "callee": "np.bitwise_xor",
+          "lineNumber": 61
+        },
+        {
+          "caller": "xor_split",
+          "callee": "shares.append",
+          "lineNumber": 62
+        },
+        {
+          "caller": "xor_split",
+          "callee": "xor_accum.tobytes",
+          "lineNumber": 62
+        },
+        {
+          "caller": "xor_combine",
+          "callee": "ValueError",
+          "lineNumber": 69
+        },
+        {
+          "caller": "xor_combine",
+          "callee": "len",
+          "lineNumber": 71
+        },
+        {
+          "caller": "xor_combine",
+          "callee": "ValueError",
+          "lineNumber": 73
+        },
+        {
+          "caller": "xor_combine",
+          "callee": "np.zeros",
+          "lineNumber": 75
+        },
+        {
+          "caller": "xor_combine",
+          "callee": "enumerate",
+          "lineNumber": 76
+        },
+        {
+          "caller": "xor_combine",
+          "callee": "len",
+          "lineNumber": 77
+        },
+        {
+          "caller": "xor_combine",
+          "callee": "ValueError",
+          "lineNumber": 78
+        },
+        {
+          "caller": "xor_combine",
+          "callee": "len",
+          "lineNumber": 79
+        },
+        {
+          "caller": "xor_combine",
+          "callee": "np.bitwise_xor",
+          "lineNumber": 82
+        },
+        {
+          "caller": "xor_combine",
+          "callee": "np.frombuffer",
+          "lineNumber": 82
+        },
+        {
+          "caller": "xor_combine",
+          "callee": "result.tobytes",
+          "lineNumber": 83
+        },
+        {
+          "caller": "raw_key_to_fernet_key",
+          "callee": "len",
+          "lineNumber": 88
+        },
+        {
+          "caller": "raw_key_to_fernet_key",
+          "callee": "ValueError",
+          "lineNumber": 89
+        },
+        {
+          "caller": "raw_key_to_fernet_key",
+          "callee": "len",
+          "lineNumber": 91
+        },
+        {
+          "caller": "raw_key_to_fernet_key",
+          "callee": "base64.urlsafe_b64encode",
+          "lineNumber": 93
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "\"\".join",
+          "lineNumber": 99
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "hex_text.split",
+          "lineNumber": 99
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "ValueError",
+          "lineNumber": 101
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "bytes.fromhex",
+          "lineNumber": 103
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "ValueError",
+          "lineNumber": 105
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "len",
+          "lineNumber": 106
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "ValueError",
+          "lineNumber": 107
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "len",
+          "lineNumber": 109
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "ValueError",
+          "lineNumber": 114
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "len",
+          "lineNumber": 116
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "raw_bytes.decode(\"ascii\").strip",
+          "lineNumber": 121
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "raw_bytes.decode",
+          "lineNumber": 121
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "ValueError",
+          "lineNumber": 123
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "len",
+          "lineNumber": 124
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "\"\".join",
+          "lineNumber": 127
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "decoded_text.split",
+          "lineNumber": 127
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "len",
+          "lineNumber": 128
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "bytes.fromhex",
+          "lineNumber": 130
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "ValueError",
+          "lineNumber": 132
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "ValueError",
+          "lineNumber": 134
+        },
+        {
+          "caller": "parse_share_input",
+          "callee": "len",
+          "lineNumber": 135
+        },
+        {
+          "caller": "encrypt_and_split",
+          "callee": "os.urandom",
+          "lineNumber": 142
+        },
+        {
+          "caller": "encrypt_and_split",
+          "callee": "raw_key_to_fernet_key",
+          "lineNumber": 143
+        },
+        {
+          "caller": "encrypt_and_split",
+          "callee": "time.perf_counter",
+          "lineNumber": 145
+        },
+        {
+          "caller": "encrypt_and_split",
+          "callee": "Fernet(fernet_key).encrypt",
+          "lineNumber": 146
+        },
+        {
+          "caller": "encrypt_and_split",
+          "callee": "Fernet",
+          "lineNumber": 146
+        },
+        {
+          "caller": "encrypt_and_split",
+          "callee": "time.perf_counter",
+          "lineNumber": 147
+        },
+        {
+          "caller": "encrypt_and_split",
+          "callee": "time.perf_counter",
+          "lineNumber": 149
+        },
+        {
+          "caller": "encrypt_and_split",
+          "callee": "xor_split",
+          "lineNumber": 150
+        },
+        {
+          "caller": "encrypt_and_split",
+          "callee": "time.perf_counter",
+          "lineNumber": 151
+        },
+        {
+          "caller": "encrypt_and_split",
+          "callee": "len",
+          "lineNumber": 153
+        },
+        {
+          "caller": "encrypt_and_split",
+          "callee": "len",
+          "lineNumber": 154
+        },
+        {
+          "caller": "encrypt_and_split",
+          "callee": "EncryptionResult",
+          "lineNumber": 157
+        },
+        {
+          "caller": "encrypt_and_split",
+          "callee": "sha256_hex",
+          "lineNumber": 161
+        },
+        {
+          "caller": "combine_and_decrypt",
+          "callee": "time.perf_counter",
+          "lineNumber": 172
+        },
+        {
+          "caller": "combine_and_decrypt",
+          "callee": "xor_combine",
+          "lineNumber": 173
+        },
+        {
+          "caller": "combine_and_decrypt",
+          "callee": "time.perf_counter",
+          "lineNumber": 174
+        },
+        {
+          "caller": "combine_and_decrypt",
+          "callee": "raw_key_to_fernet_key",
+          "lineNumber": 176
+        },
+        {
+          "caller": "combine_and_decrypt",
+          "callee": "time.perf_counter",
+          "lineNumber": 178
+        },
+        {
+          "caller": "combine_and_decrypt",
+          "callee": "Fernet(fernet_key).decrypt",
+          "lineNumber": 179
+        },
+        {
+          "caller": "combine_and_decrypt",
+          "callee": "Fernet",
+          "lineNumber": 179
+        },
+        {
+          "caller": "combine_and_decrypt",
+          "callee": "time.perf_counter",
+          "lineNumber": 180
+        },
+        {
+          "caller": "combine_and_decrypt",
+          "callee": "DecryptionResult",
+          "lineNumber": 182
+        },
+        {
+          "caller": "combine_and_decrypt",
+          "callee": "sha256_hex",
+          "lineNumber": 184
+        },
+        {
+          "caller": "tamper_vault_byte",
+          "callee": "ValueError",
+          "lineNumber": 193
+        },
+        {
+          "caller": "tamper_vault_byte",
+          "callee": "bytearray",
+          "lineNumber": 194
+        },
+        {
+          "caller": "tamper_vault_byte",
+          "callee": "len",
+          "lineNumber": 196
+        },
+        {
+          "caller": "tamper_vault_byte",
+          "callee": "len",
+          "lineNumber": 196
+        },
+        {
+          "caller": "tamper_vault_byte",
+          "callee": "bytes",
+          "lineNumber": 198
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 10,
+        "functionCount": 8,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "tests/test_app_smoke.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 69,
+      "nonEmptyLines": 55,
+      "functions": [
+        {
+          "name": "test_app_renders_cleanly_without_exceptions",
+          "startLine": 15,
+          "endLine": 19,
+          "params": []
+        },
+        {
+          "name": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "startLine": 22,
+          "endLine": 69,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "test_app_renders_cleanly_without_exceptions",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "line": 22,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "test_app_renders_cleanly_without_exceptions",
+          "callee": "AppTest.from_file",
+          "lineNumber": 16
+        },
+        {
+          "caller": "test_app_renders_cleanly_without_exceptions",
+          "callee": "at.run",
+          "lineNumber": 17
+        },
+        {
+          "caller": "test_app_renders_cleanly_without_exceptions",
+          "callee": "len",
+          "lineNumber": 19
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "AppTest.from_file",
+          "lineNumber": 23
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "encrypt_and_split",
+          "lineNumber": 25
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "sha256_hex",
+          "lineNumber": 32
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "at.run",
+          "lineNumber": 45
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "dec_btn.click().run",
+          "lineNumber": 50
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "dec_btn.click",
+          "lineNumber": 50
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "any",
+          "lineNumber": 52
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "share_ms.set_value([1, 2]).run",
+          "lineNumber": 56
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "share_ms.set_value",
+          "lineNumber": 56
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "dec_btn.click().run",
+          "lineNumber": 58
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "dec_btn.click",
+          "lineNumber": 58
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "any",
+          "lineNumber": 60
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "at.multiselect[0].set_value([1, 2, 3]).run",
+          "lineNumber": 63
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "at.multiselect[0].set_value",
+          "lineNumber": 63
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "tamper_cb.check().run",
+          "lineNumber": 65
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "tamper_cb.check",
+          "lineNumber": 65
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "dec_btn.click().run",
+          "lineNumber": 67
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "dec_btn.click",
+          "lineNumber": 67
+        },
+        {
+          "caller": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "callee": "any",
+          "lineNumber": 69
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/test_crypto_core.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 114,
+      "nonEmptyLines": 88,
+      "functions": [
+        {
+          "name": "test_xor_split_and_combine_roundtrip",
+          "startLine": 29,
+          "endLine": 34,
+          "params": []
+        },
+        {
+          "name": "test_xor_validation_errors",
+          "startLine": 37,
+          "endLine": 45,
+          "params": []
+        },
+        {
+          "name": "test_encrypt_decrypt_roundtrip_hash_and_ber",
+          "startLine": 49,
+          "endLine": 58,
+          "params": [
+            "size"
+          ]
+        },
+        {
+          "name": "test_n_minus_one_shares_always_blocked",
+          "startLine": 61,
+          "endLine": 69,
+          "params": []
+        },
+        {
+          "name": "test_tampered_vault_rejected_by_hmac",
+          "startLine": 72,
+          "endLine": 79,
+          "params": []
+        },
+        {
+          "name": "test_parse_share_input_binary_and_hex",
+          "startLine": 82,
+          "endLine": 93,
+          "params": []
+        },
+        {
+          "name": "test_metrics_entropy_correlation_and_single_benchmark",
+          "startLine": 96,
+          "endLine": 114,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "test_xor_split_and_combine_roundtrip",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "test_xor_validation_errors",
+          "line": 37,
+          "isDefault": false
+        },
+        {
+          "name": "test_encrypt_decrypt_roundtrip_hash_and_ber",
+          "line": 48,
+          "isDefault": false
+        },
+        {
+          "name": "test_n_minus_one_shares_always_blocked",
+          "line": 61,
+          "isDefault": false
+        },
+        {
+          "name": "test_tampered_vault_rejected_by_hmac",
+          "line": 72,
+          "isDefault": false
+        },
+        {
+          "name": "test_parse_share_input_binary_and_hex",
+          "line": 82,
+          "isDefault": false
+        },
+        {
+          "name": "test_metrics_entropy_correlation_and_single_benchmark",
+          "line": 96,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "test_xor_split_and_combine_roundtrip",
+          "callee": "os.urandom",
+          "lineNumber": 30
+        },
+        {
+          "caller": "test_xor_split_and_combine_roundtrip",
+          "callee": "xor_split",
+          "lineNumber": 31
+        },
+        {
+          "caller": "test_xor_split_and_combine_roundtrip",
+          "callee": "len",
+          "lineNumber": 32
+        },
+        {
+          "caller": "test_xor_split_and_combine_roundtrip",
+          "callee": "all",
+          "lineNumber": 33
+        },
+        {
+          "caller": "test_xor_split_and_combine_roundtrip",
+          "callee": "len",
+          "lineNumber": 33
+        },
+        {
+          "caller": "test_xor_split_and_combine_roundtrip",
+          "callee": "xor_combine",
+          "lineNumber": 34
+        },
+        {
+          "caller": "test_xor_validation_errors",
+          "callee": "pytest.raises",
+          "lineNumber": 38
+        },
+        {
+          "caller": "test_xor_validation_errors",
+          "callee": "xor_split",
+          "lineNumber": 39
+        },
+        {
+          "caller": "test_xor_validation_errors",
+          "callee": "pytest.raises",
+          "lineNumber": 40
+        },
+        {
+          "caller": "test_xor_validation_errors",
+          "callee": "xor_split",
+          "lineNumber": 41
+        },
+        {
+          "caller": "test_xor_validation_errors",
+          "callee": "os.urandom",
+          "lineNumber": 41
+        },
+        {
+          "caller": "test_xor_validation_errors",
+          "callee": "pytest.raises",
+          "lineNumber": 42
+        },
+        {
+          "caller": "test_xor_validation_errors",
+          "callee": "xor_combine",
+          "lineNumber": 43
+        },
+        {
+          "caller": "test_xor_validation_errors",
+          "callee": "pytest.raises",
+          "lineNumber": 44
+        },
+        {
+          "caller": "test_xor_validation_errors",
+          "callee": "xor_combine",
+          "lineNumber": 45
+        },
+        {
+          "caller": "test_encrypt_decrypt_roundtrip_hash_and_ber",
+          "callee": "os.urandom",
+          "lineNumber": 50
+        },
+        {
+          "caller": "test_encrypt_decrypt_roundtrip_hash_and_ber",
+          "callee": "encrypt_and_split",
+          "lineNumber": 51
+        },
+        {
+          "caller": "test_encrypt_decrypt_roundtrip_hash_and_ber",
+          "callee": "enc.vault_bytes.startswith",
+          "lineNumber": 52
+        },
+        {
+          "caller": "test_encrypt_decrypt_roundtrip_hash_and_ber",
+          "callee": "sha256_hex",
+          "lineNumber": 53
+        },
+        {
+          "caller": "test_encrypt_decrypt_roundtrip_hash_and_ber",
+          "callee": "combine_and_decrypt",
+          "lineNumber": 55
+        },
+        {
+          "caller": "test_encrypt_decrypt_roundtrip_hash_and_ber",
+          "callee": "compute_ber_percent",
+          "lineNumber": 58
+        },
+        {
+          "caller": "test_n_minus_one_shares_always_blocked",
+          "callee": "encrypt_and_split",
+          "lineNumber": 63
+        },
+        {
+          "caller": "test_n_minus_one_shares_always_blocked",
+          "callee": "verify_n_minus_one_blocked",
+          "lineNumber": 65
+        },
+        {
+          "caller": "test_n_minus_one_shares_always_blocked",
+          "callee": "range",
+          "lineNumber": 66
+        },
+        {
+          "caller": "test_n_minus_one_shares_always_blocked",
+          "callee": "enumerate",
+          "lineNumber": 67
+        },
+        {
+          "caller": "test_n_minus_one_shares_always_blocked",
+          "callee": "pytest.raises",
+          "lineNumber": 68
+        },
+        {
+          "caller": "test_n_minus_one_shares_always_blocked",
+          "callee": "combine_and_decrypt",
+          "lineNumber": 69
+        },
+        {
+          "caller": "test_tampered_vault_rejected_by_hmac",
+          "callee": "encrypt_and_split",
+          "lineNumber": 74
+        },
+        {
+          "caller": "test_tampered_vault_rejected_by_hmac",
+          "callee": "tamper_vault_byte",
+          "lineNumber": 75
+        },
+        {
+          "caller": "test_tampered_vault_rejected_by_hmac",
+          "callee": "pytest.raises",
+          "lineNumber": 78
+        },
+        {
+          "caller": "test_tampered_vault_rejected_by_hmac",
+          "callee": "combine_and_decrypt",
+          "lineNumber": 79
+        },
+        {
+          "caller": "test_parse_share_input_binary_and_hex",
+          "callee": "os.urandom",
+          "lineNumber": 83
+        },
+        {
+          "caller": "test_parse_share_input_binary_and_hex",
+          "callee": "parse_share_input",
+          "lineNumber": 84
+        },
+        {
+          "caller": "test_parse_share_input_binary_and_hex",
+          "callee": "raw.hex",
+          "lineNumber": 86
+        },
+        {
+          "caller": "test_parse_share_input_binary_and_hex",
+          "callee": "parse_share_input",
+          "lineNumber": 87
+        },
+        {
+          "caller": "test_parse_share_input_binary_and_hex",
+          "callee": "parse_share_input",
+          "lineNumber": 88
+        },
+        {
+          "caller": "test_parse_share_input_binary_and_hex",
+          "callee": "hex_str.encode",
+          "lineNumber": 88
+        },
+        {
+          "caller": "test_parse_share_input_binary_and_hex",
+          "callee": "pytest.raises",
+          "lineNumber": 90
+        },
+        {
+          "caller": "test_parse_share_input_binary_and_hex",
+          "callee": "parse_share_input",
+          "lineNumber": 91
+        },
+        {
+          "caller": "test_parse_share_input_binary_and_hex",
+          "callee": "pytest.raises",
+          "lineNumber": 92
+        },
+        {
+          "caller": "test_parse_share_input_binary_and_hex",
+          "callee": "parse_share_input",
+          "lineNumber": 93
+        },
+        {
+          "caller": "test_metrics_entropy_correlation_and_single_benchmark",
+          "callee": "os.urandom",
+          "lineNumber": 97
+        },
+        {
+          "caller": "test_metrics_entropy_correlation_and_single_benchmark",
+          "callee": "encrypt_and_split",
+          "lineNumber": 98
+        },
+        {
+          "caller": "test_metrics_entropy_correlation_and_single_benchmark",
+          "callee": "compute_ciphertext_entropy",
+          "lineNumber": 100
+        },
+        {
+          "caller": "test_metrics_entropy_correlation_and_single_benchmark",
+          "callee": "compute_share_bit_entropies",
+          "lineNumber": 103
+        },
+        {
+          "caller": "test_metrics_entropy_correlation_and_single_benchmark",
+          "callee": "len",
+          "lineNumber": 104
+        },
+        {
+          "caller": "test_metrics_entropy_correlation_and_single_benchmark",
+          "callee": "all",
+          "lineNumber": 105
+        },
+        {
+          "caller": "test_metrics_entropy_correlation_and_single_benchmark",
+          "callee": "compute_share_correlations",
+          "lineNumber": 107
+        },
+        {
+          "caller": "test_metrics_entropy_correlation_and_single_benchmark",
+          "callee": "len",
+          "lineNumber": 108
+        },
+        {
+          "caller": "test_metrics_entropy_correlation_and_single_benchmark",
+          "callee": "run_single_payload_benchmark",
+          "lineNumber": 111
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 7,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    }
+  ]
+}

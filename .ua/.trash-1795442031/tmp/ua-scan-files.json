@@ -1,0 +1,158 @@
+{
+  "scriptCompleted": true,
+  "contentDigest": "aaefcbe50443f2eb5f1c2ad996ce38b9752fa555888e8c0ae820cfc6ba557832",
+  "files": [
+    {
+      "path": ".streamlit/config.toml",
+      "language": "toml",
+      "sizeLines": 9,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "sizeLines": 3,
+      "fileCategory": "config"
+    },
+    {
+      "path": "Hasil/dokumen.pdf.vault",
+      "language": "vault",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Hasil/share_1.key",
+      "language": "key",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Hasil/share_2.key",
+      "language": "key",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Hasil/share_3.key",
+      "language": "key",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app.py",
+      "language": "python",
+      "sizeLines": 559,
+      "fileCategory": "code"
+    },
+    {
+      "path": "crypto_core.py",
+      "language": "python",
+      "sizeLines": 214,
+      "fileCategory": "code"
+    },
+    {
+      "path": "metrics.py",
+      "language": "python",
+      "sizeLines": 276,
+      "fileCategory": "code"
+    },
+    {
+      "path": "outputs/benchmark_10_payload.csv",
+      "language": "csv",
+      "sizeLines": 11,
+      "fileCategory": "data"
+    },
+    {
+      "path": "pyproject.toml",
+      "language": "toml",
+      "sizeLines": 3,
+      "fileCategory": "config"
+    },
+    {
+      "path": "requirements.txt",
+      "language": "txt",
+      "sizeLines": 9,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "run_benchmark_export.py",
+      "language": "python",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "static/app.js",
+      "language": "javascript",
+      "sizeLines": 548,
+      "fileCategory": "code"
+    },
+    {
+      "path": "static/index.html",
+      "language": "html",
+      "sizeLines": 452,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "static/styles.css",
+      "language": "css",
+      "sizeLines": 996,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "tests/test_app_smoke.py",
+      "language": "python",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_crypto_core.py",
+      "language": "python",
+      "sizeLines": 114,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_web_app.py",
+      "language": "python",
+      "sizeLines": 250,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web_app.py",
+      "language": "python",
+      "sizeLines": 521,
+      "fileCategory": "code"
+    }
+  ],
+  "totalFiles": 20,
+  "filteredByIgnore": 0,
+  "estimatedComplexity": "small",
+  "failures": [
+    {
+      "path": "Hasil/Laporan_Temuan_Defect_Terbaru_QA.md.vault",
+      "stage": "file-lstat",
+      "message": "ENOENT: no such file or directory, lstat '/home/ophio/Project/Kripto/Hasil/Laporan_Temuan_Defect_Terbaru_QA.md.vault'"
+    }
+  ],
+  "stats": {
+    "filesScanned": 20,
+    "byCategory": {
+      "config": 3,
+      "code": 13,
+      "data": 1,
+      "docs": 1,
+      "markup": 2
+    },
+    "byLanguage": {
+      "toml": 2,
+      "json": 1,
+      "vault": 1,
+      "key": 3,
+      "python": 8,
+      "csv": 1,
+      "txt": 1,
+      "javascript": 1,
+      "html": 1,
+      "css": 1
+    }
+  }
+}

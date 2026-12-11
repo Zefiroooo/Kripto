@@ -1,0 +1,28 @@
+{
+  "issues": [],
+  "warnings": [],
+  "stats": {
+    "totalNodes": 88,
+    "totalEdges": 261,
+    "totalLayers": 6,
+    "tourSteps": 9,
+    "nodeTypes": {
+      "file": 16,
+      "function": 65,
+      "class": 3,
+      "config": 3,
+      "document": 1
+    },
+    "edgeTypes": {
+      "contains": 68,
+      "exports": 52,
+      "imports": 9,
+      "tested_by": 7,
+      "calls": 83,
+      "depends_on": 24,
+      "related": 10,
+      "configures": 4,
+      "documents": 4
+    }
+  }
+}

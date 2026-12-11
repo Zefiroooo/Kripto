@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-23T13:48:30Z",
+  "files": {
+    "run_benchmark_export.py": {
+      "overview": "Berkas run_benchmark_export.py adalah skrip baris perintah (CLI) mandiri untuk menjalankan rangkaian evaluasi performa dan keamanan 10 ukuran payload secara reproduktif dengan skema n=3 share. Skrip ini menghubungkan modul metrics.py dengan lapisan penyimpanan artefak di folder outputs/, menghasilkan tabel CSV serta empat grafik PNG beresolusi tinggi. Dalam tur VaultXOR (Langkah 7), skrip ini berperan sebagai pembangkit dataset cache yang langsung dikonsumsi oleh server Starlette (/api/benchmark/cached) dan aplikasi Streamlit agar demo presentasi berjalan instan tanpa menunggu komputasi ulang 50 MB.",
+      "sections": [
+        {
+          "title": "Docstring dan Impor Modul Benchmark",
+          "lineRange": [1, 10],
+          "explanation": "Bagian awal mendefinisikan docstring ringkas, mengaktifkan `from __future__ import annotations`, serta mengimpor `Path`, `matplotlib.pyplot`, dan dua fungsi inti dari `metrics.py`: `run_full_benchmark` dan `build_benchmark_figures`. Pemisahan ini menunjukkan desain modular yang rapi karena skrip CLI tidak mengulang logika kriptografi maupun perhitungan statistik, melainkan mendelegasikannya sepenuhnya ke `metrics.py`. Saat presentasi, tekankan bahwa pemisahan ini menjamin konsistensi angka antara ekspor CLI, antarmuka Web, dan antarmuka Streamlit.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Eksekusi Benchmark 10 Payload & Ekspor CSV",
+          "lineRange": [12, 24],
+          "explanation": "Fungsi `main()` memastikan direktori `outputs/` tersedia dengan `mkdir(parents=True, exist_ok=True)`, lalu mendefinisikan callback `on_progress` untuk mencetak kemajuan setiap payload ke terminal. Selanjutnya `run_full_benchmark(n=3, progress_callback=on_progress)` mengeksekusi pengujian lengkap dari 1 KB hingga 50 MB dan mengembalikan DataFrame Pandas yang langsung diekspor ke `outputs/benchmark_10_payload.csv` tanpa indeks baris. Pola callback progres yang sama juga dipakai oleh endpoint SSE di `web_app.py`, sehingga inti benchmark tetap agnostik terhadap antarmuka.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Render dan Penyimpanan Grafik PNG",
+          "lineRange": [25, 31],
+          "explanation": "Blok ini memanggil `build_benchmark_figures(df)` untuk membentuk empat objek figure Matplotlib (waktu proses, entropi, korelasi antar-share, dan ekspansi ukuran), lalu menyimpannya sebagai berkas `chart_<name>.png` beresolusi 200 DPI dengan `bbox_inches=\"tight\"`. Pemanggilan `plt.close(fig)` di dalam loop penting untuk membebaskan memori figure segera setelah diekspor agar tidak terjadi kebocoran memori Matplotlib. Grafik beresolusi tinggi ini siap langsung disisipkan ke laporan CAPSTONE maupun ditampilkan di lightbox web.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Ringkasan Konsol dan Entry Point CLI",
+          "lineRange": [32, 55],
+          "explanation": "Setelah semua berkas tersimpan, skrip memilih 13 kolom metrik utama dari DataFrame dan mencetak tabel ringkasan yang rapi ke konsol menggunakan `to_string(index=False)` untuk verifikasi cepat oleh pengembang. Guard `if __name__ == \"__main__\": main()` memastikan skrip hanya berjalan saat dieksekusi langsung dan aman jika suatu saat diimpor. Saat demo atau QA, presenter dapat menunjukkan bahwa seluruh hasil eksperimen dapat direproduksi ulang kapan saja dengan satu perintah `python run_benchmark_export.py`.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "outputs/benchmark_10_payload.csv": {
+      "overview": "Berkas outputs/benchmark_10_payload.csv menyimpan dataset hasil eksperimen resmi VaultXOR untuk 10 tingkatan ukuran payload dari 1 KB hingga 50 MB menggunakan skema 3-dari-3 XOR Secret Sharing dan Fernet. Dataset ini dihasilkan oleh run_benchmark_export.py dan dibaca kembali sebagai cache oleh endpoint /api/benchmark/cached di web_app.py serta tab evaluasi di app.py. Dalam tur sistem (Langkah 7), berkas ini menjadi bukti kuantitatif utama atas klaim BER 0%, blokade 100% pada n-1 share, keacakan kriptografis, dan efisiensi kecepatan sistem.",
+      "sections": [
+        {
+          "title": "Skema Kolom Dataset Evaluasi",
+          "lineRange": [1, 1],
+          "explanation": "Baris header mendefinisikan 18 kolom evaluasi yang mencakup identitas payload, perbandingan ukuran asli vs vault (`Ekspansi (%)`), integritas pemulihan (`Hash Match`, `BER (%)`), uji keamanan (`n-1 Blocked`), kualitas statistik (`Entropi Ciphertext`, `Entropi Bit Share`, `Korelasi Antar Share`), rincian waktu empat tahap (`Enc`, `Split`, `Comb`, `Dec`, `Total` dalam milidetik), serta korelasi tiap pasangan share. Struktur kolom yang terstandarisasi ini memungkinkan `metrics.py`, `web_app.py`, dan `app.py` merender tabel maupun grafik langsung dari CSV tanpa transformasi rumit.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Hasil Payload Kecil (1 KB hingga 500 KB)",
+          "lineRange": [2, 5],
+          "explanation": "Baris 2 sampai 5 merekam pengujian ukuran 1 KB, 10 KB, 100 KB, dan 500 KB yang seluruhnya mencapai `Hash Match = True`, `BER = 0.0%`, dan `n-1 Blocked = True`. Perhatikan bahwa pada payload 1 KB ekspansi ukuran tercatat `42.9688%` karena overhead tetap header Fernet (versi, timestamp, IV 16 byte, HMAC 32 byte, dan padding) proporsinya masih terasa signifikan, lalu cepat menyusut menjadi `33.3523%` di 500 KB. Poin ini sangat bagus dijelaskan kepada juri untuk menunjukkan pemahaman mendalam tentang struktur token Fernet dan encoding Base64.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Hasil Payload Besar (1 MB hingga 50 MB)",
+          "lineRange": [6, 11],
+          "explanation": "Baris 6 sampai 11 menampilkan skala pengujian 1 MB, 5 MB, 10 MB, 20 MB, 35 MB, hingga 50 MB dengan waktu total hanya ~299,35 ms (di bawah 0,3 detik) untuk 50 MB dan `Entropi Ciphertext` mencapai titik optimal `8.0 bit/byte` mulai dari 5 MB ke atas. Ekspansi ukuran konvergen ketat ke `33.3335%`, membuktikan batas asimtot teoritis Base64 sebesar 33,33%, sementara `Entropi Bit Share` tetap >0,99 dan korelasi antar-share berada di sekitar 0. Soroti saat presentasi bahwa waktu `Split` (~0,05 ms) dan `Comb` (~0,03 ms) selalu konstan `O(n)` terlepas dari besarnya berkas karena XOR hanya memproses kunci master 32 byte, bukan seluruh isi dokumen.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "tests/test_crypto_core.py": {
+      "overview": "Berkas tests/test_crypto_core.py adalah rangkaian pengujian unit berbasis pytest yang memverifikasi kebenaran matematis inti kriptografi (crypto_core.py) serta akurasi metrik evaluasi (metrics.py). Suite ini menguji properti dasar XOR Secret Sharing, roundtrip enkripsi-dekripsi Fernet lintas ukuran payload, kegagalan deterministik pada serangan n-1 share dan modifikasi 1 bit, hingga validitas metrik entropi dan korelasi. Dalam tur arsitektur (Langkah 8), berkas ini menjadi garda verifikasi pertama yang memastikan logika kriptografi inti bebas regresi.",
+      "sections": [
+        {
+          "title": "Impor Pustaka Uji dan Fungsi Inti",
+          "lineRange": [1, 27],
+          "explanation": "Bagian pembuka mengimpor `os`, `pytest`, seluruh primitif utama dan pengecualian `InvalidToken` dari `crypto_core.py`, serta enam fungsi pengukuran dari `metrics.py`. Pengujian langsung di tingkat fungsi murni tanpa lapisan web memungkinkan eksekusi sangat cepat dan isolasi kegagalan yang presisi. Struktur ini memudahkan penambahan skenario uji kriptografi baru tanpa ketergantungan pada server maupun UI.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Pengujian Roundtrip dan Validasi XOR",
+          "lineRange": [29, 46],
+          "explanation": "Dua fungsi pengujian ini memvalidasi operasi dasar `xor_split` dan `xor_combine`: pertama memastikan kunci acak 32 byte yang dipecah menjadi `n=3` menghasilkan 3 share berukuran sama persis dan dapat digabungkan kembali menjadi kunci asli secara identik. Kedua, `test_xor_validation_errors` memeriksa penanganan input tidak valid (`ValueError`) seperti rahasia kosong, `n=1`, daftar share kosong, dan panjang share yang tidak seragam. Pengujian jalur negatif ini penting untuk membuktikan ketangguhan validasi input sebelum operasi bitwise dilakukan.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Uji Roundtrip Fernet Terparameterisasi & BER 0%",
+          "lineRange": [48, 59],
+          "explanation": "Menggunakan `@pytest.mark.parametrize(\"size\", [1, 37, 1024, 65536])`, pengujian ini menjalankan alur lengkap `encrypt_and_split` dan `combine_and_decrypt` pada berbagai ukuran payload termasuk ukuran ganjil (1 dan 37 byte) untuk memverifikasi padding PKCS7. Setiap kasus memastikan token vault diawali prefiks standar Fernet (`gAAAAAB`), hash SHA-256 asli sama dengan hasil pemulihan, dan `compute_ber_percent` bernilai tepat `0.0%`. Parameterisasi ini memadatkan empat skenario penting dalam satu fungsi uji yang bersih dan mudah diperluas.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Verifikasi Penolakan n-1 Share dan Tamper HMAC",
+          "lineRange": [61, 80],
+          "explanation": "Bagian ini membuktikan secara otomatis dua klaim keamanan utama VaultXOR. `test_n_minus_one_shares_always_blocked` menguji fungsi helper `verify_n_minus_one_blocked` sekaligus membuang tiap share satu per satu (3 kombinasi dari 3 share) untuk memastikan semuanya memicu `InvalidToken`. Selanjutnya `test_tampered_vault_rejected_by_hmac` membalik 1 bit pada ciphertext dengan `tamper_vault_byte` dan membuktikan bahwa meski seluruh 3 share valid diberikan, Fernet tetap menolak dekripsi berkat prinsip Verify-before-Decrypt dari HMAC-SHA256.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Validasi Parser Masukan Share Biner & Heksadesimal",
+          "lineRange": [82, 94],
+          "explanation": "Fungsi `test_parse_share_input_binary_and_hex` memastikan fleksibilitas antarmuka dalam menerima share kunci, baik sebagai 32 byte biner mentah, string heksadesimal 64 karakter, maupun berkas teks ASCII yang berisi string heksadesimal. Di sisi lain, string non-heksadesimal dan byte yang terlalu pendek diverifikasi harus melempar `ValueError`. Pengujian ini menjamin pengguna tidak akan mendapati kegagalan tersembunyi akibat kesalahan format saat menempel teks hex atau mengunggah berkas `.key`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Pengujian Metrik Entropi, Korelasi, dan Benchmark Tunggal",
+          "lineRange": [96, 114],
+          "explanation": "Pengujian terakhir memverifikasi integritas statistik modul `metrics.py` pada payload acak 16 KB: entropi ciphertext harus berada pada rentang `(7.5, 8.0]`, entropi bit ketiga share pada `[0.85, 1.0]`, dan korelasi pasangan share membentuk 3 pasangan valid dalam `[-1.0, 1.0]`. Selain itu, `run_single_payload_benchmark(\"4 KB\", 4096, n=3)` diuji untuk memastikan kamus hasil benchmark selalu melaporkan `Hash Match`, `BER = 0.0`, dan `n-1 Blocked = True`. Ini memastikan mesin evaluasi berjalan benar sebelum menghasilkan data CSV dan grafik presentasi.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "tests/test_web_app.py": {
+      "overview": "Berkas tests/test_web_app.py menjalankan pengujian integrasi HTTP end-to-end (E2E) terhadap server ASGI Starlette di web_app.py menggunakan proses Uvicorn sungguhan. Suite ini menguji penyajian aset statis, alur lengkap enkripsi-unduh-dekripsi untuk payload >1 MB, simulasi serangan n-1 share dan tamper 1 bit via REST API, endpoint cache benchmark/CSV, hingga streaming progres Server-Sent Events (SSE). Dalam tur proyek (Langkah 8), berkas ini membuktikan bahwa seluruh integrasi jaringan, multipart upload, dan streaming bekerja mulus di dunia nyata.",
+      "sections": [
+        {
+          "title": "Konfigurasi Direktori dan Pencarian Port Bebas",
+          "lineRange": [1, 25],
+          "explanation": "Bagian awal mengimpor modul pustaka standar Python (`urllib.request`, `subprocess`, `socket`, `json`, `uuid`) serta menetapkan `ROOT_DIR` sebagai direktori akar proyek. Helper `_find_free_port()` membuka soket TCP ke `127.0.0.1` dengan port `0` agar sistem operasi memilihkan port lokal yang sedang kosong. Teknik ini mencegah bentrok port saat pengujian dijalankan bersamaan dengan server demo atau di lingkungan CI.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Encoder Multipart Form-Data Tanpa Dependensi Eksternal",
+          "lineRange": [27, 54],
+          "explanation": "Fungsi `_encode_multipart` merakit body permintaan HTTP `multipart/form-data` secara manual lengkap dengan boundary acak UUID untuk kombinasi field teks dan banyak berkas biner sekaligus. Pendekatan ini membuat suite pengujian hanya bergantung pada pustaka standar Python tanpa perlu memasang klien HTTP tambahan seperti `requests` atau `httpx`. Dengan demikian, pengujian dapat menyimulasikan unggahan `.vault`, berkas referensi, dan beberapa berkas `.key` persis seperti perilaku peramban pengguna.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Fixture Server Uvicorn Langsung (Module-Scoped)",
+          "lineRange": [56, 91],
+          "explanation": "Fixture `@pytest.fixture(scope=\"module\")` bernama `live_server_url` menyalakan subprocess `uvicorn web_app:app` pada port bebas dan melakukan polling kesiapan ke `/api/benchmark/cached` hingga menerima status HTTP 200 sebelum menyerahkan URL dasar ke seluruh tes. Blok `finally` menjamin proses server selalu dihentikan secara bersih (`terminate()` dan `wait()`) meskipun ada tes yang gagal. Cakupan modul dipilih agar server cukup dinyalakan sekali untuk seluruh berkas tes sehingga waktu eksekusi tetap singkat.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Pengujian Penyajian HTML dan Aset Statis",
+          "lineRange": [93, 104],
+          "explanation": "Fungsi `test_html_and_static_assets_served` mengakses rute akar `/` serta dua berkas statis `/static/styles.css` dan `/static/app.js` melalui HTTP GET. Pengujian memastikan halaman utama berstatus 200, memuat identitas `VaultXOR` serta referensi skrip aplikasi, dan aset CSS/JS tidak kosong (>100 byte). Ini mencegah kesalahan konfigurasi mount direktori statis yang dapat membuat antarmuka web gagal dimuat saat demo.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Uji E2E Enkripsi, Unduh, dan Dekripsi Payload >1 MB",
+          "lineRange": [106, 171],
+          "explanation": "Pengujian ini sengaja menggunakan payload acak 1,5 MB (`1_500_000` byte) untuk memverifikasi bahwa konfigurasi `MAX_UPLOAD_PART_BYTES` di `web_app.py` benar-benar melampaui batas bawaan Starlette sebesar 1 MB. Alurnya meniru skenario nyata pengguna: unggah berkas ke `/api/encrypt`, verifikasi metadata JSON dan prefiks `gAAAAAB`, unduh berkas `.vault` serta ketiga berkas `.key` 32 byte dari URL unduhan, lalu unggah ulang semuanya ke `/api/decrypt` bersama berkas referensi. Hasilnya divalidasi harus `status == \"ok\"`, `hash_match == True`, `ber_pct == 0.0`, dan byte unduhan hasil dekripsi identik 100% dengan payload asli.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Uji E2E Serangan n-1 Share dan Tamper 1 Bit",
+          "lineRange": [172, 210],
+          "explanation": "Masih di dalam siklus E2E yang sama, bagian ini menguji dua skenario serangan melalui endpoint `/api/decrypt`. Skenario pertama hanya mengunggah 2 dari 3 berkas share (uji n-1), sedangkan skenario kedua mengirim seluruh 3 share dalam format `share_hexes` JSON tetapi menyalakan flag `simulate_tamper=\"true\"`. Kedua permintaan dipastikan mengembalikan respons terkendali dengan `status == \"rejected\"` dan `error_type == \"InvalidToken\"`, membuktikan lapisan REST API menerjemahkan penolakan HMAC Fernet menjadi pesan terstruktur bagi antarmuka web.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Verifikasi Endpoint Cache Benchmark dan Unduh CSV",
+          "lineRange": [212, 224],
+          "explanation": "Fungsi `test_benchmark_cached_and_csv_endpoints` memastikan `/api/benchmark/cached` berhasil memuat 10 baris evaluasi dengan ringkasan `hash_ok == 10` dan `blocked_ok == 10`. Selanjutnya `/api/benchmark/csv` diperiksa agar mengembalikan HTTP 200 berisi teks CSV yang mencakup baris `1 KB` sampai `50 MB`. Tes ini menjaga agar fitur pratinjau cepat dan ekspor tabel di tab evaluasi selalu berfungsi.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Pengujian Streaming SSE Benchmark Cepat & Pembersihan",
+          "lineRange": [226, 250],
+          "explanation": "Fungsi `test_benchmark_stream_quick_sse` membuka aliran HTTP ke `/api/benchmark/stream?mode=quick`, mem-parsing setiap baris berawalan `data: ` sebagai JSON, lalu memverifikasi adanya event `progress` dan tepat satu event `done` dengan 6 baris payload yang seluruhnya lulus `hash_ok`. Blok `finally` membersihkan berkas sementara `benchmark_quick_payload.csv` dan empat grafik `chart_quick_*.png` dari folder `outputs/` agar direktori proyek tetap bersih pasca-pengujian. Poin ini menarik diceritakan saat presentasi untuk menunjukkan bahwa mekanisme real-time SSE juga diuji secara otomatis.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "tests/test_app_smoke.py": {
+      "overview": "Berkas tests/test_app_smoke.py merupakan smoke test otomatis untuk memverifikasi antarmuka alternatif berbasis Streamlit (app.py) menggunakan utilitas resmi streamlit.testing.v1.AppTest. Suite ini memastikan aplikasi dapat dirender tanpa exception sekaligus menyimulasikan klik tombol, perubahan multiselect share, dan centang simulasi tamper 1 bit secara headless tanpa membuka browser. Dalam tur VaultXOR (Langkah 8), pengujian ini melengkapi lapisan uji unit dan E2E web sehingga kedua antarmuka pengguna sama-sama terjamin stabilitasnya.",
+      "sections": [
+        {
+          "title": "Impor AppTest Streamlit dan Lokasi Skrip Aplikasi",
+          "lineRange": [1, 13],
+          "explanation": "Bagian awal mengimpor `AppTest` dari `streamlit.testing.v1` beserta helper `encrypt_and_split` dan `sha256_hex` dari `crypto_core.py`, lalu menghitung path absolut ke `app.py` secara dinamis relatif terhadap berkas tes. Penggunaan `Path(__file__).resolve().parent.parent` memastikan tes tetap berjalan konsisten dari direktori kerja mana pun saat `pytest` dipanggil.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Smoke Test Render Awal Tiga Tab Tanpa Error",
+          "lineRange": [15, 20],
+          "explanation": "Fungsi `test_app_renders_cleanly_without_exceptions` memuat `app.py` melalui `AppTest.from_file(..., default_timeout=20)` dan mengeksekusi siklus render awal `at.run()`. Asersi memeriksa bahwa daftar `at.exception` kosong dan aplikasi benar-benar merender tepat 3 tab utama (`len(at.tabs) == 3`). Tes ringan ini cepat mendeteksi error sintaks, masalah impor, atau widget Streamlit yang rusak setelah perubahan kode.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Injeksi Session State untuk Skenario Pemulihan",
+          "lineRange": [22, 47],
+          "explanation": "Pada `test_app_session_decrypt_n_minus_one_and_tamper_flows`, skrip mengenkripsi payload uji dengan `encrypt_and_split(payload, n=3)` lalu menyuntikkan hasilnya langsung ke `at.session_state[\"last_enc\"]` sesuai struktur kamus yang dipakai `app.py`. Teknik injeksi state ini melewati kebutuhan unggah berkas manual di widget file uploader sekaligus mencerminkan alur nyata pengguna setelah selesai mengenkripsi di Tab 1. Setelah `at.run()`, verifikasi memastikan aplikasi menerima state tersebut tanpa exception.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Simulasi Interaksi UI: Sukses, n-1, dan Tamper 1 Bit",
+          "lineRange": [48, 69],
+          "explanation": "Blok penutup menyimulasikan tiga skenario demo inti secara berurutan di Tab 2 melalui objek widget `AppTest`: pertama mengklik tombol `Dekripsi Berkas` dengan seluruh 3 share terpilih dan memverifikasi munculnya banner sukses `PEMULIHAN BERHASIL`. Kedua, mengubah `multiselect` share menjadi `[1, 2]` (uji n-1) dan memastikan munculnya alert error `AKSES DITOLAK`. Ketiga, mengembalikan 3 share namun mencentang checkbox `modifikasi 1 bit` untuk membuktikan deteksi tamper HMAC juga memicu `AKSES DITOLAK` di antarmuka Streamlit.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "Hasil/dokumen.pdf.vault": {
+      "overview": "Berkas Hasil/dokumen.pdf.vault adalah artefak sampel ciphertext biner (berformat token Fernet terenkode Base64 URL-safe yang diawali prefiks gAAAAAB) hasil enkripsi dokumen.pdf oleh VaultXOR. Berkas ini memuat ciphertext AES-128-CBC lengkap dengan timestamp, IV 16 byte, dan tag autentikasi HMAC-SHA256 sehingga setiap perubahan 1 bit sekalipun akan langsung ditolak sebelum dekripsi. Dalam skenario penyimpanan terdistribusi dan Langkah 9 tur demo, berkas .vault ini disimulasikan tersimpan di penyimpanan awan dan dapat diunggah langsung ke tab Pulihkan Berkas bersama ketiga berkas .key untuk membuktikan pemulihan utuh (BER 0%).",
+      "sections": []
+    },
+    "Hasil/share_1.key": {
+      "overview": "Berkas Hasil/share_1.key adalah artefak sampel bagian kunci pertama berukuran 32 byte acak mentah yang dihasilkan oleh os.urandom melalui skema XOR Secret Sharing 3-dari-3 untuk dokumen.pdf.vault. Secara matematis (information-theoretic security), share tunggal ini sama sekali tidak membocorkan informasi apa pun tentang kunci master Fernet tanpa kedua share pasangannya. Dalam Langkah 9 tur demo, berkas ini merepresentasikan bagian kunci milik pemegang pertama (misalnya lokasi atau pihak A) yang harus digabungkan dengan share_2.key dan share_3.key untuk memulihkan dokumen asli.",
+      "sections": []
+    },
+    "Hasil/share_2.key": {
+      "overview": "Berkas Hasil/share_2.key adalah artefak sampel bagian kunci kedua berukuran 32 byte acak mentah yang berdiri independen dari share lainnya dalam skema XOR Secret Sharing n-dari-n (n=3) milik dokumen.pdf.vault. Jika presenter hanya mengunggah share_1.key dan share_2.key (2 dari 3 share) ke tab Pulihkan Berkas tanpa share_3.key, hasil gabungan XOR akan membentuk kunci yang salah dan langsung ditolak oleh HMAC-SHA256 Fernet (InvalidToken). Dalam Langkah 9 tur demo, berkas ini menjadi bagian penting untuk memperagakan secara langsung uji serangan n-1 maupun pemulihan penuh.",
+      "sections": []
+    },
+    "Hasil/share_3.key": {
+      "overview": "Berkas Hasil/share_3.key adalah artefak sampel bagian kunci ketiga berukuran 32 byte yang diturunkan dari operasi bitwise XOR antara kunci master 32 byte dengan share_1.key dan share_2.key untuk dokumen.pdf.vault. Meskipun diturunkan secara deterministik agar hasil XOR ketiganya tepat merekonstruksi kunci master, distribusinya tetap seragam acak dan tidak dapat digunakan tanpa share_1.key serta share_2.key. Dalam Langkah 9 tur demo, mengikutsertakan share_3.key melengkapi seluruh 3-dari-3 bagian kunci sehingga dokumen.pdf pulih identik bit-demi-bit dengan hash SHA-256 cocok dan BER 0%.",
+      "sections": []
+    }
+  }
+}

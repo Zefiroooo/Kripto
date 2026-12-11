@@ -1,0 +1,3499 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "Kripto",
+    "languages": [
+      "css",
+      "csv",
+      "html",
+      "javascript",
+      "json",
+      "key",
+      "python",
+      "toml",
+      "txt",
+      "vault"
+    ],
+    "frameworks": [
+      "Starlette",
+      "Uvicorn",
+      "Streamlit",
+      "Pytest"
+    ],
+    "description": "Prototipe sistem pengamanan berkas terdistribusi CAPSTONE 2026 menggunakan enkripsi terautentikasi Fernet (AES-128-CBC + HMAC-SHA256) dan skema pembagian kunci rahasia XOR Secret Sharing n-dari-n, lengkap dengan antarmuka web Starlette, antarmuka alternatif Streamlit, serta panel evaluasi benchmark 10 ukuran payload.",
+    "analyzedAt": "2026-11-23T13:50:55Z",
+    "gitCommitHash": "9cd56db7c84c0156eb552f94c0273444a2c7008e"
+  },
+  "nodes": [
+    {
+      "id": "file:app.py",
+      "type": "file",
+      "name": "app.py",
+      "filePath": "app.py",
+      "summary": "Aplikasi antarmuka web interaktif berbasis Streamlit untuk prototipe VaultXOR CAPSTONE 2026. Menyediakan tiga tab utama untuk enkripsi berkas dan pemecahan kunci XOR, pemulihan berkas dengan simulasi serangan n-1 dan anti-tampering HMAC, serta panel benchmark otomatis 10 payload.",
+      "tags": [
+        "streamlit-ui",
+        "entry-point",
+        "enkripsi-berkas",
+        "benchmark-panel",
+        "simulasi-keamanan",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:app.py:format_size",
+      "type": "function",
+      "name": "format_size",
+      "filePath": "app.py",
+      "lineRange": [
+        34,
+        40
+      ],
+      "summary": "Memformat jumlah byte menjadi string ukuran berkas yang mudah dibaca manusia dalam satuan B, KB, atau MB.",
+      "tags": [
+        "utilitas-format",
+        "ukuran-berkas",
+        "helper-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app.py:preview_content",
+      "type": "function",
+      "name": "preview_content",
+      "filePath": "app.py",
+      "lineRange": [
+        43,
+        59
+      ],
+      "summary": "Menghasilkan pratinjau aman isi berkas baik sebagai cuplikan teks UTF-8 yang dapat dicetak maupun representasi heksadesimal 64 byte pertama untuk payload biner.",
+      "tags": [
+        "pratinjau-berkas",
+        "utf8-biner",
+        "helper-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app.py:strip_vault_suffix",
+      "type": "function",
+      "name": "strip_vault_suffix",
+      "filePath": "app.py",
+      "lineRange": [
+        62,
+        66
+      ],
+      "summary": "Memulihkan nama berkas asli dengan menghapus akhiran .vault secara case-insensitive, atau menambahkan awalan pulih_ jika tidak berakhiran .vault.",
+      "tags": [
+        "nama-berkas",
+        "ekstensi-vault",
+        "helper-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app.py:render_sidebar",
+      "type": "function",
+      "name": "render_sidebar",
+      "filePath": "app.py",
+      "lineRange": [
+        69,
+        94
+      ],
+      "summary": "Merender panel samping Streamlit berisi identitas proyek CAPSTONE 2026, spesifikasi metode Fernet dan XOR Secret Sharing, serta panduan langkah demo cepat.",
+      "tags": [
+        "streamlit-sidebar",
+        "panduan-demo",
+        "metadata-proyek"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app.py:render_encrypt_tab",
+      "type": "function",
+      "name": "render_encrypt_tab",
+      "filePath": "app.py",
+      "lineRange": [
+        97,
+        223
+      ],
+      "summary": "Merender tab Amankan Berkas untuk mengunggah berkas, menjalankan enkripsi Fernet dan pemecahan kunci n-dari-n XOR, lalu menampilkan metrik ekspansi, entropi, korelasi, pratinjau, serta tombol unduh berkas .vault dan share .key.",
+      "tags": [
+        "tab-enkripsi",
+        "fernet-xor",
+        "distribusi-share",
+        "streamlit-ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:app.py:_load_shares_for_decryption",
+      "type": "function",
+      "name": "_load_shares_for_decryption",
+      "filePath": "app.py",
+      "lineRange": [
+        226,
+        302
+      ],
+      "summary": "Mengumpulkan byte share kunci untuk proses dekripsi dari tiga sumber input: preset sesi demo cepat (mendukung simulasi uji n-1), unggahan berkas .key manual, atau tempelan teks heksadesimal 64 karakter.",
+      "tags": [
+        "input-share",
+        "parsing-kunci",
+        "simulasi-n-minus-1",
+        "helper-ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app.py:render_decrypt_tab",
+      "type": "function",
+      "name": "render_decrypt_tab",
+      "filePath": "app.py",
+      "lineRange": [
+        305,
+        432
+      ],
+      "summary": "Merender tab Pulihkan Berkas yang menggabungkan share XOR dan mendekripsi berkas .vault dengan dukungan simulasi modifikasi 1 bit (anti-tampering HMAC), verifikasi silang SHA-256 dan BER, serta pengunduhan berkas pulih.",
+      "tags": [
+        "tab-dekripsi",
+        "verifikasi-hmac",
+        "uji-tampering",
+        "verifikasi-integritas"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:app.py:_display_benchmark_results",
+      "type": "function",
+      "name": "_display_benchmark_results",
+      "filePath": "app.py",
+      "lineRange": [
+        435,
+        475
+      ],
+      "summary": "Menampilkan kartu ringkasan KPI, tabel evaluasi DataFrame, tombol ekspor CSV, serta empat grafik evaluasi Matplotlib hasil pengujian benchmark payload.",
+      "tags": [
+        "visualisasi-benchmark",
+        "grafik-matplotlib",
+        "ekspor-csv",
+        "kpi-evaluasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app.py:render_benchmark_tab",
+      "type": "function",
+      "name": "render_benchmark_tab",
+      "filePath": "app.py",
+      "lineRange": [
+        478,
+        523
+      ],
+      "summary": "Merender tab Panel Evaluasi yang menjalankan benchmark otomatis 6 atau 10 payload dengan bilah progres langsung maupun memuat hasil tersimpan dari outputs/benchmark_10_payload.csv.",
+      "tags": [
+        "tab-benchmark",
+        "evaluasi-payload",
+        "progres-uji",
+        "streamlit-ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "app.py",
+      "lineRange": [
+        526,
+        555
+      ],
+      "summary": "Titik masuk utama aplikasi Streamlit VaultXOR yang mengonfigurasi halaman lebar, merender sidebar, dan menyusun tiga tab fungsional utama.",
+      "tags": [
+        "entry-point",
+        "konfigurasi-halaman",
+        "navigasi-tab"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:crypto_core.py",
+      "type": "file",
+      "name": "crypto_core.py",
+      "filePath": "crypto_core.py",
+      "summary": "Modul inti kriptografi yang menggabungkan enkripsi terautentikasi Fernet (AES-128-CBC + PKCS7 + HMAC-SHA256) dengan skema XOR Secret Sharing n-dari-n berbasis NumPy untuk kunci master 32 byte.",
+      "tags": [
+        "kriptografi-inti",
+        "fernet-aead",
+        "xor-secret-sharing",
+        "hmac-sha256",
+        "manajemen-kunci",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:crypto_core.py:EncryptionResult",
+      "type": "class",
+      "name": "EncryptionResult",
+      "filePath": "crypto_core.py",
+      "lineRange": [
+        19,
+        30
+      ],
+      "summary": "Dataclass immutable yang menyimpan keluaran enkripsi dan pemecahan kunci termasuk token .vault, kunci mentah, daftar share, hash SHA-256 asli, metrik ukuran, serta waktu proses.",
+      "tags": [
+        "dataclass-hasil",
+        "keluaran-enkripsi",
+        "struktur-data"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:crypto_core.py:DecryptionResult",
+      "type": "class",
+      "name": "DecryptionResult",
+      "filePath": "crypto_core.py",
+      "lineRange": [
+        34,
+        40
+      ],
+      "summary": "Dataclass immutable yang merangkum hasil pemulihan berkas berupa byte plaintext, digest SHA-256 terpulihkan, waktu penggabungan XOR, dan waktu dekripsi Fernet.",
+      "tags": [
+        "dataclass-hasil",
+        "keluaran-dekripsi",
+        "struktur-data"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crypto_core.py:sha256_hex",
+      "type": "function",
+      "name": "sha256_hex",
+      "filePath": "crypto_core.py",
+      "lineRange": [
+        43,
+        45
+      ],
+      "summary": "Menghitung digest hash SHA-256 dalam format string heksadesimal huruf kecil untuk verifikasi integritas payload byte.",
+      "tags": [
+        "hash-sha256",
+        "verifikasi-integritas",
+        "utilitas-kripto"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crypto_core.py:xor_split",
+      "type": "function",
+      "name": "xor_split",
+      "filePath": "crypto_core.py",
+      "lineRange": [
+        48,
+        63
+      ],
+      "summary": "Memecah byte kunci rahasia menjadi n share independen menggunakan n-1 share acak dari os.urandom dan operasi bitwise XOR berantai berbasis NumPy.",
+      "tags": [
+        "xor-secret-sharing",
+        "pemecahan-kunci",
+        "bitwise-xor"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crypto_core.py:xor_combine",
+      "type": "function",
+      "name": "xor_combine",
+      "filePath": "crypto_core.py",
+      "lineRange": [
+        66,
+        83
+      ],
+      "summary": "Merekonstruksi kunci rahasia dengan menggabungkan seluruh share yang diberikan melalui operasi bitwise XOR serta memvalidasi keseragaman panjang antar share.",
+      "tags": [
+        "xor-secret-sharing",
+        "rekonstruksi-kunci",
+        "validasi-share"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crypto_core.py:raw_key_to_fernet_key",
+      "type": "function",
+      "name": "raw_key_to_fernet_key",
+      "filePath": "crypto_core.py",
+      "lineRange": [
+        86,
+        93
+      ],
+      "summary": "Memvalidasi panjang kunci master mentah tepat 32 byte lalu menyandikannya ke format Base64 URL-safe agar siap digunakan oleh Fernet.",
+      "tags": [
+        "kunci-fernet",
+        "base64-urlsafe",
+        "validasi-kunci"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crypto_core.py:parse_share_input",
+      "type": "function",
+      "name": "parse_share_input",
+      "filePath": "crypto_core.py",
+      "lineRange": [
+        96,
+        137
+      ],
+      "summary": "Mem-parsing input share kunci dari format biner mentah 32 byte, berkas teks ASCII hex, ataupun string hex 64 karakter dengan validasi kesalahan yang ketat.",
+      "tags": [
+        "parsing-share",
+        "format-biner-hex",
+        "validasi-input"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crypto_core.py:encrypt_and_split",
+      "type": "function",
+      "name": "encrypt_and_split",
+      "filePath": "crypto_core.py",
+      "lineRange": [
+        140,
+        167
+      ],
+      "summary": "Membangkitkan kunci master 32 byte acak, mengenkripsi data mentah dengan Fernet, memecah kunci menjadi n share XOR, serta mengukur ekspansi ukuran dan durasi proses.",
+      "tags": [
+        "pipeline-enkripsi",
+        "fernet-encrypt",
+        "pengukuran-waktu"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crypto_core.py:combine_and_decrypt",
+      "type": "function",
+      "name": "combine_and_decrypt",
+      "filePath": "crypto_core.py",
+      "lineRange": [
+        170,
+        187
+      ],
+      "summary": "Menggabungkan daftar share XOR menjadi kunci Fernet lalu mendekripsi token .vault dengan mekanisme verify-before-decrypt HMAC-SHA256 beserta pencatatan waktu.",
+      "tags": [
+        "pipeline-dekripsi",
+        "fernet-decrypt",
+        "verify-before-decrypt"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crypto_core.py:tamper_vault_byte",
+      "type": "function",
+      "name": "tamper_vault_byte",
+      "filePath": "crypto_core.py",
+      "lineRange": [
+        190,
+        198
+      ],
+      "summary": "Membalik tepat 1 bit pada posisi tengah (atau offset tertentu) dalam token .vault untuk menyimulasikan kerusakan atau manipulasi ciphertext/HMAC.",
+      "tags": [
+        "simulasi-tampering",
+        "uji-anti-tamper",
+        "manipulasi-bit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_app_smoke.py",
+      "type": "file",
+      "name": "test_app_smoke.py",
+      "filePath": "tests/test_app_smoke.py",
+      "summary": "Suite smoke test berbasis Streamlit AppTest untuk memastikan antarmuka app.py ter-render bersih tanpa exception serta alur dekripsi normal, penolakan n-1 share, dan deteksi tamper 1 bit berjalan sesuai ekspektasi.",
+      "tags": [
+        "smoke-test",
+        "streamlit-apptest",
+        "pengujian-ui",
+        "test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_app_smoke.py:test_app_renders_cleanly_without_exceptions",
+      "type": "function",
+      "name": "test_app_renders_cleanly_without_exceptions",
+      "filePath": "tests/test_app_smoke.py",
+      "lineRange": [
+        15,
+        19
+      ],
+      "summary": "Memverifikasi bahwa app.py dapat dimuat oleh AppTest tanpa exception dan menampilkan tepat tiga tab utama.",
+      "tags": [
+        "smoke-test",
+        "render-ui",
+        "test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_app_smoke.py:test_app_session_decrypt_n_minus_one_and_tamper_flows",
+      "type": "function",
+      "name": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+      "filePath": "tests/test_app_smoke.py",
+      "lineRange": [
+        22,
+        69
+      ],
+      "summary": "Menguji alur UI end-to-end menggunakan session_state untuk skenario pemulihan sukses dengan 3 share, penolakan akses pada 2 share (uji n-1), serta penolakan akibat modifikasi 1 bit pada .vault.",
+      "tags": [
+        "uji-alur-ui",
+        "uji-n-minus-1",
+        "uji-tampering",
+        "test"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_crypto_core.py",
+      "type": "file",
+      "name": "test_crypto_core.py",
+      "filePath": "tests/test_crypto_core.py",
+      "summary": "Suite unit test pytest yang memverifikasi kebenaran operasi XOR Secret Sharing, roundtrip enkripsi-dekripsi Fernet dengan BER 0%, pemblokiran n-1 share, penolakan tamper HMAC, parsing share, serta metrik entropi dan korelasi.",
+      "tags": [
+        "unit-test",
+        "pytest",
+        "pengujian-kripto",
+        "verifikasi-keamanan",
+        "test"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_crypto_core.py:test_xor_split_and_combine_roundtrip",
+      "type": "function",
+      "name": "test_xor_split_and_combine_roundtrip",
+      "filePath": "tests/test_crypto_core.py",
+      "lineRange": [
+        29,
+        34
+      ],
+      "summary": "Memastikan kunci acak 32 byte yang dipecah menjadi 3 share XOR dapat direkonstruksi kembali secara identik dengan ukuran share yang konsisten.",
+      "tags": [
+        "unit-test",
+        "xor-roundtrip",
+        "test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_crypto_core.py:test_xor_validation_errors",
+      "type": "function",
+      "name": "test_xor_validation_errors",
+      "filePath": "tests/test_crypto_core.py",
+      "lineRange": [
+        37,
+        45
+      ],
+      "summary": "Menguji bahwa xor_split dan xor_combine melempar ValueError untuk masukan tidak valid seperti kunci kosong, jumlah share kurang dari 2, daftar kosong, atau panjang share tidak cocok.",
+      "tags": [
+        "unit-test",
+        "validasi-error",
+        "xor-secret-sharing",
+        "test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_crypto_core.py:test_encrypt_decrypt_roundtrip_hash_and_ber",
+      "type": "function",
+      "name": "test_encrypt_decrypt_roundtrip_hash_and_ber",
+      "filePath": "tests/test_crypto_core.py",
+      "lineRange": [
+        49,
+        58
+      ],
+      "summary": "Pengujian terparameterisasi pada berbagai ukuran payload (1 byte hingga 64 KB) untuk memverifikasi prefiks token Fernet, kecocokan hash SHA-256, dan BER bernilai 0.0%.",
+      "tags": [
+        "unit-test",
+        "roundtrip-fernet",
+        "verifikasi-ber",
+        "test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_crypto_core.py:test_n_minus_one_shares_always_blocked",
+      "type": "function",
+      "name": "test_n_minus_one_shares_always_blocked",
+      "filePath": "tests/test_crypto_core.py",
+      "lineRange": [
+        61,
+        69
+      ],
+      "summary": "Membuktikan bahwa setiap kombinasi n-1 share selalu ditolak dengan pengecualian InvalidToken baik melalui verify_n_minus_one_blocked maupun pemanggilan langsung combine_and_decrypt.",
+      "tags": [
+        "unit-test",
+        "uji-n-minus-1",
+        "keamanan-xor",
+        "test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_crypto_core.py:test_tampered_vault_rejected_by_hmac",
+      "type": "function",
+      "name": "test_tampered_vault_rejected_by_hmac",
+      "filePath": "tests/test_crypto_core.py",
+      "lineRange": [
+        72,
+        79
+      ],
+      "summary": "Memverifikasi bahwa pembalikan 1 bit pada token .vault melalui tamper_vault_byte selalu ditolak oleh verifikasi HMAC-SHA256 Fernet dengan InvalidToken.",
+      "tags": [
+        "unit-test",
+        "anti-tampering",
+        "hmac-sha256",
+        "test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_crypto_core.py:test_parse_share_input_binary_and_hex",
+      "type": "function",
+      "name": "test_parse_share_input_binary_and_hex",
+      "filePath": "tests/test_crypto_core.py",
+      "lineRange": [
+        82,
+        93
+      ],
+      "summary": "Menguji parsing share valid dalam bentuk byte biner, string hex, dan berkas ASCII hex, serta memastikan format rusak atau terlalu pendek ditolak dengan ValueError.",
+      "tags": [
+        "unit-test",
+        "parsing-share",
+        "validasi-format",
+        "test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_crypto_core.py:test_metrics_entropy_correlation_and_single_benchmark",
+      "type": "function",
+      "name": "test_metrics_entropy_correlation_and_single_benchmark",
+      "filePath": "tests/test_crypto_core.py",
+      "lineRange": [
+        96,
+        114
+      ],
+      "summary": "Memverifikasi rentang nilai entropi ciphertext, entropi bit tiap share, korelasi antar share, serta integritas hasil baris benchmark payload tunggal dari modul metrics.",
+      "tags": [
+        "unit-test",
+        "metrik-entropi",
+        "benchmark-payload",
+        "test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:metrics.py",
+      "type": "file",
+      "name": "metrics.py",
+      "filePath": "metrics.py",
+      "summary": "Modul evaluasi keamanan dan performa kriptografi yang menghitung Bit Error Rate (BER), entropi Shannon ciphertext dan bit share, korelasi Pearson antar-share, serta menjalankan benchmark otomatis 10 payload (1 KB hingga 50 MB). Modul ini juga membangun empat grafik Matplotlib untuk memvisualisasikan waktu proses, entropi, independensi share, dan ekspansi ukuran berkas.",
+      "tags": [
+        "metrik-keamanan",
+        "benchmark",
+        "entropi-shannon",
+        "visualisasi-matplotlib",
+        "evaluasi-performa",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:metrics.py:compute_ber_percent",
+      "type": "function",
+      "name": "compute_ber_percent",
+      "filePath": "metrics.py",
+      "lineRange": [
+        38,
+        61
+      ],
+      "summary": "Menghitung persentase Bit Error Rate (BER) antara data asli dan data hasil pemulihan menggunakan jarak Hamming dari SciPy secara bertahap per potongan memori 2 MB. Jika panjang kedua byte berbeda, data yang lebih pendek diberi padding nol agar perbandingan bit tetap terukur.",
+      "tags": [
+        "bit-error-rate",
+        "jarak-hamming",
+        "integritas-data",
+        "pemrosesan-chunk"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:metrics.py:compute_ciphertext_entropy",
+      "type": "function",
+      "name": "compute_ciphertext_entropy",
+      "filePath": "metrics.py",
+      "lineRange": [
+        64,
+        75
+      ],
+      "summary": "Menghitung entropi Shannon dalam satuan bit per byte (maksimum 8.0) pada token ciphertext Fernet setelah didekode dari Base64 URL-safe. Nilai mendekati 8.0 menunjukkan distribusi byte acak yang baik pada ciphertext.",
+      "tags": [
+        "entropi-ciphertext",
+        "entropi-shannon",
+        "keacakan-kriptografi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:metrics.py:compute_share_bit_entropies",
+      "type": "function",
+      "name": "compute_share_bit_entropies",
+      "filePath": "metrics.py",
+      "lineRange": [
+        78,
+        85
+      ],
+      "summary": "Menghitung entropi Shannon biner (bit per bit, maksimum 1.0) untuk setiap share kunci 32-byte hasil pembagian XOR. Metrik ini mengevaluasi keseimbangan distribusi bit 0 dan 1 pada masing-masing share.",
+      "tags": [
+        "entropi-share",
+        "entropi-biner",
+        "secret-sharing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:metrics.py:compute_share_correlations",
+      "type": "function",
+      "name": "compute_share_correlations",
+      "filePath": "metrics.py",
+      "lineRange": [
+        88,
+        102
+      ],
+      "summary": "Menghitung koefisien korelasi Pearson untuk setiap pasangan vektor share kunci 32-byte beserta nilai rata-ratanya. Nilai korelasi mendekati nol membuktikan independensi statistik antar-share kunci XOR.",
+      "tags": [
+        "korelasi-pearson",
+        "independensi-share",
+        "analisis-statistik"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:metrics.py:verify_n_minus_one_blocked",
+      "type": "function",
+      "name": "verify_n_minus_one_blocked",
+      "filePath": "metrics.py",
+      "lineRange": [
+        105,
+        113
+      ],
+      "summary": "Memverifikasi properti keamanan n-dari-n dengan mencoba mendekripsi berkas vault hanya menggunakan n-1 share kunci. Fungsi mengembalikan True apabila percobaan tersebut ditolak oleh verifikasi HMAC-SHA256 melalui pengecualian InvalidToken.",
+      "tags": [
+        "uji-keamanan",
+        "validasi-threshold",
+        "hmac-sha256"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:metrics.py:run_single_payload_benchmark",
+      "type": "function",
+      "name": "run_single_payload_benchmark",
+      "filePath": "metrics.py",
+      "lineRange": [
+        116,
+        150
+      ],
+      "summary": "Menjalankan satu siklus pengujian lengkap (enkripsi, split XOR, combine XOR, dan dekripsi) pada payload acak berukuran tertentu serta menghimpun seluruh metrik performa dan keamanan. Mengembalikan kamus satu baris hasil benchmark termasuk waktu tiap tahap, kecocokan hash, BER, entropi, dan korelasi pasangan share.",
+      "tags": [
+        "benchmark-payload",
+        "pengujian-performa",
+        "metrik-keamanan",
+        "siklus-enkripsi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:metrics.py:run_full_benchmark",
+      "type": "function",
+      "name": "run_full_benchmark",
+      "filePath": "metrics.py",
+      "lineRange": [
+        153,
+        168
+      ],
+      "summary": "Mengorkestrasi benchmark otomatis di seluruh spesifikasi ukuran payload (bawaan 10 payload dari 1 KB sampai 50 MB) dengan dukungan progress_callback untuk pelaporan progres secara real-time. Mengembalikan hasil gabungan dalam bentuk DataFrame Pandas.",
+      "tags": [
+        "benchmark-penuh",
+        "orkestrasi-pengujian",
+        "dataframe-pandas"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:metrics.py:build_benchmark_figures",
+      "type": "function",
+      "name": "build_benchmark_figures",
+      "filePath": "metrics.py",
+      "lineRange": [
+        171,
+        263
+      ],
+      "summary": "Membangun empat objek grafik Matplotlib (timing, entropy, correlation, dan expansion) dari DataFrame hasil benchmark untuk kebutuhan laporan dan antarmuka web. Setiap grafik dilengkapi garis referensi ideal seperti batas entropi 8.0 bit/byte, korelasi 0.0, dan asimtot ekspansi Base64 sekitar 33,33%.",
+      "tags": [
+        "grafik-benchmark",
+        "matplotlib",
+        "visualisasi-data",
+        "laporan-evaluasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:run_benchmark_export.py",
+      "type": "file",
+      "name": "run_benchmark_export.py",
+      "filePath": "run_benchmark_export.py",
+      "summary": "Skrip CLI mandiri yang menjalankan benchmark penuh 10 payload (n=3) lalu mengekspor tabel hasil ke outputs/benchmark_10_payload.csv dan empat grafik PNG beresolusi tinggi ke direktori outputs/. Skrip ini memudahkan pembuatan artefak evaluasi yang juga dikonsumsi sebagai cache oleh server web.",
+      "tags": [
+        "entry-point",
+        "skrip-cli",
+        "ekspor-benchmark",
+        "artefak-evaluasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:run_benchmark_export.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "run_benchmark_export.py",
+      "lineRange": [
+        12,
+        51
+      ],
+      "summary": "Titik masuk utama ekspor benchmark CLI yang menyiapkan direktori outputs/, menjalankan run_full_benchmark dengan pelaporan progres ke konsol, menyimpan berkas CSV serta empat grafik PNG, lalu mencetak ringkasan tabel metrik ke stdout.",
+      "tags": [
+        "entry-point",
+        "ekspor-csv",
+        "ekspor-grafik",
+        "cli"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web_app.py",
+      "type": "file",
+      "name": "web_app.py",
+      "filePath": "web_app.py",
+      "summary": "Server web ASGI berbasis Starlette dan Uvicorn yang menyediakan antarmuka HTML/CSS/JS statis serta REST API dan SSE untuk enkripsi-split, unduh artefak vault/share, dekripsi-verifikasi dengan simulasi tamper, serta benchmark cached maupun streaming. Operasi kriptografi dan benchmark berat dijalankan di worker thread via anyio agar event loop tetap responsif.",
+      "tags": [
+        "server-web",
+        "starlette",
+        "api-handler",
+        "sse",
+        "entry-point",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:web_app.py:JobStore",
+      "type": "class",
+      "name": "JobStore",
+      "filePath": "web_app.py",
+      "lineRange": [
+        51,
+        67
+      ],
+      "summary": "Penyimpanan sementara di memori berbasis OrderedDict berkapasitas terbatas (LRU sederhana, bawaan 4 item) untuk menyimpan artefak sesi enkripsi dan berkas hasil pemulihan demo. Menyediakan metode put untuk menyimpan rekaman dengan ID acak 12 karakter hex serta get untuk mengambilnya kembali.",
+      "tags": [
+        "penyimpanan-sesi",
+        "cache-memori",
+        "ordered-dict",
+        "manajemen-artefak"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:_build_preview",
+      "type": "function",
+      "name": "_build_preview",
+      "filePath": "web_app.py",
+      "lineRange": [
+        86,
+        101
+      ],
+      "summary": "Menghasilkan pratinjau aman dari data biner atau teks UTF-8 untuk ditampilkan di UI web. Jika 4096 byte awal valid UTF-8 dan dapat dicetak, fungsi mengembalikan cuplikan teks; jika tidak, fungsi mengembalikan representasi heksadesimal 64 byte pertama.",
+      "tags": [
+        "pratinjau-berkas",
+        "helper-internal",
+        "format-heksadesimal"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:_summarize_benchmark",
+      "type": "function",
+      "name": "_summarize_benchmark",
+      "filePath": "web_app.py",
+      "lineRange": [
+        104,
+        115
+      ],
+      "summary": "Meringkas DataFrame hasil benchmark menjadi statistik agregat untuk kartu ringkasan di dashboard web, meliputi jumlah kecocokan hash, jumlah blokir n-1, BER maksimum, rentang entropi ciphertext, serta waktu proses maksimum.",
+      "tags": [
+        "ringkasan-benchmark",
+        "agregasi-metrik",
+        "helper-internal"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:_df_to_json_rows",
+      "type": "function",
+      "name": "_df_to_json_rows",
+      "filePath": "web_app.py",
+      "lineRange": [
+        118,
+        127
+      ],
+      "summary": "Mengonversi baris-baris DataFrame Pandas menjadi daftar kamus Python murni yang aman diserialisasi ke JSON dengan mengekstrak tipe skalar NumPy melalui metode item().",
+      "tags": [
+        "serialisasi-json",
+        "konversi-dataframe",
+        "helper-internal"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:_save_benchmark_outputs",
+      "type": "function",
+      "name": "_save_benchmark_outputs",
+      "filePath": "web_app.py",
+      "lineRange": [
+        130,
+        146
+      ],
+      "summary": "Menyimpan hasil benchmark (mode penuh atau cepat) ke berkas CSV serta merender empat grafik PNG ke direktori outputs/, lalu mengembalikan pemetaan URL publik grafik yang siap dimuat frontend.",
+      "tags": [
+        "penyimpanan-benchmark",
+        "ekspor-grafik",
+        "helper-internal"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:web_app.py:index_page",
+      "type": "function",
+      "name": "index_page",
+      "filePath": "web_app.py",
+      "lineRange": [
+        149,
+        150
+      ],
+      "summary": "Handler endpoint GET / yang menyajikan halaman utama aplikasi web VaultXOR dari berkas static/index.html.",
+      "tags": [
+        "api-handler",
+        "halaman-utama",
+        "berkas-statis"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:api_encrypt",
+      "type": "function",
+      "name": "api_encrypt",
+      "filePath": "web_app.py",
+      "lineRange": [
+        153,
+        240
+      ],
+      "summary": "Handler endpoint POST /api/encrypt yang memvalidasi berkas unggahan dan jumlah share (2-6), menjalankan enkripsi Fernet serta pemecahan kunci XOR beserta perhitungan entropi dan korelasi di thread terpisah, menyimpan artefak ke ENC_STORE, lalu mengembalikan ringkasan metrik dan tautan unduhan dalam JSON.",
+      "tags": [
+        "api-handler",
+        "endpoint-enkripsi",
+        "xor-secret-sharing",
+        "fernet"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:web_app.py:api_download_artifact",
+      "type": "function",
+      "name": "api_download_artifact",
+      "filePath": "web_app.py",
+      "lineRange": [
+        243,
+        272
+      ],
+      "summary": "Handler endpoint GET /api/artifact/{job_id}/{kind} yang melayani pengunduhan berkas terenkripsi (.vault) atau berkas kunci individual (share_i.key) dari sesi ENC_STORE dengan header Content-Disposition attachment.",
+      "tags": [
+        "api-handler",
+        "unduh-artefak",
+        "vault",
+        "share-kunci"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:web_app.py:api_decrypt",
+      "type": "function",
+      "name": "api_decrypt",
+      "filePath": "web_app.py",
+      "lineRange": [
+        275,
+        406
+      ],
+      "summary": "Handler endpoint POST /api/decrypt yang menerima berkas .vault dan share kunci dari tiga sumber (sesi demo, unggahan berkas .key, atau teks hex), mendukung simulasi modifikasi byte (tamper), memverifikasi HMAC-SHA256 sebelum dekripsi, menghitung kecocokan SHA-256 dan BER terhadap referensi, serta menyimpan berkas pulih ke REC_STORE.",
+      "tags": [
+        "api-handler",
+        "endpoint-dekripsi",
+        "verifikasi-hmac",
+        "simulasi-tamper"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:web_app.py:api_download_recovered",
+      "type": "function",
+      "name": "api_download_recovered",
+      "filePath": "web_app.py",
+      "lineRange": [
+        409,
+        418
+      ],
+      "summary": "Handler endpoint GET /api/recovered/{rec_id} yang mengambil berkas hasil dekripsi dari REC_STORE dan mengirimkannya sebagai unduhan biner dengan nama asli tanpa akhiran .vault.",
+      "tags": [
+        "api-handler",
+        "unduh-pemulihan",
+        "artefak-sesi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:api_benchmark_cached",
+      "type": "function",
+      "name": "api_benchmark_cached",
+      "filePath": "web_app.py",
+      "lineRange": [
+        421,
+        441
+      ],
+      "summary": "Handler endpoint GET /api/benchmark/cached yang membaca hasil benchmark tersimpan dari outputs/benchmark_10_payload.csv dan mengembalikan baris data, statistik ringkasan, serta URL grafik PNG jika cache tersedia.",
+      "tags": [
+        "api-handler",
+        "benchmark-cache",
+        "pembacaan-csv"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:api_benchmark_stream",
+      "type": "function",
+      "name": "api_benchmark_stream",
+      "filePath": "web_app.py",
+      "lineRange": [
+        444,
+        482
+      ],
+      "summary": "Handler endpoint GET /api/benchmark/stream berbasis Server-Sent Events (SSE) yang menjalankan benchmark mode penuh (10 payload) atau cepat (6 payload) secara bertahap di worker thread, mengirimkan event progres real-time, lalu menyimpan dan mengirimkan hasil akhir lengkap dengan URL grafik.",
+      "tags": [
+        "api-handler",
+        "sse",
+        "benchmark-streaming",
+        "eksekusi-asinkron"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:web_app.py:api_benchmark_csv",
+      "type": "function",
+      "name": "api_benchmark_csv",
+      "filePath": "web_app.py",
+      "lineRange": [
+        485,
+        492
+      ],
+      "summary": "Handler endpoint GET /api/benchmark/csv yang melayani pengunduhan langsung berkas CSV benchmark 10 payload dari direktori outputs/ atau mengembalikan status 404 jika belum tersedia.",
+      "tags": [
+        "api-handler",
+        "unduh-csv",
+        "benchmark"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:json_http_exception",
+      "type": "function",
+      "name": "json_http_exception",
+      "filePath": "web_app.py",
+      "lineRange": [
+        495,
+        496
+      ],
+      "summary": "Penangan pengecualian global Starlette yang mengonversi setiap HTTPException menjadi respons JSON konsisten dengan kunci error dan kode status aslinya.",
+      "tags": [
+        "exception-handler",
+        "respons-json",
+        "starlette"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web_app.py:create_app",
+      "type": "function",
+      "name": "create_app",
+      "filePath": "web_app.py",
+      "lineRange": [
+        499,
+        514
+      ],
+      "summary": "Fungsi factory yang membuat instance aplikasi Starlette, memastikan direktori outputs/ tersedia, mendaftarkan seluruh rute REST API dan SSE, me-mount direktori /static dan /outputs, serta mengaitkan penangan pengecualian HTTP JSON.",
+      "tags": [
+        "app-factory",
+        "routing-starlette",
+        "konfigurasi-server"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.streamlit/config.toml",
+      "type": "config",
+      "name": ".streamlit/config.toml",
+      "filePath": ".streamlit/config.toml",
+      "summary": "Berkas konfigurasi Streamlit yang menetapkan palet tema terang bernuansa teal (#0F766E) dan menaikkan batas unggahan berkas server menjadi 100 MB untuk antarmuka app.py.",
+      "tags": [
+        "konfigurasi",
+        "streamlit",
+        "tema-ui",
+        "batas-unggah"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.ua/config.json",
+      "type": "config",
+      "name": ".ua/config.json",
+      "filePath": ".ua/config.json",
+      "summary": "Berkas konfigurasi alat analisis Understand-Anything yang menentukan bahasa keluaran dokumentasi dan graf pengetahuan ke Bahasa Indonesia (id).",
+      "tags": [
+        "konfigurasi",
+        "understand-anything",
+        "bahasa-indonesia"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Hasil/dokumen.pdf.vault",
+      "type": "file",
+      "name": "Hasil/dokumen.pdf.vault",
+      "filePath": "Hasil/dokumen.pdf.vault",
+      "summary": "Artefak sampel berkas terenkripsi berformat token Fernet (.vault) yang dihasilkan dari proses Encrypt & Split pada dokumen PDF menggunakan AES-128-CBC dan HMAC-SHA256.",
+      "tags": [
+        "artefak-sampel",
+        "vault",
+        "fernet",
+        "ciphertext"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Hasil/share_1.key",
+      "type": "file",
+      "name": "Hasil/share_1.key",
+      "filePath": "Hasil/share_1.key",
+      "summary": "Artefak sampel share kunci pertama (32 byte) dari skema XOR Secret Sharing 3-dari-3 yang digunakan bersama share lainnya untuk merekonstruksi kunci master Fernet.",
+      "tags": [
+        "artefak-sampel",
+        "key-share",
+        "xor-secret-sharing",
+        "kunci-kriptografi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Hasil/share_2.key",
+      "type": "file",
+      "name": "Hasil/share_2.key",
+      "filePath": "Hasil/share_2.key",
+      "summary": "Artefak sampel share kunci kedua (32 byte) dari skema XOR Secret Sharing 3-dari-3 yang bersifat independen secara statistik dan wajib hadir saat rekonstruksi kunci.",
+      "tags": [
+        "artefak-sampel",
+        "key-share",
+        "xor-secret-sharing",
+        "kunci-kriptografi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Hasil/share_3.key",
+      "type": "file",
+      "name": "Hasil/share_3.key",
+      "filePath": "Hasil/share_3.key",
+      "summary": "Artefak sampel share kunci ketiga (32 byte) hasil operasi XOR kunci master terhadap share acak lainnya dalam skema XOR Secret Sharing 3-dari-3.",
+      "tags": [
+        "artefak-sampel",
+        "key-share",
+        "xor-secret-sharing",
+        "kunci-kriptografi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:outputs/benchmark_10_payload.csv",
+      "type": "file",
+      "name": "outputs/benchmark_10_payload.csv",
+      "filePath": "outputs/benchmark_10_payload.csv",
+      "summary": "Dataset hasil benchmark tersimpan untuk 10 ukuran payload (1 KB hingga 50 MB) yang memuat metrik ekspansi ukuran, Hash Match, BER, penolakan n-1, entropi, korelasi antar share, dan waktu proses.",
+      "tags": [
+        "data-benchmark",
+        "csv",
+        "evaluasi-performa",
+        "metrik-kriptografi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:pyproject.toml",
+      "type": "config",
+      "name": "pyproject.toml",
+      "filePath": "pyproject.toml",
+      "summary": "Konfigurasi proyek Python untuk pytest yang menetapkan direktori akar sebagai pythonpath dan folder tests sebagai lokasi pencarian seluruh skrip pengujian.",
+      "tags": [
+        "konfigurasi",
+        "pytest",
+        "python",
+        "pengujian"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:requirements.txt",
+      "type": "document",
+      "name": "requirements.txt",
+      "filePath": "requirements.txt",
+      "summary": "Daftar dependensi pustaka Python proyek VaultXOR mencakup Streamlit, Starlette, Uvicorn, python-multipart, cryptography, NumPy, SciPy, Pandas, dan Matplotlib.",
+      "tags": [
+        "dependensi",
+        "python",
+        "paket",
+        "manifest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:static/app.js",
+      "type": "file",
+      "name": "static/app.js",
+      "filePath": "static/app.js",
+      "summary": "Skrip frontend JavaScript vanila dalam IIFE yang mengelola navigasi tab, unggah drag-and-drop, pemanggilan endpoint REST /api/encrypt dan /api/decrypt, streaming SSE benchmark, serta lightbox grafik.",
+      "tags": [
+        "frontend",
+        "javascript",
+        "api-client",
+        "sse",
+        "antarmuka-pengguna",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:static/app.js:bindDropzone",
+      "type": "function",
+      "name": "bindDropzone",
+      "filePath": "static/app.js",
+      "lineRange": [
+        31,
+        58
+      ],
+      "summary": "Mengikat interaksi klik, aksesibilitas keyboard (Enter/Spasi), drag-and-drop berkas, dan event perubahan input file pada komponen dropzone untuk meneruskan berkas terpilih ke callback.",
+      "tags": [
+        "frontend",
+        "dropzone",
+        "unggah-berkas",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:static/app.js:switchTab",
+      "type": "function",
+      "name": "switchTab",
+      "filePath": "static/app.js",
+      "lineRange": [
+        61,
+        70
+      ],
+      "summary": "Mengganti tab aktif di antara panel Encrypt & Split, Combine & Decrypt, dan Benchmark 10 Payload sekaligus memperbarui atribut aksesibilitas aria-selected.",
+      "tags": [
+        "frontend",
+        "navigasi-tab",
+        "dom",
+        "aksesibilitas"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:static/app.js:renderEncryptResults",
+      "type": "function",
+      "name": "renderEncryptResults",
+      "filePath": "static/app.js",
+      "lineRange": [
+        130,
+        197
+      ],
+      "summary": "Merender hasil respons /api/encrypt meliputi kartu KPI ukuran dan waktu proses, hash SHA-256, pratinjau sebelum-sesudah, tautan unduh .vault, korelasi Pearson, dan kartu share kunci 32 byte.",
+      "tags": [
+        "frontend",
+        "enkripsi",
+        "render-ui",
+        "key-share"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:static/app.js:syncSessionToDecryptTab",
+      "type": "function",
+      "name": "syncSessionToDecryptTab",
+      "filePath": "static/app.js",
+      "lineRange": [
+        204,
+        230
+      ],
+      "summary": "Menyinkronkan hasil enkripsi terakhir ke tab dekripsi dengan mengisi otomatis berkas .vault sesi, SHA-256 referensi, serta daftar kotak centang share untuk demo cepat maupun uji n-1.",
+      "tags": [
+        "frontend",
+        "sinkronisasi-sesi",
+        "dekripsi",
+        "uji-keamanan"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:static/app.js:updateNMinusOneHint",
+      "type": "function",
+      "name": "updateNMinusOneHint",
+      "filePath": "static/app.js",
+      "lineRange": [
+        232,
+        244
+      ],
+      "summary": "Memeriksa jumlah kotak centang share sesi yang dipilih dan menampilkan peringatan mode uji keamanan n-1 apabila jumlah share kurang dari total n.",
+      "tags": [
+        "frontend",
+        "uji-n-minus-1",
+        "validasi-ui",
+        "hmac"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:static/app.js:addHexRow",
+      "type": "function",
+      "name": "addHexRow",
+      "filePath": "static/app.js",
+      "lineRange": [
+        285,
+        310
+      ],
+      "summary": "Menambahkan baris input teks heksadesimal 64 karakter baru beserta tombol hapus pada mode rekonstruksi kunci berbasis tempel hex di tab dekripsi.",
+      "tags": [
+        "frontend",
+        "input-hex",
+        "form-dinamis",
+        "dekripsi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:static/app.js:renderDecryptSuccess",
+      "type": "function",
+      "name": "renderDecryptSuccess",
+      "filePath": "static/app.js",
+      "lineRange": [
+        387,
+        410
+      ],
+      "summary": "Menampilkan hasil pemulihan berkas yang sukses meliputi status Hash Match SHA-256, nilai BER, waktu XOR combine dan Fernet decrypt, pratinjau berkas, serta tombol unduh berkas pulih.",
+      "tags": [
+        "frontend",
+        "dekripsi",
+        "verifikasi-integritas",
+        "render-ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:static/app.js:loadCachedBenchmark",
+      "type": "function",
+      "name": "loadCachedBenchmark",
+      "filePath": "static/app.js",
+      "lineRange": [
+        413,
+        426
+      ],
+      "summary": "Mengambil data benchmark tersimpan secara asinkron dari endpoint /api/benchmark/cached saat halaman dimuat dan langsung merendernya ke tab evaluasi jika tersedia.",
+      "tags": [
+        "frontend",
+        "benchmark",
+        "fetch-api",
+        "inisialisasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:static/app.js:renderBenchmarkData",
+      "type": "function",
+      "name": "renderBenchmarkData",
+      "filePath": "static/app.js",
+      "lineRange": [
+        465,
+        523
+      ],
+      "summary": "Merender ringkasan KPI benchmark, membangun tabel hasil evaluasi 10 payload secara dinamis dengan lencana boolean, serta memperbarui sumber gambar empat grafik evaluasi dengan cache-busting.",
+      "tags": [
+        "frontend",
+        "benchmark",
+        "tabel-data",
+        "visualisasi-grafik"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:static/index.html",
+      "type": "file",
+      "name": "static/index.html",
+      "filePath": "static/index.html",
+      "summary": "Halaman SPA HTML utama aplikasi VaultXOR yang menyajikan tiga tab interaktif (Amankan Berkas, Pulihkan Berkas & Uji Keamanan, Panel Evaluasi 10 Payload), modal lightbox grafik, dan toast notifikasi.",
+      "tags": [
+        "html",
+        "frontend",
+        "spa",
+        "antarmuka-pengguna",
+        "entry-point",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:static/styles.css",
+      "type": "file",
+      "name": "static/styles.css",
+      "filePath": "static/styles.css",
+      "summary": "Lembar gaya CSS responsif untuk antarmuka VaultXOR yang mendefinisikan token warna bertema teal-slate, tata letak kartu KPI, dropzone, peringatan penolakan keamanan HMAC, tabel benchmark, dan lightbox modal.",
+      "tags": [
+        "css",
+        "styling",
+        "desain-responsif",
+        "ui-components",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_web_app.py",
+      "type": "file",
+      "name": "tests/test_web_app.py",
+      "filePath": "tests/test_web_app.py",
+      "summary": "Rangkaian pengujian integrasi HTTP end-to-end berbasis pytest yang menjalankan server Uvicorn live untuk memverifikasi aset statis, enkripsi-dekripsi payload >1 MB, penolakan n-1 dan 1-bit tamper, serta endpoint SSE benchmark.",
+      "tags": [
+        "test",
+        "integrasi-e2e",
+        "pytest",
+        "uvicorn",
+        "api-testing"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/test_web_app.py:_encode_multipart",
+      "type": "function",
+      "name": "_encode_multipart",
+      "filePath": "tests/test_web_app.py",
+      "lineRange": [
+        27,
+        53
+      ],
+      "summary": "Fungsi bantu privat untuk menyusun payload body multipart/form-data dan header boundary secara manual guna mengirim kolom form serta berkas biner ke endpoint API pengujian.",
+      "tags": [
+        "test",
+        "multipart",
+        "http-helper",
+        "python"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_web_app.py:live_server_url",
+      "type": "function",
+      "name": "live_server_url",
+      "filePath": "tests/test_web_app.py",
+      "lineRange": [
+        57,
+        90
+      ],
+      "summary": "Fixture pytest bercakupan modul yang menjalankan server web_app:app melalui subprocess Uvicorn pada port lokal bebas, menunggu kesiapan endpoint, dan menghentikannya saat pengujian selesai.",
+      "tags": [
+        "test",
+        "pytest-fixture",
+        "uvicorn",
+        "server-uji"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_web_app.py:test_html_and_static_assets_served",
+      "type": "function",
+      "name": "test_html_and_static_assets_served",
+      "filePath": "tests/test_web_app.py",
+      "lineRange": [
+        93,
+        103
+      ],
+      "summary": "Memverifikasi bahwa halaman utama (/) serta aset statis /static/styles.css dan /static/app.js dilayani dengan status HTTP 200 dan konten yang valid.",
+      "tags": [
+        "test",
+        "aset-statis",
+        "http",
+        "integrasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_web_app.py:test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+      "type": "function",
+      "name": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+      "filePath": "tests/test_web_app.py",
+      "lineRange": [
+        106,
+        209
+      ],
+      "summary": "Menguji alur penuh enkripsi berkas 1,5 MB, pengunduhan .vault dan 3 berkas .key, pemulihan identik dengan BER 0%, serta verifikasi penolakan InvalidToken pada skenario n-1 dan modifikasi 1-bit.",
+      "tags": [
+        "test",
+        "e2e",
+        "enkripsi-dekripsi",
+        "anti-tampering",
+        "uji-n-minus-1"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/test_web_app.py:test_benchmark_cached_and_csv_endpoints",
+      "type": "function",
+      "name": "test_benchmark_cached_and_csv_endpoints",
+      "filePath": "tests/test_web_app.py",
+      "lineRange": [
+        212,
+        223
+      ],
+      "summary": "Memastikan endpoint /api/benchmark/cached mengembalikan 10 baris hasil tersimpan dengan 10/10 Hash Match dan blocked, serta endpoint /api/benchmark/csv menyajikan berkas CSV lengkap.",
+      "tags": [
+        "test",
+        "benchmark",
+        "csv",
+        "api-endpoint"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_web_app.py:test_benchmark_stream_quick_sse",
+      "type": "function",
+      "name": "test_benchmark_stream_quick_sse",
+      "filePath": "tests/test_web_app.py",
+      "lineRange": [
+        226,
+        249
+      ],
+      "summary": "Menguji streaming SSE pada endpoint /api/benchmark/stream?mode=quick untuk memastikan event progress dan done (6 payload, 6/6 Hash Match) diterima serta membersihkan artefak sementara setelahnya.",
+      "tags": [
+        "test",
+        "sse",
+        "benchmark",
+        "streaming"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:format_size",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:preview_content",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:strip_vault_suffix",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:render_sidebar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:render_encrypt_tab",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:_load_shares_for_decryption",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:render_decrypt_tab",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:_display_benchmark_results",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:render_benchmark_tab",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:format_size",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:preview_content",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:strip_vault_suffix",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:render_sidebar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:render_encrypt_tab",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:render_decrypt_tab",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:render_benchmark_tab",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app.py",
+      "target": "function:app.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app.py",
+      "target": "file:crypto_core.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app.py",
+      "target": "file:metrics.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app.py",
+      "target": "file:tests/test_app_smoke.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:app.py:render_encrypt_tab",
+      "target": "function:app.py:format_size",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:render_encrypt_tab",
+      "target": "function:app.py:preview_content",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:render_encrypt_tab",
+      "target": "function:crypto_core.py:encrypt_and_split",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:render_encrypt_tab",
+      "target": "function:crypto_core.py:sha256_hex",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:render_encrypt_tab",
+      "target": "function:metrics.py:compute_ciphertext_entropy",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:render_encrypt_tab",
+      "target": "function:metrics.py:compute_share_bit_entropies",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:render_encrypt_tab",
+      "target": "function:metrics.py:compute_share_correlations",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:_load_shares_for_decryption",
+      "target": "function:crypto_core.py:parse_share_input",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:render_decrypt_tab",
+      "target": "function:app.py:_load_shares_for_decryption",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:render_decrypt_tab",
+      "target": "function:crypto_core.py:sha256_hex",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:render_decrypt_tab",
+      "target": "function:crypto_core.py:tamper_vault_byte",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:render_decrypt_tab",
+      "target": "function:crypto_core.py:combine_and_decrypt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:render_decrypt_tab",
+      "target": "function:metrics.py:compute_ber_percent",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:render_decrypt_tab",
+      "target": "function:app.py:preview_content",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:render_decrypt_tab",
+      "target": "function:app.py:strip_vault_suffix",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:_display_benchmark_results",
+      "target": "function:metrics.py:build_benchmark_figures",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:render_benchmark_tab",
+      "target": "function:metrics.py:run_full_benchmark",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:render_benchmark_tab",
+      "target": "function:app.py:_display_benchmark_results",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:main",
+      "target": "function:app.py:render_sidebar",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:main",
+      "target": "function:app.py:render_encrypt_tab",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:main",
+      "target": "function:app.py:render_decrypt_tab",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app.py:main",
+      "target": "function:app.py:render_benchmark_tab",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "class:crypto_core.py:EncryptionResult",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "class:crypto_core.py:DecryptionResult",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "function:crypto_core.py:sha256_hex",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "function:crypto_core.py:xor_split",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "function:crypto_core.py:xor_combine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "function:crypto_core.py:raw_key_to_fernet_key",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "function:crypto_core.py:parse_share_input",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "function:crypto_core.py:encrypt_and_split",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "function:crypto_core.py:combine_and_decrypt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "function:crypto_core.py:tamper_vault_byte",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "class:crypto_core.py:EncryptionResult",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "class:crypto_core.py:DecryptionResult",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "function:crypto_core.py:sha256_hex",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "function:crypto_core.py:xor_split",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "function:crypto_core.py:xor_combine",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "function:crypto_core.py:raw_key_to_fernet_key",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "function:crypto_core.py:parse_share_input",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "function:crypto_core.py:encrypt_and_split",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "function:crypto_core.py:combine_and_decrypt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "function:crypto_core.py:tamper_vault_byte",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crypto_core.py",
+      "target": "file:tests/test_crypto_core.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:crypto_core.py:encrypt_and_split",
+      "target": "function:crypto_core.py:raw_key_to_fernet_key",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crypto_core.py:encrypt_and_split",
+      "target": "function:crypto_core.py:xor_split",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crypto_core.py:encrypt_and_split",
+      "target": "function:crypto_core.py:sha256_hex",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crypto_core.py:combine_and_decrypt",
+      "target": "function:crypto_core.py:xor_combine",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crypto_core.py:combine_and_decrypt",
+      "target": "function:crypto_core.py:raw_key_to_fernet_key",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crypto_core.py:combine_and_decrypt",
+      "target": "function:crypto_core.py:sha256_hex",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_app_smoke.py",
+      "target": "function:tests/test_app_smoke.py:test_app_renders_cleanly_without_exceptions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_app_smoke.py",
+      "target": "function:tests/test_app_smoke.py:test_app_session_decrypt_n_minus_one_and_tamper_flows",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_app_smoke.py",
+      "target": "function:tests/test_app_smoke.py:test_app_renders_cleanly_without_exceptions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_app_smoke.py",
+      "target": "function:tests/test_app_smoke.py:test_app_session_decrypt_n_minus_one_and_tamper_flows",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_app_smoke.py",
+      "target": "file:crypto_core.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_app_smoke.py",
+      "target": "file:app.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:tests/test_app_smoke.py:test_app_session_decrypt_n_minus_one_and_tamper_flows",
+      "target": "function:crypto_core.py:encrypt_and_split",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_app_smoke.py:test_app_session_decrypt_n_minus_one_and_tamper_flows",
+      "target": "function:crypto_core.py:sha256_hex",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_crypto_core.py",
+      "target": "function:tests/test_crypto_core.py:test_xor_split_and_combine_roundtrip",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_crypto_core.py",
+      "target": "function:tests/test_crypto_core.py:test_xor_validation_errors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_crypto_core.py",
+      "target": "function:tests/test_crypto_core.py:test_encrypt_decrypt_roundtrip_hash_and_ber",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_crypto_core.py",
+      "target": "function:tests/test_crypto_core.py:test_n_minus_one_shares_always_blocked",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_crypto_core.py",
+      "target": "function:tests/test_crypto_core.py:test_tampered_vault_rejected_by_hmac",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_crypto_core.py",
+      "target": "function:tests/test_crypto_core.py:test_parse_share_input_binary_and_hex",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_crypto_core.py",
+      "target": "function:tests/test_crypto_core.py:test_metrics_entropy_correlation_and_single_benchmark",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_crypto_core.py",
+      "target": "function:tests/test_crypto_core.py:test_xor_split_and_combine_roundtrip",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_crypto_core.py",
+      "target": "function:tests/test_crypto_core.py:test_xor_validation_errors",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_crypto_core.py",
+      "target": "function:tests/test_crypto_core.py:test_encrypt_decrypt_roundtrip_hash_and_ber",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_crypto_core.py",
+      "target": "function:tests/test_crypto_core.py:test_n_minus_one_shares_always_blocked",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_crypto_core.py",
+      "target": "function:tests/test_crypto_core.py:test_tampered_vault_rejected_by_hmac",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_crypto_core.py",
+      "target": "function:tests/test_crypto_core.py:test_parse_share_input_binary_and_hex",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_crypto_core.py",
+      "target": "function:tests/test_crypto_core.py:test_metrics_entropy_correlation_and_single_benchmark",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_crypto_core.py",
+      "target": "file:crypto_core.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_crypto_core.py",
+      "target": "file:metrics.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "file:tests/test_crypto_core.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_xor_split_and_combine_roundtrip",
+      "target": "function:crypto_core.py:xor_split",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_xor_split_and_combine_roundtrip",
+      "target": "function:crypto_core.py:xor_combine",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_xor_validation_errors",
+      "target": "function:crypto_core.py:xor_split",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_xor_validation_errors",
+      "target": "function:crypto_core.py:xor_combine",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_encrypt_decrypt_roundtrip_hash_and_ber",
+      "target": "function:crypto_core.py:encrypt_and_split",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_encrypt_decrypt_roundtrip_hash_and_ber",
+      "target": "function:crypto_core.py:sha256_hex",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_encrypt_decrypt_roundtrip_hash_and_ber",
+      "target": "function:crypto_core.py:combine_and_decrypt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_encrypt_decrypt_roundtrip_hash_and_ber",
+      "target": "function:metrics.py:compute_ber_percent",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_n_minus_one_shares_always_blocked",
+      "target": "function:crypto_core.py:encrypt_and_split",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_n_minus_one_shares_always_blocked",
+      "target": "function:metrics.py:verify_n_minus_one_blocked",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_n_minus_one_shares_always_blocked",
+      "target": "function:crypto_core.py:combine_and_decrypt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_tampered_vault_rejected_by_hmac",
+      "target": "function:crypto_core.py:encrypt_and_split",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_tampered_vault_rejected_by_hmac",
+      "target": "function:crypto_core.py:tamper_vault_byte",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_tampered_vault_rejected_by_hmac",
+      "target": "function:crypto_core.py:combine_and_decrypt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_parse_share_input_binary_and_hex",
+      "target": "function:crypto_core.py:parse_share_input",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_metrics_entropy_correlation_and_single_benchmark",
+      "target": "function:crypto_core.py:encrypt_and_split",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_metrics_entropy_correlation_and_single_benchmark",
+      "target": "function:metrics.py:compute_ciphertext_entropy",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_metrics_entropy_correlation_and_single_benchmark",
+      "target": "function:metrics.py:compute_share_bit_entropies",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_metrics_entropy_correlation_and_single_benchmark",
+      "target": "function:metrics.py:compute_share_correlations",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_crypto_core.py:test_metrics_entropy_correlation_and_single_benchmark",
+      "target": "function:metrics.py:run_single_payload_benchmark",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:compute_ber_percent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:compute_ber_percent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:compute_ciphertext_entropy",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:compute_ciphertext_entropy",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:compute_share_bit_entropies",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:compute_share_bit_entropies",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:compute_share_correlations",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:compute_share_correlations",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:verify_n_minus_one_blocked",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:verify_n_minus_one_blocked",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:run_single_payload_benchmark",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:run_single_payload_benchmark",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:run_full_benchmark",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:run_full_benchmark",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:build_benchmark_figures",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "function:metrics.py:build_benchmark_figures",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:metrics.py",
+      "target": "file:crypto_core.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:metrics.py:verify_n_minus_one_blocked",
+      "target": "function:crypto_core.py:combine_and_decrypt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:metrics.py:run_single_payload_benchmark",
+      "target": "function:crypto_core.py:encrypt_and_split",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:metrics.py:run_single_payload_benchmark",
+      "target": "function:crypto_core.py:combine_and_decrypt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:metrics.py:run_single_payload_benchmark",
+      "target": "function:metrics.py:compute_ber_percent",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:metrics.py:run_single_payload_benchmark",
+      "target": "function:metrics.py:verify_n_minus_one_blocked",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:metrics.py:run_single_payload_benchmark",
+      "target": "function:metrics.py:compute_ciphertext_entropy",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:metrics.py:run_single_payload_benchmark",
+      "target": "function:metrics.py:compute_share_bit_entropies",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:metrics.py:run_single_payload_benchmark",
+      "target": "function:metrics.py:compute_share_correlations",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:metrics.py:run_full_benchmark",
+      "target": "function:metrics.py:run_single_payload_benchmark",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:run_benchmark_export.py",
+      "target": "function:run_benchmark_export.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:run_benchmark_export.py",
+      "target": "function:run_benchmark_export.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:run_benchmark_export.py",
+      "target": "file:metrics.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:run_benchmark_export.py",
+      "target": "file:outputs/benchmark_10_payload.csv",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:run_benchmark_export.py:main",
+      "target": "function:metrics.py:run_full_benchmark",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:run_benchmark_export.py:main",
+      "target": "function:metrics.py:build_benchmark_figures",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "class:web_app.py:JobStore",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "class:web_app.py:JobStore",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:_build_preview",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:_summarize_benchmark",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:_df_to_json_rows",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:_save_benchmark_outputs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:index_page",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:index_page",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_encrypt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_encrypt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_download_artifact",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_download_artifact",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_decrypt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_decrypt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_download_recovered",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_download_recovered",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_benchmark_cached",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_benchmark_cached",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_benchmark_stream",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_benchmark_stream",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_benchmark_csv",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:api_benchmark_csv",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:json_http_exception",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:json_http_exception",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:create_app",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "function:web_app.py:create_app",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "file:crypto_core.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "file:metrics.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "file:static/index.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "file:static/app.js",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "file:static/styles.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "file:outputs/benchmark_10_payload.csv",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:web_app.py",
+      "target": "file:tests/test_web_app.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:web_app.py:_save_benchmark_outputs",
+      "target": "function:metrics.py:build_benchmark_figures",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_encrypt",
+      "target": "function:crypto_core.py:encrypt_and_split",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_encrypt",
+      "target": "function:metrics.py:compute_ciphertext_entropy",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_encrypt",
+      "target": "function:metrics.py:compute_share_bit_entropies",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_encrypt",
+      "target": "function:metrics.py:compute_share_correlations",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_encrypt",
+      "target": "function:crypto_core.py:sha256_hex",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_encrypt",
+      "target": "function:web_app.py:_build_preview",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_encrypt",
+      "target": "class:web_app.py:JobStore",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:api_download_artifact",
+      "target": "class:web_app.py:JobStore",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:api_decrypt",
+      "target": "function:crypto_core.py:sha256_hex",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_decrypt",
+      "target": "function:crypto_core.py:parse_share_input",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_decrypt",
+      "target": "function:crypto_core.py:tamper_vault_byte",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_decrypt",
+      "target": "function:crypto_core.py:combine_and_decrypt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_decrypt",
+      "target": "function:metrics.py:compute_ber_percent",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_decrypt",
+      "target": "function:web_app.py:_build_preview",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_decrypt",
+      "target": "class:web_app.py:JobStore",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:api_download_recovered",
+      "target": "class:web_app.py:JobStore",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:api_benchmark_cached",
+      "target": "function:web_app.py:_df_to_json_rows",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_benchmark_cached",
+      "target": "function:web_app.py:_summarize_benchmark",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_benchmark_stream",
+      "target": "function:metrics.py:run_single_payload_benchmark",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_benchmark_stream",
+      "target": "function:web_app.py:_save_benchmark_outputs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_benchmark_stream",
+      "target": "function:web_app.py:_df_to_json_rows",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:api_benchmark_stream",
+      "target": "function:web_app.py:_summarize_benchmark",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:index_page",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:api_encrypt",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:api_download_artifact",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:api_decrypt",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:api_download_recovered",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:api_benchmark_cached",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:api_benchmark_stream",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:api_benchmark_csv",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:web_app.py:create_app",
+      "target": "function:web_app.py:json_http_exception",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:static/app.js",
+      "target": "function:static/app.js:bindDropzone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:static/app.js",
+      "target": "function:static/app.js:switchTab",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:static/app.js",
+      "target": "function:static/app.js:renderEncryptResults",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:static/app.js",
+      "target": "function:static/app.js:syncSessionToDecryptTab",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:static/app.js",
+      "target": "function:static/app.js:updateNMinusOneHint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:static/app.js",
+      "target": "function:static/app.js:addHexRow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:static/app.js",
+      "target": "function:static/app.js:renderDecryptSuccess",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:static/app.js",
+      "target": "function:static/app.js:loadCachedBenchmark",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:static/app.js",
+      "target": "function:static/app.js:renderBenchmarkData",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:static/app.js:syncSessionToDecryptTab",
+      "target": "function:static/app.js:updateNMinusOneHint",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:static/app.js:loadCachedBenchmark",
+      "target": "function:static/app.js:renderBenchmarkData",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_web_app.py",
+      "target": "function:tests/test_web_app.py:_encode_multipart",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_web_app.py",
+      "target": "function:tests/test_web_app.py:live_server_url",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_web_app.py",
+      "target": "function:tests/test_web_app.py:live_server_url",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_web_app.py",
+      "target": "function:tests/test_web_app.py:test_html_and_static_assets_served",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_web_app.py",
+      "target": "function:tests/test_web_app.py:test_html_and_static_assets_served",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_web_app.py",
+      "target": "function:tests/test_web_app.py:test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_web_app.py",
+      "target": "function:tests/test_web_app.py:test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_web_app.py",
+      "target": "function:tests/test_web_app.py:test_benchmark_cached_and_csv_endpoints",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_web_app.py",
+      "target": "function:tests/test_web_app.py:test_benchmark_cached_and_csv_endpoints",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_web_app.py",
+      "target": "function:tests/test_web_app.py:test_benchmark_stream_quick_sse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_web_app.py",
+      "target": "function:tests/test_web_app.py:test_benchmark_stream_quick_sse",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_web_app.py:test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+      "target": "function:tests/test_web_app.py:_encode_multipart",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_web_app.py:test_html_and_static_assets_served",
+      "target": "function:tests/test_web_app.py:live_server_url",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:tests/test_web_app.py:test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+      "target": "function:tests/test_web_app.py:live_server_url",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:tests/test_web_app.py:test_benchmark_cached_and_csv_endpoints",
+      "target": "function:tests/test_web_app.py:live_server_url",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:tests/test_web_app.py:test_benchmark_stream_quick_sse",
+      "target": "function:tests/test_web_app.py:live_server_url",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.streamlit/config.toml",
+      "target": "file:app.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pyproject.toml",
+      "target": "file:tests/test_crypto_core.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pyproject.toml",
+      "target": "file:tests/test_web_app.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pyproject.toml",
+      "target": "file:tests/test_app_smoke.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:requirements.txt",
+      "target": "file:web_app.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:requirements.txt",
+      "target": "file:app.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:requirements.txt",
+      "target": "file:crypto_core.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:requirements.txt",
+      "target": "file:metrics.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:static/index.html",
+      "target": "file:static/app.js",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:static/index.html",
+      "target": "file:static/styles.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:static/app.js",
+      "target": "file:web_app.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:static/app.js",
+      "target": "file:outputs/benchmark_10_payload.csv",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:static/index.html",
+      "target": "file:tests/test_web_app.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:static/app.js",
+      "target": "file:tests/test_web_app.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:static/styles.css",
+      "target": "file:tests/test_web_app.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:outputs/benchmark_10_payload.csv",
+      "target": "file:run_benchmark_export.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:outputs/benchmark_10_payload.csv",
+      "target": "file:metrics.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:Hasil/dokumen.pdf.vault",
+      "target": "file:crypto_core.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:Hasil/share_1.key",
+      "target": "file:crypto_core.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:Hasil/share_2.key",
+      "target": "file:crypto_core.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:Hasil/share_3.key",
+      "target": "file:crypto_core.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.ua/config.json",
+      "target": "file:web_app.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:inti-kriptografi-dan-evaluasi",
+      "name": "Inti Kriptografi & Evaluasi",
+      "description": "Lapisan logika inti yang mengimplementasikan enkripsi terautentikasi Fernet (AES-128-CBC + HMAC-SHA256) dan XOR Secret Sharing n-dari-n, sekaligus menyediakan modul perhitungan metrik keamanan (BER, entropi Shannon, korelasi Pearson) serta skrip CLI ekspor benchmark 10 payload.",
+      "nodeIds": [
+        "file:crypto_core.py",
+        "file:metrics.py",
+        "file:run_benchmark_export.py"
+      ]
+    },
+    {
+      "id": "layer:antarmuka-web-dan-server-asgi",
+      "name": "Antarmuka Web & Server ASGI",
+      "description": "Lapisan aplikasi web utama yang memadukan server ASGI berbasis Starlette dan Uvicorn (REST API serta streaming SSE) dengan Frontend SPA HTML/CSS/JavaScript vanila untuk alur pengamanan berkas, pemulihan, simulasi serangan, dan panel benchmark.",
+      "nodeIds": [
+        "file:web_app.py",
+        "file:static/index.html",
+        "file:static/app.js",
+        "file:static/styles.css"
+      ]
+    },
+    {
+      "id": "layer:antarmuka-alternatif-streamlit",
+      "name": "Antarmuka Alternatif Streamlit",
+      "description": "Lapisan antarmuka prototipe interaktif berbasis Streamlit yang mengakses modul kriptografi dan evaluasi secara langsung sebagai alternatif UI mandiri untuk demonstrasi enkripsi, pengujian serangan n-1/tampering, dan benchmark.",
+      "nodeIds": [
+        "file:app.py"
+      ]
+    },
+    {
+      "id": "layer:pengujian-otomatis",
+      "name": "Pengujian Otomatis",
+      "description": "Lapisan verifikasi kualitas berbasis Pytest yang mencakup Unit Test inti kriptografi dan metrik, Smoke Test antarmuka Streamlit, serta pengujian integrasi HTTP end-to-end terhadap server Uvicorn dan endpoint SSE.",
+      "nodeIds": [
+        "file:tests/test_crypto_core.py",
+        "file:tests/test_web_app.py",
+        "file:tests/test_app_smoke.py"
+      ]
+    },
+    {
+      "id": "layer:konfigurasi-dan-dependensi",
+      "name": "Konfigurasi & Dependensi",
+      "description": "Lapisan konfigurasi proyek dan manifes paket yang mengatur daftar pustaka Python, konfigurasi runner Pytest, tema serta batas unggah server Streamlit, dan pengaturan bahasa graf pengetahuan Understand-Anything.",
+      "nodeIds": [
+        "config:.streamlit/config.toml",
+        "config:pyproject.toml",
+        "document:requirements.txt",
+        "config:.ua/config.json"
+      ]
+    },
+    {
+      "id": "layer:artefak-sampel-dan-data-benchmark",
+      "name": "Artefak Sampel & Data Benchmark",
+      "description": "Lapisan data luaran dan artefak demonstrasi yang menyimpan sampel berkas terenkripsi (.vault), tiga berkas share kunci 3-dari-3 (.key), serta dataset CSV hasil benchmark 10 payload yang juga dimanfaatkan sebagai cache oleh server web.",
+      "nodeIds": [
+        "file:Hasil/dokumen.pdf.vault",
+        "file:Hasil/share_1.key",
+        "file:Hasil/share_2.key",
+        "file:Hasil/share_3.key",
+        "file:outputs/benchmark_10_payload.csv"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Fondasi Proyek & Konfigurasi Lingkungan",
+      "description": "Mulailah pemaparan VaultXOR CAPSTONE 2026 dari ekosistem dependensi dan konfigurasi lingkungan yang menopang seluruh aplikasi. Berkas requirements.txt mendefinisikan pustaka inti kriptografi (cryptography), komputasi ilmiah (NumPy, SciPy, Pandas, Matplotlib), serta dua lapisan server antarmuka (Starlette/Uvicorn dan Streamlit). Sementara itu, pyproject.toml mengatur jalur pengujian pytest dan .streamlit/config.toml menetapkan tema teal serta batas unggah berkas hingga 100 MB untuk mendukung pengujian payload besar.",
+      "nodeIds": [
+        "document:requirements.txt",
+        "config:pyproject.toml",
+        "config:.streamlit/config.toml"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Inti Kriptografi: Fernet & XOR Secret Sharing",
+      "description": "Modul crypto_core.py adalah jantung keamanan VaultXOR yang memadukan tepat dua metode: enkripsi simetris terautentikasi Fernet (AES-128-CBC + PKCS7 + HMAC-SHA256) dan skema XOR Secret Sharing n-dari-n untuk kunci master 32 byte. Kunci acak dari os.urandom dipecah menjadi n share melalui operasi bitwise XOR berantai sehingga setiap bagian berdiri independen tanpa membocorkan informasi kunci. Modul ini juga menyediakan simulasi tamper_vault_byte (pembalikan 1 bit) dan parser share fleksibel (biner maupun heksadesimal) untuk membuktikan prinsip Verify-before-Decrypt di hadapan juri.",
+      "nodeIds": [
+        "file:crypto_core.py"
+      ],
+      "languageLesson": "Di Python, kelas EncryptionResult dan DecryptionResult memanfaatkan decorator @dataclass yang bersifat immutable untuk membungkus luaran proses kriptografi secara rapi dan aman dari mutasi tidak sengaja. Untuk pembagian kunci, numpy.bitwise_xor memproses seluruh 32 byte kunci secara tervektorisasi pada array uint8, sedangkan Fernet menerapkan skema Encrypt-then-MAC yang selalu memverifikasi segel HMAC-SHA256 terlebih dahulu sebelum mendekripsi ciphertext."
+    },
+    {
+      "order": 3,
+      "title": "Metrik Keamanan & Evaluasi Performa",
+      "description": "Agar klaim keamanan dan kecepatan sistem dapat dibuktikan secara kuantitatif saat presentasi, metrics.py mengukur seluruh indikator evaluasi utama. Modul ini menghitung Bit Error Rate (BER, target 0.0%), entropi Shannon ciphertext (mendekati 8.0 bit/byte), entropi bit tiap share (mendekati 1.0), korelasi Pearson antar-share (mendekati 0.0), serta validasi otomatis bahwa kombinasi n-1 share selalu diblokir. Selain itu, run_full_benchmark menguji 10 ukuran payload dari 1 KB hingga 50 MB dan build_benchmark_figures merender empat grafik Matplotlib lengkap dengan garis referensi ideal seperti asimtot ekspansi Base64 sebesar 33,33%.",
+      "nodeIds": [
+        "file:metrics.py"
+      ],
+      "languageLesson": "Fungsi compute_ber_percent memproses payload besar hingga 50 MB secara bertahap per potongan (chunk) 2 MB menggunakan jarak Hamming dari SciPy agar penggunaan RAM tetap efisien. Sementara itu, entropi Shannon dihitung setelah token Fernet didekode dari Base64 URL-safe agar pengukuran benar-benar mencerminkan keacakan byte mentah ciphertext, bukan keterbatasan alfabet karakter Base64."
+    },
+    {
+      "order": 4,
+      "title": "Server Web ASGI Starlette & API REST/SSE",
+      "description": "Sebagai titik masuk aplikasi web utama, web_app.py membangun server ASGI berbasis Starlette dan Uvicorn yang menghubungkan logika kriptografi dengan peramban pengguna. Server menyediakan endpoint REST untuk enkripsi-split, unduhan artefak .vault/.key, serta dekripsi dengan opsi simulasi serangan 1-bit tamper dan uji n-1 share. Untuk menjaga responsivitas saat memproses berkas besar maupun benchmark panjang, server mengoper komputasi berat ke worker thread dan memanfaatkan Server-Sent Events (SSE) guna mengalirkan progres benchmark secara real-time.",
+      "nodeIds": [
+        "file:web_app.py"
+      ],
+      "languageLesson": "Arsitektur ASGI (Asynchronous Server Gateway Interface) memungkinkan Starlette menangani koneksi streaming seperti Server-Sent Events (SSE) pada /api/benchmark/stream tanpa memblokir permintaan lain, karena tugas CPU berat dijalankan lewat anyio.to_thread.run_sync. Di sisi manajemen memori, kelas JobStore menggunakan collections.OrderedDict sebagai cache LRU berkapasitas terbatas (bawaan 4 sesi) agar artefak unggahan sementara tidak memenuhi memori server."
+    },
+    {
+      "order": 5,
+      "title": "Antarmuka SPA Web Vanila (HTML, CSS & JS)",
+      "description": "Lapisan presentasi utama disajikan melalui static/index.html, static/styles.css, dan static/app.js tanpa ketergantungan framework frontend berat sehingga ringan dan stabil untuk demo langsung. Antarmuka terbagi menjadi tiga tab interaktif—Amankan Berkas, Pulihkan Berkas & Uji Keamanan, serta Panel Evaluasi 10 Payload—lengkap dengan dropzone drag-and-drop, sinkronisasi otomatis hasil enkripsi ke tab dekripsi, peringatan visual uji n-1, dan lightbox grafik. Desain responsif bertema teal-slate pada styles.css menonjolkan kartu KPI dan pesan penolakan HMAC secara jelas di layar proyektor.",
+      "nodeIds": [
+        "file:static/index.html",
+        "file:static/app.js",
+        "file:static/styles.css"
+      ],
+      "languageLesson": "Seluruh logika klien di static/app.js dibungkus dalam pola IIFE (Immediately Invoked Function Expression) untuk mencegah polusi variabel global pada objek window. Untuk komunikasi backend, skrip memadukan Fetch API + FormData saat mengirim berkas biner dan antarmuka browser EventSource untuk menerima event progres benchmark SSE secara langsung tanpa polling berulang."
+    },
+    {
+      "order": 6,
+      "title": "Antarmuka Alternatif Berbasis Streamlit",
+      "description": "Selain server Starlette, proyek menyediakan app.py sebagai prototipe antarmuka alternatif berbasis Streamlit yang memanggil crypto_core.py dan metrics.py secara langsung tanpa lapisan REST API. Aplikasi ini menghadirkan tiga tab fungsional yang sepadan beserta sidebar identitas proyek CAPSTONE 2026 dan panduan langkah demo cepat. Kehadiran dua antarmuka atas satu inti kriptografi yang sama menunjukkan pemisahan tanggung jawab (separation of concerns) yang bersih dan memudahkan presenter memiliki opsi cadangan saat demo.",
+      "nodeIds": [
+        "file:app.py"
+      ],
+      "languageLesson": "Streamlit bekerja dengan model eksekusi ulang (rerun) dari atas ke bawah setiap kali pengguna berinteraksi dengan widget. Oleh karena itu, app.py menyimpan artefak hasil enkripsi terakhir di kamus st.session_state agar pengguna dapat langsung berpindah ke tab Pulihkan Berkas dan menguji skenario n-1 atau tamper 1 bit tanpa perlu mengunggah ulang berkas."
+    },
+    {
+      "order": 7,
+      "title": "Skrip Ekspor Benchmark CLI & Dataset CSV",
+      "description": "Untuk menghasilkan data evaluasi eksperimental secara reproduktif sebelum presentasi atau penulisan laporan, run_benchmark_export.py berfungsi sebagai skrip CLI mandiri yang menjalankan seluruh pengujian 10 payload (n=3). Skrip ini menyimpan tabel hasil ke outputs/benchmark_10_payload.csv sekaligus merender empat berkas grafik PNG beresolusi tinggi ke direktori outputs/. Dataset CSV inilah yang kemudian dibaca sebagai cache oleh endpoint /api/benchmark/cached dan tab evaluasi Streamlit agar juri dapat langsung melihat hasil 10 payload tanpa menunggu komputasi ulang 50 MB.",
+      "nodeIds": [
+        "file:run_benchmark_export.py",
+        "file:outputs/benchmark_10_payload.csv"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Rangkaian Pengujian Otomatis (Unit, E2E & Smoke)",
+      "description": "Keandalan seluruh lapisan VaultXOR diverifikasi secara otomatis melalui tiga suite pengujian berbasis pytest. Berkas test_crypto_core.py menguji kebenaran matematika XOR, roundtrip Fernet dengan BER 0%, penolakan n-1, dan deteksi tamper HMAC; test_web_app.py menjalankan server Uvicorn sungguhan untuk menguji integrasi HTTP end-to-end payload >1 MB serta streaming SSE; sedangkan test_app_smoke.py memverifikasi rendering dan alur interaksi antarmuka Streamlit. Keberadaan pengujian berlapis ini menjadi bukti kuat kesiapan teknis sistem saat sesi tanya-jawab.",
+      "nodeIds": [
+        "file:tests/test_crypto_core.py",
+        "file:tests/test_web_app.py",
+        "file:tests/test_app_smoke.py"
+      ],
+      "languageLesson": "Di test_web_app.py, fixture pytest bercakupan modul (live_server_url) otomatis menyalakan subprocess Uvicorn di port lokal bebas sebelum pengujian berjalan dan mematikannya setelah selesai. Sementara itu, test_crypto_core.py menggunakan pengujian terparameterisasi untuk berbagai ukuran payload, dan test_app_smoke.py memanfaatkan Streamlit AppTest untuk menyimulasikan klik tombol dan pemeriksaan session_state tanpa perlu membuka browser."
+    },
+    {
+      "order": 9,
+      "title": "Artefak Sampel Vault & Share Kunci Siap Demo",
+      "description": "Langkah terakhir memperlihatkan luaran konkret sistem pada folder Hasil/, berupa satu berkas terenkripsi dokumen.pdf.vault dan tiga berkas share kunci 32 byte (share_1.key, share_2.key, dan share_3.key). Dalam skenario penyimpanan terdistribusi, berkas .vault dapat disimpan di penyimpanan awan sementara ketiga share kunci didistribusikan ke tiga pemegang atau lokasi terpisah. Saat demo langsung, Anda dapat mengunggah artefak ini ke tab Pulihkan Berkas untuk membuktikan bahwa 3 share memulihkan dokumen.pdf secara utuh (BER 0%), sedangkan hanya 2 share langsung ditolak oleh Fernet HMAC-SHA256.",
+      "nodeIds": [
+        "file:Hasil/dokumen.pdf.vault",
+        "file:Hasil/share_1.key",
+        "file:Hasil/share_2.key",
+        "file:Hasil/share_3.key"
+      ]
+    }
+  ]
+}

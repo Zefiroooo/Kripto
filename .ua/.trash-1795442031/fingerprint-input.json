@@ -1,0 +1,26 @@
+{
+  "projectRoot": "/home/ophio/Project/Kripto",
+  "filePaths": [
+    ".streamlit/config.toml",
+    ".ua/config.json",
+    "Hasil/dokumen.pdf.vault",
+    "Hasil/share_1.key",
+    "Hasil/share_2.key",
+    "Hasil/share_3.key",
+    "app.py",
+    "crypto_core.py",
+    "metrics.py",
+    "outputs/benchmark_10_payload.csv",
+    "pyproject.toml",
+    "requirements.txt",
+    "run_benchmark_export.py",
+    "static/app.js",
+    "static/index.html",
+    "static/styles.css",
+    "tests/test_app_smoke.py",
+    "tests/test_crypto_core.py",
+    "tests/test_web_app.py",
+    "web_app.py"
+  ],
+  "gitCommitHash": "9cd56db7c84c0156eb552f94c0273444a2c7008e"
+}

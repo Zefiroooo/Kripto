@@ -1,0 +1,15 @@
+{
+  "projectRoot": "/home/ophio/Project/Kripto",
+  "batchFiles": [
+    {"path": "app.py", "language": "python", "sizeLines": 559, "fileCategory": "code"},
+    {"path": "crypto_core.py", "language": "python", "sizeLines": 214, "fileCategory": "code"},
+    {"path": "tests/test_app_smoke.py", "language": "python", "sizeLines": 69, "fileCategory": "code"},
+    {"path": "tests/test_crypto_core.py", "language": "python", "sizeLines": 114, "fileCategory": "code"}
+  ],
+  "batchImportData": {
+    "app.py": ["crypto_core.py", "metrics.py"],
+    "crypto_core.py": [],
+    "tests/test_app_smoke.py": ["crypto_core.py"],
+    "tests/test_crypto_core.py": ["crypto_core.py", "metrics.py"]
+  }
+}

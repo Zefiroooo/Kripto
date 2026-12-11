@@ -1,0 +1,1274 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "9cd56db7c84c0156eb552f94c0273444a2c7008e",
+  "generatedAt": "2026-11-23T13:53:40.784Z",
+  "files": {
+    ".streamlit/config.toml": {
+      "filePath": ".streamlit/config.toml",
+      "contentHash": "d1b39446c8387aa200c45eb068b9decea1e9cf418023f4e003db3856043e3f56",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/config.json": {
+      "filePath": ".ua/config.json",
+      "contentHash": "ef9f4ede4e42578350c16139b5ac78c2e3582a1c9a9ab1c89731bb3c088dca23",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "Hasil/dokumen.pdf.vault": {
+      "filePath": "Hasil/dokumen.pdf.vault",
+      "contentHash": "805f9108449d2e689d9771d0b51cda624e9e53be1a111a0511aa96993020e3c1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "Hasil/share_1.key": {
+      "filePath": "Hasil/share_1.key",
+      "contentHash": "4cc4e1ab79f2d26992f762a6554dc1cc6be15ecf3ad91329972c5a5d8f99e481",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "Hasil/share_2.key": {
+      "filePath": "Hasil/share_2.key",
+      "contentHash": "87cbfc9da07101da4817a2e0252c4fe1e210e7cff2a595d61097c9682594f1a7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "Hasil/share_3.key": {
+      "filePath": "Hasil/share_3.key",
+      "contentHash": "067de9ef3e4f9f1a16fc5f1e88b888d39b4009124c10d966cd02e6596ba9bab5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "app.py": {
+      "filePath": "app.py",
+      "contentHash": "43eb139dc83e99c30cdb95c50d0812a3d499afb18b4dd721ee2b882063e9ea03",
+      "functions": [
+        {
+          "name": "format_size",
+          "params": [
+            "num_bytes"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "preview_content",
+          "params": [
+            "data",
+            "max_chars"
+          ],
+          "returnType": "tuple[str, str]",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "strip_vault_suffix",
+          "params": [
+            "filename"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "render_sidebar",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "render_encrypt_tab",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 127
+        },
+        {
+          "name": "_load_shares_for_decryption",
+          "params": [
+            "enc_state",
+            "use_session_vault"
+          ],
+          "returnType": "tuple[list[bytes], list[str]]",
+          "exported": true,
+          "lineCount": 77
+        },
+        {
+          "name": "render_decrypt_tab",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 128
+        },
+        {
+          "name": "_display_benchmark_results",
+          "params": [
+            "df"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 41
+        },
+        {
+          "name": "render_benchmark_tab",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 46
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 30
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "streamlit",
+          "specifiers": [
+            "st"
+          ]
+        },
+        {
+          "source": "crypto_core",
+          "specifiers": [
+            "InvalidToken",
+            "combine_and_decrypt",
+            "encrypt_and_split",
+            "parse_share_input",
+            "sha256_hex",
+            "tamper_vault_byte"
+          ]
+        },
+        {
+          "source": "metrics",
+          "specifiers": [
+            "PAYLOAD_SPECS",
+            "build_benchmark_figures",
+            "compute_ber_percent",
+            "compute_ciphertext_entropy",
+            "compute_share_bit_entropies",
+            "compute_share_correlations",
+            "run_full_benchmark"
+          ]
+        }
+      ],
+      "exports": [
+        "format_size",
+        "preview_content",
+        "strip_vault_suffix",
+        "render_sidebar",
+        "render_encrypt_tab",
+        "_load_shares_for_decryption",
+        "render_decrypt_tab",
+        "_display_benchmark_results",
+        "render_benchmark_tab",
+        "main"
+      ],
+      "totalLines": 560,
+      "hasStructuralAnalysis": true
+    },
+    "crypto_core.py": {
+      "filePath": "crypto_core.py",
+      "contentHash": "21c38d7e3f75a9d8b34698aaa7d4770bac0baf5f2f5b4f9aaf385871894e078a",
+      "functions": [
+        {
+          "name": "sha256_hex",
+          "params": [
+            "data"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "xor_split",
+          "params": [
+            "secret_bytes",
+            "n"
+          ],
+          "returnType": "list[bytes]",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "xor_combine",
+          "params": [
+            "shares"
+          ],
+          "returnType": "bytes",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "raw_key_to_fernet_key",
+          "params": [
+            "raw_key"
+          ],
+          "returnType": "bytes",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "parse_share_input",
+          "params": [
+            "raw_bytes",
+            "hex_text"
+          ],
+          "returnType": "bytes",
+          "exported": true,
+          "lineCount": 42
+        },
+        {
+          "name": "encrypt_and_split",
+          "params": [
+            "raw_data",
+            "n"
+          ],
+          "returnType": "EncryptionResult",
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "combine_and_decrypt",
+          "params": [
+            "vault_bytes",
+            "shares"
+          ],
+          "returnType": "DecryptionResult",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "tamper_vault_byte",
+          "params": [
+            "vault_bytes",
+            "offset"
+          ],
+          "returnType": "bytes",
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [
+        {
+          "name": "EncryptionResult",
+          "methods": [],
+          "properties": [
+            "vault_bytes",
+            "raw_key",
+            "shares",
+            "original_sha256",
+            "original_size",
+            "vault_size",
+            "expansion_pct",
+            "enc_ms",
+            "split_ms"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "DecryptionResult",
+          "methods": [],
+          "properties": [
+            "recovered_bytes",
+            "recovered_sha256",
+            "comb_ms",
+            "dec_ms"
+          ],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "imports": [
+        {
+          "source": "base64",
+          "specifiers": [
+            "base64"
+          ]
+        },
+        {
+          "source": "hashlib",
+          "specifiers": [
+            "hashlib"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "cryptography.fernet",
+          "specifiers": [
+            "Fernet",
+            "InvalidToken"
+          ]
+        }
+      ],
+      "exports": [
+        "EncryptionResult",
+        "DecryptionResult",
+        "sha256_hex",
+        "xor_split",
+        "xor_combine",
+        "raw_key_to_fernet_key",
+        "parse_share_input",
+        "encrypt_and_split",
+        "combine_and_decrypt",
+        "tamper_vault_byte"
+      ],
+      "totalLines": 215,
+      "hasStructuralAnalysis": true
+    },
+    "metrics.py": {
+      "filePath": "metrics.py",
+      "contentHash": "b5de22a25de4aac72cb4789709db7eb1d3d4b3e07360f361119c5c68548903b6",
+      "functions": [
+        {
+          "name": "compute_ber_percent",
+          "params": [
+            "original",
+            "recovered",
+            "chunk_bytes"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "compute_ciphertext_entropy",
+          "params": [
+            "vault_bytes"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "compute_share_bit_entropies",
+          "params": [
+            "shares"
+          ],
+          "returnType": "list[float]",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "compute_share_correlations",
+          "params": [
+            "shares"
+          ],
+          "returnType": "tuple[float, list[tuple[str, float]]]",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "verify_n_minus_one_blocked",
+          "params": [
+            "vault_bytes",
+            "shares"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "run_single_payload_benchmark",
+          "params": [
+            "label",
+            "size_bytes",
+            "n"
+          ],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "run_full_benchmark",
+          "params": [
+            "n",
+            "payload_specs",
+            "progress_callback"
+          ],
+          "returnType": "pd.DataFrame",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "build_benchmark_figures",
+          "params": [
+            "df"
+          ],
+          "returnType": "dict[str, plt.Figure]",
+          "exported": true,
+          "lineCount": 93
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "base64",
+          "specifiers": [
+            "base64"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Callable"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "scipy.spatial.distance",
+          "specifiers": [
+            "hamming"
+          ]
+        },
+        {
+          "source": "scipy.stats",
+          "specifiers": [
+            "entropy",
+            "pearsonr"
+          ]
+        },
+        {
+          "source": "crypto_core",
+          "specifiers": [
+            "InvalidToken",
+            "combine_and_decrypt",
+            "encrypt_and_split"
+          ]
+        }
+      ],
+      "exports": [
+        "compute_ber_percent",
+        "compute_ciphertext_entropy",
+        "compute_share_bit_entropies",
+        "compute_share_correlations",
+        "verify_n_minus_one_blocked",
+        "run_single_payload_benchmark",
+        "run_full_benchmark",
+        "build_benchmark_figures"
+      ],
+      "totalLines": 277,
+      "hasStructuralAnalysis": true
+    },
+    "outputs/benchmark_10_payload.csv": {
+      "filePath": "outputs/benchmark_10_payload.csv",
+      "contentHash": "d6660ebda86aa479177138901318c4143c5211e17cae1c2f5fb9aec41d4e955e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "pyproject.toml": {
+      "filePath": "pyproject.toml",
+      "contentHash": "e8c4628ed8f1f109ed9455dff39a67374c0711c7e24e6a5114517abe41fb61db",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "requirements.txt": {
+      "filePath": "requirements.txt",
+      "contentHash": "9c3beaaaf1719f977425b647936d07c64b8a8d563c9deb5d05b90b7b06e2d54b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": false
+    },
+    "run_benchmark_export.py": {
+      "filePath": "run_benchmark_export.py",
+      "contentHash": "2a5be2f304c1ff104732f439621718bcce432a39294c3e355872640a7a135398",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 40
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "metrics",
+          "specifiers": [
+            "build_benchmark_figures",
+            "run_full_benchmark"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 56,
+      "hasStructuralAnalysis": true
+    },
+    "static/app.js": {
+      "filePath": "static/app.js",
+      "contentHash": "d26ecbc40c7b29573dbc918e9ce162fcbd76f6d1216649559964b1850a46482b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 549,
+      "hasStructuralAnalysis": true
+    },
+    "static/index.html": {
+      "filePath": "static/index.html",
+      "contentHash": "1251015623bdad367ec0a1f5f9e6e6b7421d7b282ae65c4f1bc0be951aea82e8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 453,
+      "hasStructuralAnalysis": false
+    },
+    "static/styles.css": {
+      "filePath": "static/styles.css",
+      "contentHash": "f02b3a12ea78d8851b4488fedef917be3d33f49c7566378b256f0f03b999c232",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 997,
+      "hasStructuralAnalysis": false
+    },
+    "tests/test_app_smoke.py": {
+      "filePath": "tests/test_app_smoke.py",
+      "contentHash": "6ff793213769f3ddb8d42f2bf38145e776e728e23b003ba8878f3aa4fcdd9ffa",
+      "functions": [
+        {
+          "name": "test_app_renders_cleanly_without_exceptions",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_app_session_decrypt_n_minus_one_and_tamper_flows",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 48
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "streamlit.testing.v1",
+          "specifiers": [
+            "AppTest"
+          ]
+        },
+        {
+          "source": "crypto_core",
+          "specifiers": [
+            "encrypt_and_split",
+            "sha256_hex"
+          ]
+        }
+      ],
+      "exports": [
+        "test_app_renders_cleanly_without_exceptions",
+        "test_app_session_decrypt_n_minus_one_and_tamper_flows"
+      ],
+      "totalLines": 70,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_crypto_core.py": {
+      "filePath": "tests/test_crypto_core.py",
+      "contentHash": "3489eaa51038a2c0d28c58ebcef35d9d42668a752cd4d8e5b6c5d41cb6365dc1",
+      "functions": [
+        {
+          "name": "test_xor_split_and_combine_roundtrip",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_xor_validation_errors",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "test_encrypt_decrypt_roundtrip_hash_and_ber",
+          "params": [
+            "size"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "test_n_minus_one_shares_always_blocked",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "test_tampered_vault_rejected_by_hmac",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "test_parse_share_input_binary_and_hex",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "test_metrics_entropy_correlation_and_single_benchmark",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "crypto_core",
+          "specifiers": [
+            "InvalidToken",
+            "MASTER_KEY_BYTES",
+            "combine_and_decrypt",
+            "encrypt_and_split",
+            "parse_share_input",
+            "sha256_hex",
+            "tamper_vault_byte",
+            "xor_combine",
+            "xor_split"
+          ]
+        },
+        {
+          "source": "metrics",
+          "specifiers": [
+            "compute_ber_percent",
+            "compute_ciphertext_entropy",
+            "compute_share_bit_entropies",
+            "compute_share_correlations",
+            "run_single_payload_benchmark",
+            "verify_n_minus_one_blocked"
+          ]
+        }
+      ],
+      "exports": [
+        "test_xor_split_and_combine_roundtrip",
+        "test_xor_validation_errors",
+        "test_encrypt_decrypt_roundtrip_hash_and_ber",
+        "test_n_minus_one_shares_always_blocked",
+        "test_tampered_vault_rejected_by_hmac",
+        "test_parse_share_input_binary_and_hex",
+        "test_metrics_entropy_correlation_and_single_benchmark"
+      ],
+      "totalLines": 115,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_web_app.py": {
+      "filePath": "tests/test_web_app.py",
+      "contentHash": "5b81c1f8adfc8cec71e4253c06ab613cbaaf0062508830efca6f37cf54308142",
+      "functions": [
+        {
+          "name": "_find_free_port",
+          "params": [],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "_encode_multipart",
+          "params": [
+            "fields",
+            "files"
+          ],
+          "returnType": "tuple[bytes, str]",
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "live_server_url",
+          "params": [],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "test_html_and_static_assets_served",
+          "params": [
+            "live_server_url"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+          "params": [
+            "live_server_url"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 104
+        },
+        {
+          "name": "test_benchmark_cached_and_csv_endpoints",
+          "params": [
+            "live_server_url"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "test_benchmark_stream_quick_sse",
+          "params": [
+            "live_server_url"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "socket",
+          "specifiers": [
+            "socket"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "urllib.request",
+          "specifiers": [
+            "urllib.request"
+          ]
+        },
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        }
+      ],
+      "exports": [
+        "_find_free_port",
+        "_encode_multipart",
+        "live_server_url",
+        "test_html_and_static_assets_served",
+        "test_encrypt_download_decrypt_tamper_and_n_minus_one_e2e",
+        "test_benchmark_cached_and_csv_endpoints",
+        "test_benchmark_stream_quick_sse"
+      ],
+      "totalLines": 251,
+      "hasStructuralAnalysis": true
+    },
+    "web_app.py": {
+      "filePath": "web_app.py",
+      "contentHash": "30653fb6fd65cba0ac3cb004ed36c02deccc6dfbc8cdf65c8d7ae8540f9a5626",
+      "functions": [
+        {
+          "name": "_safe_filename",
+          "params": [
+            "name",
+            "fallback"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "_strip_vault_suffix",
+          "params": [
+            "filename"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "_build_preview",
+          "params": [
+            "data",
+            "max_chars"
+          ],
+          "returnType": "dict[str, str]",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "_summarize_benchmark",
+          "params": [
+            "df"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "_df_to_json_rows",
+          "params": [
+            "df"
+          ],
+          "returnType": "list[dict[str, Any]]",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "_save_benchmark_outputs",
+          "params": [
+            "df",
+            "is_full"
+          ],
+          "returnType": "dict[str, str]",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "index_page",
+          "params": [
+            "_request"
+          ],
+          "returnType": "FileResponse",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "api_encrypt",
+          "params": [
+            "request"
+          ],
+          "returnType": "JSONResponse",
+          "exported": true,
+          "lineCount": 88
+        },
+        {
+          "name": "api_download_artifact",
+          "params": [
+            "request"
+          ],
+          "returnType": "Response",
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "api_decrypt",
+          "params": [
+            "request"
+          ],
+          "returnType": "JSONResponse",
+          "exported": true,
+          "lineCount": 132
+        },
+        {
+          "name": "api_download_recovered",
+          "params": [
+            "request"
+          ],
+          "returnType": "Response",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "api_benchmark_cached",
+          "params": [
+            "_request"
+          ],
+          "returnType": "JSONResponse",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "api_benchmark_stream",
+          "params": [
+            "request"
+          ],
+          "returnType": "StreamingResponse",
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "api_benchmark_csv",
+          "params": [
+            "_request"
+          ],
+          "returnType": "Response",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "json_http_exception",
+          "params": [
+            "_request",
+            "exc"
+          ],
+          "returnType": "JSONResponse",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "create_app",
+          "params": [],
+          "returnType": "Starlette",
+          "exported": true,
+          "lineCount": 16
+        }
+      ],
+      "classes": [
+        {
+          "name": "JobStore",
+          "methods": [
+            "__init__",
+            "put",
+            "get"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "OrderedDict"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "anyio",
+          "specifiers": [
+            "anyio"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "uvicorn",
+          "specifiers": [
+            "uvicorn"
+          ]
+        },
+        {
+          "source": "starlette.applications",
+          "specifiers": [
+            "Starlette"
+          ]
+        },
+        {
+          "source": "starlette.datastructures",
+          "specifiers": [
+            "UploadFile"
+          ]
+        },
+        {
+          "source": "starlette.exceptions",
+          "specifiers": [
+            "HTTPException"
+          ]
+        },
+        {
+          "source": "starlette.requests",
+          "specifiers": [
+            "Request"
+          ]
+        },
+        {
+          "source": "starlette.responses",
+          "specifiers": [
+            "FileResponse",
+            "JSONResponse",
+            "Response",
+            "StreamingResponse"
+          ]
+        },
+        {
+          "source": "starlette.routing",
+          "specifiers": [
+            "Mount",
+            "Route"
+          ]
+        },
+        {
+          "source": "starlette.staticfiles",
+          "specifiers": [
+            "StaticFiles"
+          ]
+        },
+        {
+          "source": "crypto_core",
+          "specifiers": [
+            "InvalidToken",
+            "combine_and_decrypt",
+            "encrypt_and_split",
+            "parse_share_input",
+            "sha256_hex",
+            "tamper_vault_byte"
+          ]
+        },
+        {
+          "source": "metrics",
+          "specifiers": [
+            "PAYLOAD_SPECS",
+            "build_benchmark_figures",
+            "compute_ber_percent",
+            "compute_ciphertext_entropy",
+            "compute_share_bit_entropies",
+            "compute_share_correlations",
+            "run_single_payload_benchmark"
+          ]
+        }
+      ],
+      "exports": [
+        "JobStore",
+        "_safe_filename",
+        "_strip_vault_suffix",
+        "_build_preview",
+        "_summarize_benchmark",
+        "_df_to_json_rows",
+        "_save_benchmark_outputs",
+        "index_page",
+        "api_encrypt",
+        "api_download_artifact",
+        "api_decrypt",
+        "api_download_recovered",
+        "api_benchmark_cached",
+        "api_benchmark_stream",
+        "api_benchmark_csv",
+        "json_http_exception",
+        "create_app"
+      ],
+      "totalLines": 522,
+      "hasStructuralAnalysis": true
+    }
+  }
+}
